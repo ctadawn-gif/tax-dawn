@@ -62,3 +62,4 @@ export function dt(iso: string): string;
 export function won(v: number): string;
 export function regionInfo(sido: string, area: string): { designated: boolean; name: string; note: string } | null;
 export function evaluate(state: PlanState): Result;
+export function penaltyFor(price: Money): number | null;

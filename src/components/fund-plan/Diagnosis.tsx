@@ -1,6 +1,7 @@
 "use client";
 
 import { useMemo, useRef, useState } from "react";
+import Link from "next/link";
 import {
   REGION, REL, evaluate, regionInfo,
   type Gift, type Money, type PlanState, type PrivLoan, type Rel, type ZoneKey,
@@ -54,10 +55,10 @@ const linkBtn = "py-2 text-[15px] text-slate-600 underline underline-offset-4 ho
 const note = "text-[15px] text-slate-600 leading-relaxed";
 const panel = "bg-white rounded-2xl border border-ui-border p-5 md:p-6";
 
-export default function Diagnosis() {
-  const [s, setS] = useState<PlanState>(blankPlan);
-  const [step, setStep] = useState(1);
-  const [sample, setSample] = useState(false);
+export default function Diagnosis({ example = false }: { example?: boolean }) {
+  const [s, setS] = useState<PlanState>(example ? samplePlan : blankPlan);
+  const [step, setStep] = useState(example ? 5 : 1);
+  const [sample, setSample] = useState(example);
   const top = useRef<HTMLDivElement>(null);
   const res = useMemo(() => evaluate(s), [s]);
   const c = res.ctx;
@@ -276,6 +277,7 @@ export default function Diagnosis() {
             <div className="flex flex-wrap gap-x-6 mt-3">
               {step < 5 && !c.price && <button type="button" className={linkBtn} onClick={() => load(samplePlan(), true, 5)}>가상 예시로 결과 먼저 보기</button>}
               <button type="button" className={linkBtn} onClick={() => load(blankPlan(), false, 1)}>모두 지우고 처음부터</button>
+              <Link href="/calculator/fund-plan" className={linkBtn}>소개 화면으로</Link>
             </div>
           </div>
         </div>
