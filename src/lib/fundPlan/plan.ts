@@ -28,8 +28,8 @@ export function samplePlan(): PlanState {
 }
 
 export function verdict(c: Ctx): { tone: "" | "ok" | "bad"; text: string } {
-  if (!c.B) return { tone: "", text: c.joint ? "매수가와 본인 몫의 금액을 넣어 주세요." : "매수가를 넣어 주세요." };
-  if (!c.hasMoney) return { tone: "", text: "돈을 넣으면 매수가와 맞는지 바로 보여 드립니다." };
+  if (!c.B) return { tone: "", text: c.joint ? "매수가와 본인 몫을 입력해 주세요." : "매수가를 입력해 주세요." };
+  if (!c.hasMoney) return { tone: "", text: "금액을 입력하면 매수가와 맞는지 바로 알려 드립니다." };
   if (c.diff === 0) return { tone: "ok", text: "합계가 매수가와 같습니다." };
   return { tone: "bad", text: c.diff < 0 ? `${won(-c.diff)} 모자랍니다.` : `${won(c.diff)} 많습니다.` };
 }
@@ -37,14 +37,14 @@ export function verdict(c: Ctx): { tone: "" | "ok" | "bad"; text: string } {
 export function missingList(c: Ctx): string[] {
   const m: string[] = [];
   if (!c.price) m.push("매수가");
-  if (c.joint && !c.B) m.push("공동명의에서 본인 몫의 금액");
-  if (!c.zoneAnswered) m.push("주택이 있는 곳(규제지역 여부)");
+  if (c.joint && !c.B) m.push("공동명의의 본인 몫");
+  if (!c.zoneAnswered) m.push("주택이 있는 지역(규제지역인지)");
   if (!c.hasMoney) m.push("자기자금과 차입금");
-  if (!c.incomeEntered) m.push("예금 등을 무엇으로 모았는지(4단계). 넣지 않아 소득과 출처 부분은 계산하지 않았습니다.");
-  if (!c.paySum) m.push("매도인에게 주는 방식(4단계)");
+  if (!c.incomeEntered) m.push("예금 등을 모은 방법(4단계). 입력하지 않아 소득과 자금 출처는 확인하지 않았습니다.");
+  if (!c.paySum) m.push("매도인에게 지급하는 방법(4단계)");
   if (!c.moveIn) m.push("입주 계획(4단계)");
-  if (!c.extra.source) m.push("부대비용을 무슨 돈으로 내는지(4단계)");
-  if (!c.d.contract) m.push("계약일(1단계). 넣지 않아 제출 기한과 날짜 순서는 계산하지 않았습니다.");
+  if (!c.extra.source) m.push("취득세 등 부대비용을 낼 돈(4단계)");
+  if (!c.d.contract) m.push("계약일(1단계). 입력하지 않아 제출 기한과 날짜 순서는 확인하지 않았습니다.");
   return m;
 }
 
@@ -59,14 +59,14 @@ function dealText(c: Ctx): string {
   return `${kind} / ${c.corp ? "법인" : c.joint ? "공동명의" : "단독명의"} / ${z.join(", ") || "지역 고르지 않음"}`;
 }
 const compareText = (c: Ctx) =>
-  !(c.B && c.hasMoney) ? "매수가와의 비교는 계산 전"
+  !(c.B && c.hasMoney) ? "매수가와 아직 비교하지 않음"
   : c.diff === 0 ? "매수가와 같음"
   : c.diff < 0 ? `매수가보다 ${won(-c.diff)} 모자람` : `매수가보다 ${won(c.diff)} 많음`;
 
 export function briefText(res: Result, sample: boolean): string {
   const c = res.ctx;
   const miss = missingList(c);
-  const L: string[] = [`[상담용 요약] 판정 기준 대조일 ${CHECKED_ON}${sample ? " / 가상 예시" : ""}`, "", "1. 거래", ` - 대상: ${dealText(c)}`];
+  const L: string[] = [`[상담용 요약] 법령 확인일 ${CHECKED_ON}${sample ? " / 가상 예시" : ""}`, "", "1. 거래", ` - 대상: ${dealText(c)}`];
   L.push(` - 매수가: ${won(c.price)}${c.joint ? ` (본인 몫 ${won(c.B)})` : ""}`);
   if (c.d.contract || c.d.balance)
     L.push(` - ${c.hasPre ? `가계약금(약정금) ${c.d.pre || "날짜 미입력"} ${won(c.d.preAmt)}, ` : ""}계약일 ${c.d.contract || "미입력"}, 중도금 ${c.d.mid || "미입력"}, 잔금 ${c.d.balance || "미입력"}`);
@@ -78,8 +78,8 @@ export function briefText(res: Result, sample: boolean): string {
   c.priv.forEach((p) => L.push(` - 차입: ${REL[p.rel].label}, ${won(p.amount)}, 연 ${p.rate}%, 차용증 ${p.note ? "있음" : "없음"}`));
   L.push("", `3. 확인할 점 ${res.signals.length}가지`);
   res.signals.forEach((s) => L.push(` - [${s.levelLabel}] ${s.title}`));
-  if (miss.length) L.push("", "4. 넣지 않아 판정하지 않은 것", ...miss.map((m) => ` - ${m}`));
-  L.push("", "이 요약은 넣은 숫자로 계산한 일반적인 안내이며 결과를 보장하지 않습니다.");
+  if (miss.length) L.push("", "4. 입력하지 않아 확인하지 못한 내용", ...miss.map((m) => ` - ${m}`));
+  L.push("", "이 요약은 입력한 금액으로 계산한 일반적인 안내이며 결과를 보장하지 않습니다.");
   return L.join("\n");
 }
 

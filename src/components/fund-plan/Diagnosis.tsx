@@ -19,31 +19,31 @@ import ResultView from "./ResultView";
 const STEPS = ["지역과 매수가", "자기자금", "차입금", "소득과 입주", "결과"];
 const REL_OPTIONS = (Object.keys(REL) as Rel[]).map((k): [string, string] => [k, REL[k].label]);
 const ZONES: [ZoneKey, string][] = [
-  ["tugi", "투기과열지구입니다."], ["jojeong", "조정대상지역입니다."], ["heoga", "토지거래허가구역이고, 허가를 받아 삽니다."],
-  ["none", "셋 다 아닙니다."], ["unknown", "잘 모르겠습니다."],
+  ["tugi", "투기과열지구입니다."], ["jojeong", "조정대상지역입니다."], ["heoga", "토지거래허가구역이며, 허가를 받아 매수합니다."],
+  ["none", "모두 해당하지 않습니다."], ["unknown", "잘 모르겠습니다."],
 ];
 
 type Def<K extends string> = { k: K; no: string; label: string; hint?: string; dated?: boolean };
 const OWN_A: Def<keyof PlanState["funds"]>[] = [
-  { k: "deposit", no: "②", label: "금융기관 예금액", hint: "본인 이름의 예금, 적금 가운데 이 집에 쓰는 금액입니다." },
+  { k: "deposit", no: "②", label: "금융기관 예금액", hint: "본인 명의 예금과 적금 중 이 집을 사는 데 쓸 금액입니다." },
   { k: "stock", no: "③", label: "주식, 채권 매각대금", dated: true },
   { k: "crypto", no: "③", label: "가상화폐 매각대금", dated: true },
 ];
 const OWN_B: Def<keyof PlanState["funds"]>[] = [
   { k: "cash", no: "⑤", label: "보유 현금" },
-  { k: "otherAsset", no: "⑤", label: "그 밖의 자산", hint: "예금이 아닌 금융상품(펀드, 보험 해지금 등)으로 마련하는 돈입니다.", dated: true },
-  { k: "saleHouse", no: "⑥", label: "주택, 토지를 판 돈", hint: "본인 소유 부동산을 팔아 마련하는 돈 가운데 이 집에 쓰는 금액입니다.", dated: true },
-  { k: "leaseBack", no: "⑥", label: "돌려받는 임대보증금", hint: "지금 사는 집의 전세보증금처럼 돌려받아 쓰는 돈입니다.", dated: true },
+  { k: "otherAsset", no: "⑤", label: "그 밖의 자산", hint: "펀드, 보험 해지금처럼 예금이 아닌 금융상품으로 마련한 돈입니다.", dated: true },
+  { k: "saleHouse", no: "⑥", label: "주택, 토지를 판 돈", hint: "본인 부동산을 판 돈 중 이 집을 사는 데 쓸 금액입니다.", dated: true },
+  { k: "leaseBack", no: "⑥", label: "돌려받는 임대보증금", hint: "지금 사는 집의 전세보증금처럼 돌려받아 쓸 돈입니다.", dated: true },
   { k: "saleOther", no: "⑥", label: "그 밖의 처분대금", dated: true },
 ];
 const LOANS: Def<keyof PlanState["loans"]>[] = [
-  { k: "mortgage", no: "⑧", label: "주택담보대출", hint: "주택담보대출이 있으면 서식에 기존 주택 보유 여부도 표시합니다.", dated: true },
+  { k: "mortgage", no: "⑧", label: "주택담보대출", hint: "주택담보대출이 있으면 계획서에 기존 주택이 있는지도 표시해야 합니다.", dated: true },
   { k: "credit", no: "⑧", label: "신용대출", dated: true },
   { k: "biz", no: "⑧", label: "사업자대출", dated: true },
   { k: "overseas", no: "⑧", label: "해외 금융기관 대출", dated: true },
-  { k: "otherLoan", no: "⑧", label: "그 밖의 대출", hint: "금융기관에서 받는 다른 대출입니다. 서식에는 대출 종류를 적습니다.", dated: true },
-  { k: "leaseDeposit", no: "⑨", label: "취득주택의 임대보증금", hint: "이 집을 임대해 받거나 매도인에게서 승계하는 보증금입니다." },
-  { k: "company", no: "⑩", label: "회사지원금", hint: "금융기관이 아닌 법인, 개인사업자에게 빌리는 돈입니다.", dated: true },
+  { k: "otherLoan", no: "⑧", label: "그 밖의 대출", hint: "금융기관에서 받는 그 밖의 대출입니다. 계획서에는 대출 종류도 적습니다.", dated: true },
+  { k: "leaseDeposit", no: "⑨", label: "취득주택의 임대보증금", hint: "이 집에 세를 놓고 받거나, 매도인에게서 넘겨받는 보증금입니다." },
+  { k: "company", no: "⑩", label: "회사지원금", hint: "금융기관이 아닌 법인이나 개인사업자에게 빌린 돈입니다.", dated: true },
   { k: "sachae", no: "⑩", label: "사채", dated: true },
 ];
 type DateKey = "pre" | "contract" | "mid" | "balance";
@@ -100,7 +100,7 @@ export default function Diagnosis({ example = false }: { example?: boolean }) {
   const areas = s.region ? REGION.areas[s.region.sido] : undefined;
   const regionNote = s.region ? regionInfo(s.region.sido, s.region.area)?.note : "";
   const dateRows: [DateKey, AmtKey, string, string][] = [
-    ["contract", "depositAmt", "계약일", hasPre ? "계약금(먼저 낸 돈은 뺀 금액)" : "계약금"],
+    ["contract", "depositAmt", "계약일", hasPre ? "계약금(가계약금은 뺀 금액)" : "계약금"],
     ["mid", "midAmt", "중도금 지급일", "중도금"],
     ["balance", "balanceAmt", "잔금 지급일", "잔금"],
   ];
@@ -133,37 +133,37 @@ export default function Diagnosis({ example = false }: { example?: boolean }) {
 
               {step === 1 && (
                 <>
-                  <p className={note}>소명 요청을 이미 받으셨다면 계획이 아니라 실제로 치른 금액과 날짜를 넣습니다.</p>
+                  <p className={note}>소명 요청을 받으셨다면 계획했던 금액이 아니라 실제로 지급한 금액과 날짜를 입력하세요.</p>
                   <div className="mt-7 space-y-8">
-                    <Group legend="사는 부동산">
+                    <Group legend="어떤 부동산을 사시나요?">
                       {([["house", "주택(아파트, 빌라, 단독주택, 분양권과 입주권 포함)"], ["officetel", "오피스텔"], ["commercial", "상가, 사무실, 토지 등 그 밖의 부동산"]] as const).map(([v, t]) => (
                         <Choice key={v} type="radio" name="propType" checked={s.propType === v} onChange={() => edit(() => ({ propType: v }))}>{t}</Choice>
                       ))}
                     </Group>
-                    <Group legend="사는 사람">
-                      {([["solo", "혼자 삽니다(단독명의)."], ["joint", "둘 이상이 함께 삽니다(공동명의)."], ["corp", "법인이 삽니다."]] as const).map(([v, t]) => (
+                    <Group legend="누구 명의로 사시나요?">
+                      {([["solo", "단독명의"], ["joint", "공동명의"], ["corp", "법인 명의"]] as const).map(([v, t]) => (
                         <Choice key={v} type="radio" name="buyerType" checked={s.buyerType === v} onChange={() => edit(() => ({ buyerType: v }))}>{t}</Choice>
                       ))}
                     </Group>
-                    <MoneyField label="매수가(총 거래금액)" hint="계약서에 적히는 실제 거래가격입니다." value={s.price} onChange={(v) => edit(() => ({ price: v }))} />
-                    {s.buyerType === "joint" && <MoneyField label="그 가운데 본인 몫의 금액" hint="공동명의일 때만 적습니다. 본인 지분에 해당하는 금액입니다." value={s.myShare} onChange={(v) => edit(() => ({ myShare: v }))} />}
+                    <MoneyField label="매수가(총 거래금액)" hint="계약서에 적힌 실제 거래금액입니다." value={s.price} onChange={(v) => edit(() => ({ price: v }))} />
+                    {s.buyerType === "joint" && <MoneyField label="본인 몫" hint="공동명의인 경우에만 본인 지분에 해당하는 금액을 입력하세요." value={s.myShare} onChange={(v) => edit(() => ({ myShare: v }))} />}
                     <div>
                       <div className="grid sm:grid-cols-2 gap-3">
-                        <SelectField label="시, 도" value={s.region?.sido ?? ""} onChange={(v) => setRegion(v, "")} options={[["", "고르세요"], ...REGION.sido.map((x): [string, string] => [x, x])]} />
+                        <SelectField label="시, 도" value={s.region?.sido ?? ""} onChange={(v) => setRegion(v, "")} options={[["", "선택하세요"], ...REGION.sido.map((x): [string, string] => [x, x])]} />
                         {areas && s.region && <SelectField label="시, 군, 구" value={s.region.area} onChange={(v) => setRegion(s.region?.sido ?? "", v)}
-                          options={[["", "고르세요"], ...areas.map((x): [string, string] => [x, x]), ["etc", `위에 없는 ${s.region.sido} 지역`]]} />}
+                          options={[["", "선택하세요"], ...areas.map((x): [string, string] => [x, x]), ["etc", `목록에 없는 ${s.region.sido} 지역`]]} />}
                       </div>
                       <p aria-live="polite" className={regionNote ? `${note} mt-3` : ""}>{regionNote}</p>
                     </div>
-                    <Group legend="주택이 있는 지역의 규제" note="시, 도를 고르면 자동으로 표시되고, 직접 고칠 수도 있습니다.">
+                    <Group legend="규제지역인가요?" note="시, 도를 선택하면 자동으로 표시됩니다. 직접 바꿀 수도 있습니다.">
                       {ZONES.map(([k, t]) => <Choice key={k} type="checkbox" name={`zone-${k}`} checked={!!s.zone[k]} onChange={(on) => setZone(k, on)}>{t}</Choice>)}
-                      <p className="pt-1 text-[14px] text-slate-600 leading-relaxed">지역 지정은 바뀝니다. 위에서 채운 내용은 대조한 날 기준의 지정 발표를 옮긴 것입니다. 계약일 기준으로 관할 시청, 군청, 구청에 한 번 더 확인하세요.</p>
+                      <p className="pt-1 text-[14px] text-slate-600 leading-relaxed">규제지역은 바뀔 수 있습니다. 위 내용은 마지막 확인일까지 발표된 내용을 기준으로 하므로, 계약일 기준으로 해당하는지 관할 시청, 군청, 구청에 한 번 더 확인하세요.</p>
                     </Group>
                     <details className="rounded-xl border border-ui-border">
-                      <summary className="cursor-pointer px-4 md:px-5 py-4 text-[16px] font-semibold text-text-primary leading-relaxed">날짜 순서도 확인하기(선택)</summary>
+                      <summary className="cursor-pointer px-4 md:px-5 py-4 text-[16px] font-semibold text-text-primary leading-relaxed">지급 날짜도 확인하기(선택)</summary>
                       <div className="px-4 md:px-5 pb-5 space-y-5">
-                        <p className={note}>계약금, 중도금, 잔금의 날짜와 금액을 넣습니다. 공동명의이면 본인이 내는 금액을 넣습니다. 날짜를 넣으면 2단계와 3단계의 각 돈에 들어오는 날과 쓰는 때를 적을 수 있습니다.</p>
-                        <Choice type="checkbox" name="hasPre" checked={hasPre} onChange={(on) => setDate("hasPre", on)}>계약금보다 먼저 가계약금이나 약정금을 냈습니다.</Choice>
+                        <p className={note}>계약금, 중도금, 잔금의 날짜와 금액을 입력하세요. 공동명의라면 본인이 내는 금액만 입력합니다. 날짜를 입력하면 2단계와 3단계에서 돈이 언제 들어오고 언제 쓰이는지도 적을 수 있습니다.</p>
+                        <Choice type="checkbox" name="hasPre" checked={hasPre} onChange={(on) => setDate("hasPre", on)}>계약 전에 가계약금이나 약정금을 먼저 냈습니다.</Choice>
                         {dateRows.map(([dk, ak, dl, al]) => (
                           <div key={dk} className="grid grid-cols-1 sm:grid-cols-2 gap-3">
                             <DateField label={dl} value={s.dates[dk]} onChange={(v) => setDate(dk, v)} />
@@ -178,10 +178,10 @@ export default function Diagnosis({ example = false }: { example?: boolean }) {
 
               {step === 2 && (
                 <>
-                  <p className={note}>가진 돈 전부가 아니라 이 집의 매매대금에 쓰는 금액만 적습니다. 같은 돈을 두 칸에 겹쳐 적지 않습니다.</p>
+                  <p className={note}>가진 돈 전부가 아니라 이 집의 매매대금으로 쓸 금액만 입력하세요. 같은 돈을 두 번 입력하지 않도록 주의하세요.</p>
                   <div className="mt-7 space-y-7">
                     {fundFields(OWN_A, s.funds, setFund)}
-                    <Group legend={<><No>④</No>증여, 상속</>} note="이번에 집을 사려고 받는 돈을 건마다 적습니다.">
+                    <Group legend={<><No>④</No>증여, 상속</>} note="이번에 집을 사려고 증여나 상속으로 받는 돈을 한 건씩 입력하세요.">
                       {s.gifts.map((g, i) => {
                         const isGift = g.kind === "gift";
                         return (
@@ -191,17 +191,17 @@ export default function Diagnosis({ example = false }: { example?: boolean }) {
                               <SelectField label="주는 사람" value={g.rel} onChange={(v) => setGift(i, { rel: v as Rel })} options={REL_OPTIONS} />
                             </div>
                             <MoneyField label="금액" value={g.amount} onChange={(v) => setGift(i, { amount: v })} />
-                            <SelectField label={`${isGift ? "증여세" : "상속세"} 신고`} value={g.reported} onChange={(v) => setGift(i, { reported: v as "y" | "n" })} options={[["n", "하지 않음"], ["y", "함(또는 기한 안에 할 예정)"]]} />
-                            {isGift && <MoneyField label="최근 10년 안에 같은 분에게서 받은 다른 증여" hint="부모이면 그 배우자에게서 받은 것도 더합니다." placeholder="없으면 비워 둠" value={g.prior10} onChange={(v) => setGift(i, { prior10: v })} />}
+                            <SelectField label={`${isGift ? "증여세" : "상속세"} 신고`} value={g.reported} onChange={(v) => setGift(i, { reported: v as "y" | "n" })} options={[["n", "신고 안 함"], ["y", "신고함(또는 기한 안에 신고할 예정)"]]} />
+                            {isGift && <MoneyField label="최근 10년 동안 같은 사람에게 받은 다른 증여" hint="아버지에게 받았다면 어머니에게 받은 것도 더하세요. 어머니에게 받은 경우도 마찬가지입니다." placeholder="없으면 비워 두세요" value={g.prior10} onChange={(v) => setGift(i, { prior10: v })} />}
                             {isGift && (g.rel === "parent" || g.rel === "grand") && (
-                              <Choice type="checkbox" name={`marriage-${i}`} checked={g.marriage} onChange={(on) => setGift(i, { marriage: on })}>혼인신고일 전후 2년 이내(또는 자녀 출생일부터 2년 이내)에 받는 돈이고, 혼인, 출산 공제 1억원을 아직 쓰지 않았습니다.</Choice>
+                              <Choice type="checkbox" name={`marriage-${i}`} checked={g.marriage} onChange={(on) => setGift(i, { marriage: on })}>혼인신고일 전후 2년 이내(또는 자녀 출생일부터 2년 이내)에 받는 돈이고, 혼인·출산 공제 1억원을 아직 사용하지 않았습니다.</Choice>
                             )}
                             {hasStage && <FlowDates inDate={g.inDate} stage={g.stage} hasPre={hasPre} onChange={(k, v) => setGift(i, { [k]: v })} />}
-                            <button type="button" className={linkBtn} onClick={() => edit((p) => ({ gifts: p.gifts.filter((_, j) => j !== i) }))}>이 건 지우기</button>
+                            <button type="button" className={linkBtn} onClick={() => edit((p) => ({ gifts: p.gifts.filter((_, j) => j !== i) }))}>삭제</button>
                           </div>
                         );
                       })}
-                      <button type="button" className={addBtn} onClick={() => edit((p) => ({ gifts: [...p.gifts, { kind: "gift", rel: "parent", amount: "", reported: "n", prior10: "", marriage: false, inDate: "", stage: "" }] }))}>증여 또는 상속 한 건 추가</button>
+                      <button type="button" className={addBtn} onClick={() => edit((p) => ({ gifts: [...p.gifts, { kind: "gift", rel: "parent", amount: "", reported: "n", prior10: "", marriage: false, inDate: "", stage: "" }] }))}>증여 또는 상속 추가</button>
                     </Group>
                     {fundFields(OWN_B, s.funds, setFund)}
                   </div>
@@ -210,10 +210,10 @@ export default function Diagnosis({ example = false }: { example?: boolean }) {
 
               {step === 3 && (
                 <>
-                  <p className={note}>대출은 이 집의 매매대금에 쓰는 금액을 적습니다.</p>
+                  <p className={note}>대출받는 금액 중 이 집의 매매대금으로 쓸 금액만 입력하세요.</p>
                   <div className="mt-7 space-y-7">
                     {fundFields(LOANS, s.loans, (k, v) => edit((p) => ({ loans: { ...p.loans, [k]: v } })))}
-                    <Group legend={<><No>⑪</No>그 밖의 차입금</>} note="금융기관, 법인, 개인사업자가 아닌 사람(예: 부모, 형제자매, 지인)에게 빌리는 돈을 건마다 적습니다.">
+                    <Group legend={<><No>⑪</No>그 밖의 차입금</>} note="부모, 형제자매, 지인 등 개인에게 빌리는 돈을 한 건씩 입력하세요. 금융기관, 법인, 개인사업자에게 빌리는 돈은 위 칸에 입력합니다.">
                       {s.privLoans.map((p, i) => (
                         <div key={i} className={item}>
                           <div className="grid sm:grid-cols-2 gap-3">
@@ -221,15 +221,15 @@ export default function Diagnosis({ example = false }: { example?: boolean }) {
                             <SelectField label="차용증" value={p.note} onChange={(v) => setPriv(i, { note: v as "y" | "n" })} options={[["n", "없음"], ["y", "있음"]]} />
                           </div>
                           <MoneyField label="금액" value={p.amount} onChange={(v) => setPriv(i, { amount: v })} />
-                          <TextField label="약정 이자율(연 %)" placeholder="무이자면 0" value={p.rate} onChange={(v) => {
+                          <TextField label="약정 이자율(연 %)" placeholder="무이자는 0" value={p.rate} onChange={(v) => {
                             const [a, ...b] = v.replace(/[^0-9.]/g, "").split(".");
                             setPriv(i, { rate: b.length ? `${a}.${b.join("")}` : a });
                           }} />
                           {hasStage && <FlowDates inDate={p.inDate} stage={p.stage} hasPre={hasPre} onChange={(k, v) => setPriv(i, { [k]: v })} />}
-                          <button type="button" className={linkBtn} onClick={() => edit((q) => ({ privLoans: q.privLoans.filter((_, j) => j !== i) }))}>이 건 지우기</button>
+                          <button type="button" className={linkBtn} onClick={() => edit((q) => ({ privLoans: q.privLoans.filter((_, j) => j !== i) }))}>삭제</button>
                         </div>
                       ))}
-                      <button type="button" className={addBtn} onClick={() => edit((p) => ({ privLoans: [...p.privLoans, { rel: "parent", amount: "", rate: "", note: "n", inDate: "", stage: "" }] }))}>빌리는 돈 한 건 추가</button>
+                      <button type="button" className={addBtn} onClick={() => edit((p) => ({ privLoans: [...p.privLoans, { rel: "parent", amount: "", rate: "", note: "n", inDate: "", stage: "" }] }))}>빌리는 돈 추가</button>
                     </Group>
                   </div>
                 </>
@@ -237,28 +237,28 @@ export default function Diagnosis({ example = false }: { example?: boolean }) {
 
               {step === 4 && (
                 <div className="mt-6 space-y-9">
-                  <Group legend="예금, 주식, 현금으로 적은 돈은 무엇으로 모으셨나요?" note="2단계의 ②, ③, ⑤에 적은 돈 가운데 아래 두 가지로 설명되는 금액을 적습니다. 5년보다 오래전에 번 돈도 포함합니다. 모르면 비워 두어도 됩니다. 비워 두면 이 부분은 계산하지 않습니다.">
+                  <Group legend="예금, 주식, 현금은 어떻게 모으셨나요?" note="2단계의 ②, ③, ⑤에 입력한 돈 중 아래 두 가지 방법으로 모은 금액을 입력하세요. 5년보다 더 전에 번 돈도 포함합니다. 잘 모르면 비워 두셔도 되며, 이 경우 소득 관련 확인은 건너뜁니다.">
                     <div className="space-y-5">
-                      <MoneyField label="신고된 소득으로 모은 금액" hint="근로, 사업 등 세무서에 신고된 소득으로 모은 돈입니다." placeholder="" value={s.income.earned} onChange={(v) => edit((p) => ({ income: { ...p.income, earned: v } }))} />
-                      <MoneyField label="예전에 신고한 증여, 상속이나 판 재산으로 모은 금액" hint="신고한 증여, 상속, 재산을 판 대금이 지금 예금이 되어 있는 경우입니다." placeholder="" value={s.income.past} onChange={(v) => edit((p) => ({ income: { ...p.income, past: v } }))} />
+                      <MoneyField label="신고한 소득으로 모은 금액" hint="근로소득, 사업소득처럼 세무서에 신고된 소득으로 모은 돈입니다." placeholder="" value={s.income.earned} onChange={(v) => edit((p) => ({ income: { ...p.income, earned: v } }))} />
+                      <MoneyField label="예전에 신고한 증여·상속이나 재산을 팔아 모은 금액" hint="예전에 신고하고 받은 증여·상속 재산이나, 재산을 판 돈이 지금 예금으로 남아 있는 경우입니다." placeholder="" value={s.income.past} onChange={(v) => edit((p) => ({ income: { ...p.income, past: v } }))} />
                     </div>
                   </Group>
-                  <Group legend={<><No>⑭</No>매도인에게 주는 방식</>}>
+                  <Group legend={<><No>⑭</No>매도인에게 어떻게 지급하시나요?</>}>
                     <div className="space-y-5">
-                      {([["transfer", "⑮", "계좌이체로 주는 금액"], ["assume", "⑯", "보증금, 대출을 승계하는 금액"], ["cash", "⑰", "현금 및 그 밖의 방식으로 주는 금액"]] as const).map(([k, no, l]) => (
+                      {([["transfer", "⑮", "계좌이체로 지급하는 금액"], ["assume", "⑯", "보증금이나 대출을 넘겨받는 금액"], ["cash", "⑰", "현금 등 다른 방법으로 지급하는 금액"]] as const).map(([k, no, l]) => (
                         <MoneyField key={k} no={no} label={l} value={s.pay[k]} onChange={(v) => edit((p) => ({ pay: { ...p.pay, [k]: v } }))} />
                       ))}
-                      {!!s.pay.cash && <TextField label="현금 등으로 주는 사유" value={s.pay.reason ?? ""} onChange={(v) => edit((p) => ({ pay: { ...p.pay, reason: v } }))} />}
+                      {!!s.pay.cash && <TextField label="현금 등으로 지급하는 이유" value={s.pay.reason ?? ""} onChange={(v) => edit((p) => ({ pay: { ...p.pay, reason: v } }))} />}
                     </div>
                   </Group>
-                  <Group legend={<><No>⑱</No>입주 계획</>} note="계약 뒤 첫 번째로 들어가 사는 사람을 기준으로 고릅니다.">
-                    {([["self", "본인이 입주합니다(같은 세대 가족 포함)."], ["family", "세대가 다른 가족이 입주합니다."], ["rent", "임대합니다(전세, 월세)."], ["etc", "그 밖의 경우입니다(재건축 등)."]] as const).map(([v, t]) => (
+                  <Group legend={<><No>⑱</No>누가 입주하나요?</>} note="계약 후 가장 먼저 입주할 사람을 기준으로 선택하세요.">
+                    {([["self", "본인(같은 세대 가족 포함)"], ["family", "세대가 다른 가족"], ["rent", "임대(전세, 월세)"], ["etc", "그 밖의 경우(재건축 등)"]] as const).map(([v, t]) => (
                       <Choice key={v} type="radio" name="moveIn" checked={s.moveIn === v} onChange={() => edit(() => ({ moveIn: v }))}>{t}</Choice>
                     ))}
                   </Group>
-                  <Group legend="취득세, 중개보수, 등기 비용은 무슨 돈으로 내시나요?" note="이 비용은 계획서에 적지 않지만, 낼 돈이 따로 있어야 합니다. 금액은 직접 알아본 값을 넣습니다(선택).">
+                  <Group legend="취득세, 중개보수, 등기 비용은 무슨 돈으로 내시나요?" note="계획서에는 적지 않지만 따로 마련해야 하는 돈입니다. 직접 알아본 금액을 입력하세요(선택).">
                     <div className="pb-2"><MoneyField label="예상 부대비용 합계(선택)" value={s.extra.amount} onChange={(v) => edit((p) => ({ extra: { ...p.extra, amount: v } }))} /></div>
-                    {([["own", "계획서에 적은 돈과 별도로 가진 내 돈으로 냅니다."], ["loan", "대출금 가운데 매매대금에 쓰고 남는 돈으로 냅니다."], ["family", "가족에게서 받는 돈으로 냅니다."], ["undecided", "아직 정하지 않았습니다."]] as const).map(([v, t]) => (
+                    {([["own", "계획서에 적은 돈 외에 따로 가진 내 돈으로 냅니다."], ["loan", "대출금 중 매매대금으로 쓰고 남은 돈으로 냅니다."], ["family", "가족에게 받는 돈으로 냅니다."], ["undecided", "아직 정하지 않았습니다."]] as const).map(([v, t]) => (
                       <Choice key={v} type="radio" name="extraSource" checked={s.extra.source === v} onChange={() => edit((p) => ({ extra: { ...p.extra, source: v } }))}>{t}</Choice>
                     ))}
                   </Group>
@@ -275,9 +275,9 @@ export default function Diagnosis({ example = false }: { example?: boolean }) {
               {step < 5 && <button type="button" onClick={() => go(step + 1)} className="flex-[2] sm:flex-none sm:px-14 h-[54px] rounded-xl bg-brand-blue text-white text-[17px] font-semibold hover:bg-blue-700 transition-colors cursor-pointer">{step === 4 ? "결과 보기" : "다음"}</button>}
             </div>
             <div className="flex flex-wrap gap-x-6 mt-3">
-              {step < 5 && !c.price && <button type="button" className={linkBtn} onClick={() => load(samplePlan(), true, 5)}>가상 예시로 결과 먼저 보기</button>}
-              <button type="button" className={linkBtn} onClick={() => load(blankPlan(), false, 1)}>모두 지우고 처음부터</button>
-              <Link href="/calculator/fund-plan" className={linkBtn}>소개 화면으로</Link>
+              {step < 5 && !c.price && <button type="button" className={linkBtn} onClick={() => load(samplePlan(), true, 5)}>예시 결과 먼저 보기</button>}
+              <button type="button" className={linkBtn} onClick={() => load(blankPlan(), false, 1)}>처음부터 다시 입력</button>
+              <Link href="/calculator/fund-plan" className={linkBtn}>첫 화면으로</Link>
             </div>
           </div>
         </div>
@@ -296,7 +296,7 @@ export default function Diagnosis({ example = false }: { example?: boolean }) {
                 <ul className="list-disc m-0 pl-5 space-y-2.5">
                   {res.signals.map((x) => <li key={x.id} className="text-[15px] leading-[1.55] text-slate-700">{x.title}</li>)}
                 </ul>
-              ) : <p className={note}>숫자를 넣으면 바로 나타납니다. 자세한 설명은 결과에서 보여 드립니다.</p>}
+              ) : <p className={note}>금액을 입력하면 바로 나타납니다. 자세한 내용은 결과 화면에서 확인하세요.</p>}
             </div>
           </aside>
         )}

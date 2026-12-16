@@ -89,7 +89,7 @@ export function FlowDates({ inDate, stage, hasPre, onChange }: { inDate?: string
   return (
     <div className="grid grid-cols-1 sm:grid-cols-2 gap-3">
       <DateField label="들어오는 날" value={inDate} onChange={(v) => onChange("inDate", v)} />
-      <SelectField label="쓰는 때" value={stage ?? ""} onChange={(v) => onChange("stage", v)} options={[["", "고르지 않음"], ...keys.map((k): [string, string] => [k, STAGE[k]])]} />
+      <SelectField label="어디에 쓰나요?" value={stage ?? ""} onChange={(v) => onChange("stage", v)} options={[["", "선택 안 함"], ...keys.map((k): [string, string] => [k, STAGE[k]])]} />
     </div>
   );
 }

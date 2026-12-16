@@ -51,14 +51,14 @@ export default function ResultView({ res, sample }: { res: Result; sample: boole
       await navigator.clipboard.writeText(brief);
       setCopied("복사했습니다.");
     } catch {
-      setCopied("복사하지 못했습니다. 글을 직접 골라 복사해 주세요.");
+      setCopied("복사하지 못했습니다. 글을 직접 선택해 복사해 주세요.");
     }
   };
 
   return (
     <div id="result-section" ref={root} className="space-y-5">
       <PrintHeader title="자금조달계획서 진단 결과" />
-      {sample && <p className="rounded-xl bg-amber-50 text-amber-900 px-5 py-3.5 text-[15px] font-medium">지금 보이는 숫자는 가상 예시입니다. 실제 사례가 아닙니다.</p>}
+      {sample && <p className="rounded-xl bg-amber-50 text-amber-900 px-5 py-3.5 text-[15px] font-medium">이해를 돕기 위한 가상 예시이며, 실제 사례가 아닙니다.</p>}
 
       <section className={card}>
         <div className="flex items-start justify-between gap-4 mb-1">
@@ -82,7 +82,7 @@ export default function ResultView({ res, sample }: { res: Result; sample: boole
 
       <section className={card}>
         <h3 className={h3}>확인할 점 {res.signals.length}가지</h3>
-        {!res.signals.length && <p className="text-[16px] text-slate-700">지금 확인할 점이 없습니다. 넣지 않은 칸이 있으면 그 부분은 판정하지 않았습니다.</p>}
+        {!res.signals.length && <p className="text-[16px] text-slate-700">입력하신 내용에서는 확인할 점이 나오지 않았습니다. 비워 둔 칸과 관련된 내용은 확인하지 않았습니다.</p>}
         {LEVELS.map(([lv, name]) => {
           const list = res.signals.filter((s) => s.level === lv);
           if (!list.length) return null;
@@ -101,45 +101,45 @@ export default function ResultView({ res, sample }: { res: Result; sample: boole
       </section>
 
       <section className={card}>
-        <h3 className={h3}>계획서에 붙이는 서류</h3>
+        <h3 className={h3}>계획서 첨부서류</h3>
         <Evidence res={res} />
       </section>
 
       <section className={card}>
         <h3 className={h3}>계획서 검토용 초안</h3>
         <p className="text-[15px] text-slate-600 leading-relaxed mb-4">
-          별지 제1호의3서식의 칸 번호와 표시 방법을 따랐습니다. 넣으신 숫자를 칸에 옮겨 놓은 것이며, 실제 계획서에 적기 전에 통장 숫자와 한 번 더 맞춰 보세요. 이름, 주민등록번호, 주소, 금융기관명은 이 화면이 받지 않으므로 직접 적습니다.
+          실제 계획서(별지 제1호의3서식)와 같은 번호로 정리했습니다. 옮겨 적기 전에 통장 금액과 한 번 더 비교해 보세요. 이름, 주민등록번호, 주소, 금융기관명은 직접 적으셔야 합니다.
         </p>
         <Draft c={c} />
       </section>
 
       {miss.length > 0 && (
         <section className={card}>
-          <h3 className={h3}>넣지 않아 판정하지 않은 것</h3>
+          <h3 className={h3}>입력하지 않아 확인하지 못한 내용</h3>
           <ul className="m-0 pl-5 list-disc space-y-1.5 text-[16px] text-slate-700">{miss.map((m) => <li key={m}>{m}</li>)}</ul>
         </section>
       )}
 
       <section className={`no-print ${card}`}>
         <h3 className={h3}>상담용 요약</h3>
-        <p className="text-[15px] text-slate-600 leading-relaxed mb-4">상담을 받을 때 그대로 보여 주거나 붙여 넣을 수 있는 글입니다. 이름과 연락처는 들어 있지 않습니다.</p>
+        <p className="text-[15px] text-slate-600 leading-relaxed mb-4">상담받을 때 보여 주거나 붙여 넣을 수 있도록 정리한 글입니다. 이름과 연락처는 들어 있지 않습니다.</p>
         <details className="rounded-xl border border-ui-border">
-          <summary className="cursor-pointer px-5 py-3.5 text-[15px] font-semibold text-text-primary">요약 글 펼쳐 보기</summary>
+          <summary className="cursor-pointer px-5 py-3.5 text-[15px] font-semibold text-text-primary">요약 보기</summary>
           <pre className="m-0 px-5 pb-5 text-[14px] leading-[1.7] text-slate-700 whitespace-pre-wrap font-sans">{brief}</pre>
         </details>
         <div className="flex flex-wrap items-center gap-3 mt-4">
-          <button type="button" onClick={copy} className="px-5 h-[48px] rounded-xl border border-slate-300 bg-white text-[15px] font-semibold text-text-primary hover:border-brand-blue hover:text-brand-blue transition-colors cursor-pointer">요약 글 복사하기</button>
+          <button type="button" onClick={copy} className="px-5 h-[48px] rounded-xl border border-slate-300 bg-white text-[15px] font-semibold text-text-primary hover:border-brand-blue hover:text-brand-blue transition-colors cursor-pointer">요약 복사하기</button>
           <span aria-live="polite" className="text-[15px] text-slate-700">{copied}</span>
         </div>
       </section>
 
       <section className={`no-print ${card}`}>
-        <h3 className={h3}>세무사에게 직접 묻고 싶을 때</h3>
-        <p className="text-[16px] text-slate-700 leading-relaxed">위 결과를 가지고 상담을 신청하실 수 있습니다. 상담에서는 통장과 서류를 보고 개별 사정에 맞춰 다시 판단합니다.</p>
+        <h3 className={h3}>세무사 상담이 필요하신가요?</h3>
+        <p className="text-[16px] text-slate-700 leading-relaxed">이 결과를 바탕으로 상담을 신청하실 수 있습니다. 상담에서는 통장과 서류를 확인하고 개별 사정에 맞게 다시 검토합니다.</p>
         {lines.length > 0 && (
           <label className="flex items-start gap-3 mt-5 text-[16px] text-text-primary leading-relaxed cursor-pointer">
             <input type="checkbox" checked={attach} onChange={(e) => setAttach(e.target.checked)} className="mt-[5px] w-4 h-4 shrink-0 accent-[#0052FF]" />
-            <span>위 진단 결과의 요약(매수가, 자금 합계, 확인할 점)을 상담 신청서에 함께 담습니다. 신청을 보내기 전에 내용을 보고 뺄 수 있습니다.</span>
+            <span>진단 요약(매수가, 자금 합계, 확인할 점)을 상담 신청서에 함께 담겠습니다. 보내기 전에 내용을 확인하고 뺄 수 있습니다.</span>
           </label>
         )}
         <ConsultButton source="자금조달계획서 진단" topic="기타 (자금조달계획서 등)" lines={attach ? lines : []}
@@ -149,7 +149,7 @@ export default function ResultView({ res, sample }: { res: Result; sample: boole
       </section>
 
       <p className="text-[14px] text-slate-600 leading-relaxed px-1">
-        이 결과는 넣으신 숫자와 법령에 적힌 기준으로 계산한 일반적인 안내입니다. 개별 사실관계에 따라 달라지며 어떤 결과도 보장하지 않습니다. 판정 기준 대조일은 {dt(CHECKED_ON)}입니다.
+        이 결과는 입력하신 금액과 법령 기준으로 계산한 일반적인 안내입니다. 실제 사정에 따라 달라질 수 있으며 어떤 결과도 보장하지 않습니다. 법령을 마지막으로 확인한 날은 {dt(CHECKED_ON)}입니다.
       </p>
     </div>
   );
@@ -159,24 +159,24 @@ function Evidence({ res }: { res: Result }) {
   const c = res.ctx;
   const need = c.evidenceRequired;
   const p = "text-[16px] text-slate-700 leading-relaxed";
-  if (need === "unknown") return <p className={p}>지역을 확인해야 알 수 있습니다. 투기과열지구의 주택이거나 토지거래허가를 받아 사는 주택이면 항목별 증빙서류를 붙입니다.</p>;
-  if (need === "no") return <p className={p}>넣으신 내용으로는 계획서에 증빙서류를 붙이는 거래가 아닌 것으로 계산됩니다. 다만 신고관청은 신고 내용을 확인하려고 자료 제출을 요구할 수 있습니다(법 제6조 제1항).</p>;
-  if (need === "na") return <p className={p}>{!c.price ? "매수가를 넣으면 판정합니다." : c.corp ? "법인의 첨부서류는 이 진단에서 판정하지 않습니다." : "주택이 아닌 부동산은 이 서식의 대상이 아니어서 판정하지 않습니다."}</p>;
+  if (need === "unknown") return <p className={p}>규제지역인지 확인해야 알 수 있습니다. 투기과열지구의 주택이거나 토지거래허가를 받아 사는 주택이면 항목별 증빙서류를 첨부해야 합니다.</p>;
+  if (need === "no") return <p className={p}>입력하신 내용대로라면 계획서에 증빙서류를 첨부하지 않아도 되는 거래입니다. 다만 신고관청이 신고 내용을 확인하려고 자료를 요구할 수 있습니다(법 제6조 제1항).</p>;
+  if (need === "na") return <p className={p}>{!c.price ? "매수가를 입력하면 알려 드립니다." : c.corp ? "법인의 첨부서류는 이 진단에서 안내하지 않습니다." : "주택이 아닌 부동산은 이 계획서를 내는 대상이 아니므로 첨부서류를 안내하지 않습니다."}</p>;
   return (
     <>
-      <p className={p}>증빙서류를 함께 내는 거래로 계산되었습니다. 넣으신 항목에 맞춘 목록입니다(시행규칙 제2조 제7항).</p>
+      <p className={p}>입력하신 내용대로라면 증빙서류를 함께 내야 하는 거래입니다. 입력하신 항목에 필요한 서류만 모았습니다(시행규칙 제2조 제7항).</p>
       {res.evidence.length ? (
         <ul className="list-none m-0 mt-4 p-0 border-t border-ui-border">
           {res.evidence.map((e) => (
             <li key={e.item} className="py-4 border-b border-ui-border text-[16px] leading-relaxed">
               <p className="font-semibold text-text-primary">{e.item}</p>
               <p className="text-slate-700">{e.doc}</p>
-              <p className="text-[15px] text-slate-600">받는 곳: {e.where}</p>
+              <p className="text-[15px] text-slate-600">서류 구하는 곳: {e.where}</p>
             </li>
           ))}
         </ul>
-      ) : <p className={`${p} mt-3`}>아직 금액을 넣은 항목이 없습니다.</p>}
-      <p className="mt-4 text-[15px] text-slate-600 leading-relaxed">계획서를 내는 날까지 대출이 실행되지 않았거나 본인 부동산의 매매계약이 체결되지 않아 증명이 어려운 항목은 그 사유서를 붙입니다. 받는 곳은 일반적인 안내이며 기관에 따라 다를 수 있습니다.</p>
+      ) : <p className={`${p} mt-3`}>아직 금액을 입력한 항목이 없습니다.</p>}
+      <p className="mt-4 text-[15px] text-slate-600 leading-relaxed">계획서를 낼 때까지 대출이 실행되지 않았거나 본인 부동산의 매매계약이 체결되지 않아 증빙하기 어려운 항목은 사유서를 첨부하세요. 서류 구하는 곳은 일반적인 안내이며 기관마다 다를 수 있습니다.</p>
     </>
   );
 }
@@ -227,7 +227,7 @@ function Draft({ c }: { c: Ctx }) {
   ];
   return (
     <details className="rounded-xl border border-ui-border overflow-hidden">
-      <summary className="cursor-pointer px-5 py-3.5 text-[16px] font-semibold text-text-primary">주택취득자금 조달 및 입주계획서 초안 펼쳐 보기</summary>
+      <summary className="cursor-pointer px-5 py-3.5 text-[16px] font-semibold text-text-primary">주택취득자금 조달 및 입주계획서 초안 보기</summary>
       <table className="w-full border-collapse text-[14px] md:text-[15px] border-t border-ui-border">
         <tbody>
           {rows.filter((r): r is DraftRow => !!r).map((r, i) => (

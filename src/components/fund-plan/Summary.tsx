@@ -29,7 +29,7 @@ export function FundBar({ c }: { c: Ctx }) {
         </div>
         {over && <span className="absolute -top-1 -bottom-1 w-[3px] bg-slate-900" style={{ left: `${(c.B / max) * 100}%` }} />}
       </div>
-      {over && <p className="mt-2 text-[14px] text-slate-600">검은 선이 매수가 자리입니다.</p>}
+      {over && <p className="mt-2 text-[14px] text-slate-600">검은 선은 매수가를 나타냅니다.</p>}
       <ul className="list-none m-0 mt-3 p-0">
         {c.items.map((it) => <Row key={it.key} mark={COLOR[it.cls]} label={it.label} value={won(it.amount)} />)}
         {gap > 0 && <Row mark={HATCH} label="모자라는 금액" value={won(gap)} />}
