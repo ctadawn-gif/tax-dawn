@@ -65,7 +65,20 @@ const services = [
     shortDesc: "재산세+종부세, 개편안 연도 비교",
     href: "/calculator/holding-tax",
   },
+  // 세금 계산기가 아니라 서류 진단이라 번호와 "7종"에 넣지 않는다
+  {
+    label: "집을 살 때",
+    title: "자금조달계획서 진단",
+    description:
+      "집을 사는 돈을 서식의 칸 순서대로 넣으면 매수가와 합계가 맞는지, 증여와 빌린 돈에서 무엇을 미리 준비할지 보여 드립니다.",
+    result: "확인할 점, 붙이는 서류, 계획서 초안까지 한 번에 정리",
+    shortDesc: "집 사는 돈과 매수가 비교, 준비할 서류",
+    href: "/calculator/fund-plan",
+  },
 ];
+
+// 넓게 보여 줄 카드: 첫 카드와 마지막 카드
+const isWide = (i: number) => i === 0 || i === services.length - 1;
 
 export default function Services() {
   return (
@@ -116,7 +129,7 @@ export default function Services() {
         </div>
       </section>
 
-      {/* ── Desktop: 첫 카드(상속·증여)만 2칸 넓게, 나머지 6개는 3열 ─────────────────────────── */}
+      {/* ── Desktop: 첫 카드(상속·증여)와 마지막 카드(진단)만 넓게, 나머지 6개는 3열 ─────────────────────────── */}
       <section className="hidden md:block pt-24 pb-32 px-6">
         <div className="max-w-[1200px] mx-auto">
           <div className="text-center mb-16">
@@ -132,21 +145,21 @@ export default function Services() {
                 key={s.href}
                 href={s.href}
                 className={`bg-white rounded-2xl p-8 border border-ui-border hover:border-slate-300 transition-colors flex flex-col group no-underline h-full ${
-                  i === 0 ? "md:col-span-2 lg:col-span-3 lg:flex-row lg:items-center lg:gap-12" : ""
+                  isWide(i) ? "md:col-span-2 lg:col-span-3 lg:flex-row lg:items-center lg:gap-12" : ""
                 }`}
               >
-                <div className={i === 0 ? "lg:w-[320px] shrink-0" : ""}>
+                <div className={isWide(i) ? "lg:w-[320px] shrink-0" : ""}>
                   <span className="text-text-secondary text-sm tabular-nums mb-2 block">{s.label}</span>
                   <h3
                     className={`font-semibold text-text-primary mb-4 lg:mb-0 leading-snug group-hover:text-brand-blue transition-colors ${
-                      i === 0 ? "text-2xl" : "text-xl lg:mb-4"
+                      isWide(i) ? "text-2xl" : "text-xl lg:mb-4"
                     }`}
                   >
                     {s.title}
                   </h3>
                 </div>
                 <div className="flex flex-col flex-grow">
-                  <p className={`leading-relaxed text-text-secondary flex-grow mb-4 ${i === 0 ? "text-[15px]" : "text-[14px]"}`}>
+                  <p className={`leading-relaxed text-text-secondary flex-grow mb-4 ${isWide(i) ? "text-[15px]" : "text-[14px]"}`}>
                     {s.description}
                   </p>
                   <div className="highlight-box p-3 rounded mt-auto">

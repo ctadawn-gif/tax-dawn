@@ -42,6 +42,11 @@ const CARDS: Record<string, KakaoShareContent> = {
     lines: [{ text: "국민연금·건강보험" }, { text: "4대보험료 계산기", accent: true }],
     tags: ["비과세 급여 반영", "업종별 산재보험료"],
   },
+  "fund-plan": {
+    badge: "집 살 때 내는 서류",
+    lines: [{ text: "자금조달계획서" }, { text: "진단", accent: true }],
+    tags: ["칸 순서대로 입력", "매수가와 비교"],
+  },
   "loan-agreement": {
     badge: "무료 서식 · 로그인 없음",
     lines: [{ text: "빈칸만 채우면 완성" }, { text: "차용증 자동작성", accent: true }],

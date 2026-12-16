@@ -89,6 +89,7 @@ export const RELATED_KEYWORDS: Record<string, string[]> = {
   "holding-tax": ["보유세", "종부세", "종합부동산세", "재산세", "세제개편"],
   vehicle: ["차량", "승용차", "리스", "렌트", "경비"],
   insurance: ["4대보험", "인건비", "원천세", "직원", "알바", "급여"],
+  "fund-plan": ["자금조달", "자금출처", "소명", "차용증", "증여"],
   "loan-agreement": ["차용증", "자금출처", "증여", "자금조달"],
 };
 

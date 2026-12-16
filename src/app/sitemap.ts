@@ -29,6 +29,7 @@ export default function sitemap(): MetadataRoute.Sitemap {
     { path: "/calculator/vat", changeFrequency: "monthly", priority: 0.8 },
     { path: "/calculator/acquisition-tax", changeFrequency: "monthly", priority: 0.8 },
     { path: "/calculator/holding-tax", changeFrequency: "weekly", priority: 0.9 },
+    { path: "/calculator/fund-plan", changeFrequency: "monthly", priority: 0.9 },
     { path: "/calculator/vehicle", changeFrequency: "monthly", priority: 0.8 },
     { path: "/calculator/insurance", changeFrequency: "monthly", priority: 0.8 },
   ];
