@@ -1,4 +1,4 @@
-/* 첫 화면 무대: 흩어진 입체 조각이 스크롤에 따라 모여 고리가 되고, 모자란 자리가 드러난다.
+/* 첫 화면 무대: 스크롤하면 흩어진 입체 조각이 스스로 끝까지 모여 고리가 되고, 모자란 자리가 드러난다.
    "자금조달 진단 사이트/js/stage.js" 를 옮겼다. 금액은 지어낸 가상 예시이다. 저장하거나 보내는 것은 없다.
    입체 그림을 그리지 못하는 기기에서는 화면 안의 납작한 고리 그림(SVG)을 그대로 쓴다. */
 export function mountStage(root, T) {
@@ -92,15 +92,34 @@ export function mountStage(root, T) {
     cam.setViewOffset(W, H, W / 2 - cx, H / 2 - cy, W, H); cam.updateProjectionMatrix();
   }
 
-  /* ---------- 스크롤 위치에 맞춰 그리기 ---------- */
+  /* ---------- 장면 진행 ----------
+     스크롤은 "어느 장면까지 갈지"만 정하고, 그 장면까지는 시간에 따라 스스로 움직인다.
+     그래서 어디에서 멈춰도 조각이 흩어진 채로 남지 않는다.
+     장면: 0 첫 화면, 1 고리 완성(목록), 2 모자란 금액 */
+  var REST = [0, .7, .88], part = 0, shown = -1, last = 0;
+  function goal(s) {
+    if (part === 0 ? s >= .1 : s >= .06) part = (part === 2 ? s >= .48 : s >= .55) ? 2 : 1; else part = 0;
+    return part ? REST[part] : Math.min(s, .1) * .4;
+  }
+  function step(s, now) {
+    var to = goal(s), dt = Math.max(0, Math.min((now - last) / 1000, .1)); last = now;
+    if (shown < 0) { shown = to; return; }          // 처음 열 때나 뒤로 왔을 때는 바로 그 장면
+    var v = shown < .2 ? .36 : shown < .7 ? .25 : .2;
+    if (part === 2 && shown < .7) v *= 1.6;         // 빨리 내리면 빨리 따라간다
+    if (to < shown) v *= 2.2;                       // 되돌아갈 때는 짧게
+    shown = to > shown ? Math.min(to, shown + v * dt) : Math.max(to, shown - v * dt);
+  }
+
+  /* ---------- 그리기 ---------- */
   var vec = T ? new T.Vector3() : null;
   function draw(now) {
     var box = stage.getBoundingClientRect();
     root.classList.toggle('on-dark', box.bottom > 70);
     if (still) return false;
-    var p = cut(-box.top / Math.max(box.height - window.innerHeight, 1));
-    if (box.bottom < 0) return false;
-    var t = (typeof now === 'number' ? now : performance.now()) / 1000;
+    now = typeof now === 'number' ? now : performance.now();
+    if (box.bottom < 0) { shown = -1; return false; }
+    step(cut(-box.top / Math.max(box.height - window.innerHeight, 1)), now);
+    var p = shown, t = now / 1000;
     var out = ease((p - .05) / .13);
     copy.style.opacity = 1 - out; copy.style.transform = 'translateY(' + (-48 * out) + 'px)'; copy.style.visibility = out > .98 ? 'hidden' : 'visible';
     foot.style.opacity = 1 - ease(p / .1);
@@ -145,13 +164,13 @@ export function mountStage(root, T) {
   function fit() { measure(); draw(); }
 
   if (still) stage.classList.add('still'); else { build(); measure(); }
-  window.addEventListener('scroll', draw, { passive: true, signal: off.signal });
+  if (still) window.addEventListener('scroll', draw, { passive: true, signal: off.signal });
   window.addEventListener('resize', fit, on);
   if (gl) {
     canvas.addEventListener('webglcontextlost', function () { gl = null; stage.classList.remove('gl'); draw(); }, on);
     if (matchMedia('(hover: hover)').matches) stage.addEventListener('pointermove', function (ev) { aim = [ev.clientX / window.innerWidth - .5, ev.clientY / window.innerHeight - .5]; }, on);
-    raf = requestAnimationFrame(loop);
   }
+  if (!still) raf = requestAnimationFrame(loop);
   draw();
   /* 다른 페이지로 넘어갈 때 그리기를 멈추고 그림 장치를 돌려준다 */
   return function () {
