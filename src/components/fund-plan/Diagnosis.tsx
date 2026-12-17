@@ -104,9 +104,9 @@ export default function Diagnosis({ example = false }: { example?: boolean }) {
     ["mid", "midAmt", "중도금 지급일", "중도금"],
     ["balance", "balanceAmt", "잔금 지급일", "잔금"],
   ];
-  // 잔금을 뺀 나머지를 냈을 때 잔금으로 남는 금액
-  const balanceRest = c.B - (c.stageSum - c.d.balanceAmt);
   if (hasPre) dateRows.unshift(["pre", "preAmt", "가계약금(약정금)을 낸 날", "가계약금(약정금)"]);
+  // i번째 칸까지 냈을 때 남는 금액
+  const leftAfter = (i: number) => dateRows.slice(0, i + 1).reduce((left, [, ak]) => left - (Number(s.dates[ak]) || 0), c.B);
 
   return (
     <div ref={top} className="scroll-mt-[60px] md:scroll-mt-4">
@@ -180,16 +180,15 @@ export default function Diagnosis({ example = false }: { example?: boolean }) {
                           ? `${hasPre ? "가계약금부터" : "계약금부터"} 잔금까지 더해서 ${won(c.B)}이 되어야 합니다.`
                           : s.buyerType === "joint" ? "위에서 매수가와 본인 지분을 먼저 입력하면 얼마가 남았는지 알려 드립니다." : "위에서 매수가를 먼저 입력하면 얼마가 남았는지 알려 드립니다."}</p>
                         <Choice type="checkbox" name="hasPre" checked={hasPre} onChange={(on) => setDate("hasPre", on)}>계약 전에 가계약금이나 약정금을 먼저 냈습니다.</Choice>
-                        {dateRows.map(([dk, ak, dl, al]) => (
+                        {dateRows.map(([dk, ak, dl, al], i) => (
                           <div key={dk} className="grid grid-cols-1 sm:grid-cols-2 gap-3">
                             <DateField label={dl} value={s.dates[dk]} onChange={(v) => setDate(dk, v)} />
                             <div>
                               <MoneyField label={al} value={s.dates[ak]} onChange={(v) => setDate(ak, v)} />
-                              {dk === "balance" && balanceRest > 0 && c.stageSum > c.d.balanceAmt && balanceRest !== c.d.balanceAmt && (
-                                <button type="button" onClick={() => setDate("balanceAmt", balanceRest)}
-                                  className="mt-2 w-full rounded-xl border border-brand-blue bg-white px-4 py-3 text-[15px] font-semibold text-brand-blue leading-snug tabular-nums hover:bg-blue-50 transition-colors cursor-pointer">
-                                  잔금에 {won(balanceRest)} 넣기
-                                </button>
+                              {c.B > 0 && !!s.dates[ak] && (
+                                <p className={`mt-0.5 text-[14px] text-right leading-relaxed tabular-nums ${leftAfter(i) < 0 ? "text-red-700" : "text-slate-600"}`}>
+                                  {leftAfter(i) < 0 ? `${won(-leftAfter(i))} 더 많습니다.` : leftAfter(i) ? `${won(leftAfter(i))} 남았습니다.` : "남은 금액이 없습니다."}
+                                </p>
                               )}
                             </div>
                           </div>
