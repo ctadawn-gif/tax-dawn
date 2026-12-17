@@ -62,6 +62,31 @@ export function SumTable({ c }: { c: Ctx }) {
   );
 }
 
+/** 계약금부터 잔금까지 모두 얼마를 넣어야 하고 얼마가 남았는지 */
+export function StageTally({ c }: { c: Ctx }) {
+  if (!c.B) return null;
+  const left = c.B - c.stageSum;
+  const rows: [string, number, string][] = [
+    [c.joint ? "본인 몫(모두 입력할 금액)" : "매수가(모두 입력할 금액)", c.B, "text-text-primary"],
+    ["지금까지 입력한 금액", c.stageSum, "text-text-primary"],
+    left < 0 ? ["더 많이 입력한 금액", -left, "text-red-700"] : ["남은 금액", left, left ? "text-brand-blue" : "text-emerald-700"],
+  ];
+  return (
+    <div className="rounded-xl bg-slate-50 border border-ui-border px-4 py-2" aria-live="polite">
+      <dl className="m-0">
+        {rows.map(([k, v, tone]) => (
+          <div key={k} className="flex flex-wrap items-baseline justify-between gap-x-3 py-2 border-b border-ui-border last:border-b-0">
+            <dt className="text-[15px] text-slate-700">{k}</dt>
+            <dd className={`m-0 ml-auto text-[17px] font-semibold tabular-nums whitespace-nowrap ${tone}`}>{won(v)}</dd>
+          </div>
+        ))}
+      </dl>
+      {left === 0 && <p className="pb-2 text-[14px] text-emerald-700 leading-relaxed">{c.joint ? "본인 몫" : "매수가"}과 딱 맞습니다.</p>}
+      {left < 0 && <p className="pb-2 text-[14px] text-red-700 leading-relaxed">{c.joint ? "계약서에 적힌 전체 금액을 입력했다면, 그중 본인이 내는 금액으로 바꿔 주세요." : "매매계약서의 지급 금액과 매수가를 다시 확인해 주세요."}</p>}
+    </div>
+  );
+}
+
 const badge = { check: "bg-red-50 text-red-700", look: "bg-amber-50 text-amber-800", info: "bg-slate-100 text-slate-700" } as const;
 
 export function SignalCard({ s, open = false, extra }: { s: Signal; open?: boolean; extra?: ReactNode }) {

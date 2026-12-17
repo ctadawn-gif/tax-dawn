@@ -15,7 +15,7 @@ export type FundDate = { inDate?: string; stage?: "" | StageKey };
 export type PlanState = {
   propType: "house" | "officetel" | "commercial";
   buyerType: "solo" | "joint" | "corp";
-  price: Money; myShare: Money;
+  price: Money; myShare: Money; sharePct?: string;
   zone: Partial<Record<ZoneKey, boolean>>;
   region: { sido: string; area: string } | null;
   dates: {
@@ -46,7 +46,8 @@ export type Ctx = {
   own: number; debt: number; total: number; diff: number; hasMoney: boolean;
   pay: { transfer: number; assume: number; cash: number; reason: string }; paySum: number; moveIn: PlanState["moveIn"];
   incomeEntered: boolean; hasPre: boolean;
-  d: { pre: string; contract: string; mid: string; balance: string; preAmt: number };
+  d: { pre: string; contract: string; mid: string; balance: string; preAmt: number; depositAmt: number; midAmt: number; balanceAmt: number };
+  stageSum: number;
   extra: { amount: number; source: string };
   items: { key: string; label: string; amount: number; cls: "own" | "gift" | "bank" | "lease" | "priv" }[];
 };

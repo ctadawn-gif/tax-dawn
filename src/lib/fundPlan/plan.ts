@@ -27,6 +27,12 @@ export function samplePlan(): PlanState {
   };
 }
 
+/** 매수가와 지분율로 본인 몫을 구한다. 1원이 안 되는 끝수는 다른 명의자 몫으로 남는다 */
+export function shareOf(price: PlanState["price"], pct: string): PlanState["myShare"] {
+  const h = Math.round(Number(pct) * 100);
+  return price && h > 0 ? Math.floor((Number(price) * h) / 10000) : "";
+}
+
 export function verdict(c: Ctx): { tone: "" | "ok" | "bad"; text: string } {
   if (!c.B) return { tone: "", text: c.joint ? "매수가와 본인 몫을 입력해 주세요." : "매수가를 입력해 주세요." };
   if (!c.hasMoney) return { tone: "", text: "금액을 입력하면 매수가와 맞는지 바로 알려 드립니다." };

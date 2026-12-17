@@ -3,12 +3,12 @@
 import { useMemo, useRef, useState } from "react";
 import Link from "next/link";
 import {
-  REGION, REL, evaluate, regionInfo,
+  REGION, REL, evaluate, regionInfo, won,
   type Gift, type Money, type PlanState, type PrivLoan, type Rel, type ZoneKey,
 } from "@/lib/fundPlan/criteria";
-import { blankPlan, samplePlan } from "@/lib/fundPlan/plan";
-import { Choice, DateField, FlowDates, Group, MoneyField, No, SelectField, TextField } from "./fields";
-import { FundBar, SumTable, Verdict } from "./Summary";
+import { blankPlan, samplePlan, shareOf } from "@/lib/fundPlan/plan";
+import { Choice, DateField, FlowDates, Group, MoneyField, No, PercentField, SelectField, TextField } from "./fields";
+import { FundBar, StageTally, SumTable, Verdict } from "./Summary";
 import ResultView from "./ResultView";
 
 /*
@@ -104,6 +104,8 @@ export default function Diagnosis({ example = false }: { example?: boolean }) {
     ["mid", "midAmt", "중도금 지급일", "중도금"],
     ["balance", "balanceAmt", "잔금 지급일", "잔금"],
   ];
+  // 잔금을 뺀 나머지를 냈을 때 잔금으로 남는 금액
+  const balanceRest = c.B - (c.stageSum - c.d.balanceAmt);
   if (hasPre) dateRows.unshift(["pre", "preAmt", "가계약금(약정금)을 낸 날", "가계약금(약정금)"]);
 
   return (
@@ -145,8 +147,19 @@ export default function Diagnosis({ example = false }: { example?: boolean }) {
                         <Choice key={v} type="radio" name="buyerType" checked={s.buyerType === v} onChange={() => edit(() => ({ buyerType: v }))}>{t}</Choice>
                       ))}
                     </Group>
-                    <MoneyField label="매수가(총 거래금액)" hint="계약서에 적힌 실제 거래금액입니다." value={s.price} onChange={(v) => edit(() => ({ price: v }))} />
-                    {s.buyerType === "joint" && <MoneyField label="본인 몫" hint="공동명의인 경우에만 본인 지분에 해당하는 금액을 입력하세요." value={s.myShare} onChange={(v) => edit(() => ({ myShare: v }))} />}
+                    <MoneyField label="매수가(총 거래금액)" hint="계약서에 적힌 실제 거래금액입니다." value={s.price} onChange={(v) => edit((p) => ({ price: v, ...(p.sharePct ? { myShare: shareOf(v, p.sharePct) } : {}) }))} />
+                    {s.buyerType === "joint" && (
+                      <div className="space-y-3">
+                        <div className="grid grid-cols-1 sm:grid-cols-[150px_minmax(0,1fr)] gap-3 items-start">
+                          <PercentField label="본인 지분" value={s.sharePct ?? ""} onChange={(v) => edit((p) => ({ sharePct: v, myShare: shareOf(p.price, v) }))} />
+                          <MoneyField label="본인 몫" value={s.myShare} onChange={(v) => edit(() => ({ myShare: v, sharePct: "" }))} />
+                        </div>
+                        <p className="text-[14px] text-slate-600 leading-relaxed">5대5라면 지분에 50을 입력하세요. 본인 몫이 자동으로 계산됩니다. 금액을 직접 입력해도 됩니다.</p>
+                        {c.price > 0 && c.B > 0 && (c.B <= c.price
+                          ? <p className={note}>본인 몫은 <b className="font-semibold text-text-primary tabular-nums">{won(c.B)}</b>, 나머지 명의자 몫은 <b className="font-semibold text-text-primary tabular-nums">{won(c.price - c.B)}</b>입니다.</p>
+                          : <p className="text-[15px] text-red-700 leading-relaxed">본인 몫이 매수가보다 많습니다. 금액을 다시 확인해 주세요.</p>)}
+                      </div>
+                    )}
                     <div>
                       <div className="grid sm:grid-cols-2 gap-3">
                         <SelectField label="시, 도" value={s.region?.sido ?? ""} onChange={(v) => setRegion(v, "")} options={[["", "선택하세요"], ...REGION.sido.map((x): [string, string] => [x, x])]} />
@@ -163,13 +176,25 @@ export default function Diagnosis({ example = false }: { example?: boolean }) {
                       <summary className="cursor-pointer px-4 md:px-5 py-4 text-[16px] font-semibold text-text-primary leading-relaxed">지급 날짜도 확인하기(선택)</summary>
                       <div className="px-4 md:px-5 pb-5 space-y-5">
                         <p className={note}>계약금, 중도금, 잔금의 날짜와 금액을 입력하세요. 공동명의라면 본인이 내는 금액만 입력합니다. 날짜를 입력하면 2단계와 3단계에서 돈이 언제 들어오고 언제 쓰이는지도 적을 수 있습니다.</p>
+                        <p className="text-[15px] font-semibold text-text-primary leading-relaxed">{c.B > 0
+                          ? `${hasPre ? "가계약금부터" : "계약금부터"} 잔금까지 더해서 ${won(c.B)}이 되어야 합니다.`
+                          : s.buyerType === "joint" ? "위에서 매수가와 본인 지분을 먼저 입력하면 얼마가 남았는지 알려 드립니다." : "위에서 매수가를 먼저 입력하면 얼마가 남았는지 알려 드립니다."}</p>
                         <Choice type="checkbox" name="hasPre" checked={hasPre} onChange={(on) => setDate("hasPre", on)}>계약 전에 가계약금이나 약정금을 먼저 냈습니다.</Choice>
                         {dateRows.map(([dk, ak, dl, al]) => (
                           <div key={dk} className="grid grid-cols-1 sm:grid-cols-2 gap-3">
                             <DateField label={dl} value={s.dates[dk]} onChange={(v) => setDate(dk, v)} />
-                            <MoneyField label={al} value={s.dates[ak]} onChange={(v) => setDate(ak, v)} />
+                            <div>
+                              <MoneyField label={al} value={s.dates[ak]} onChange={(v) => setDate(ak, v)} />
+                              {dk === "balance" && balanceRest > 0 && c.stageSum > c.d.balanceAmt && balanceRest !== c.d.balanceAmt && (
+                                <button type="button" onClick={() => setDate("balanceAmt", balanceRest)}
+                                  className="mt-2 w-full rounded-xl border border-brand-blue bg-white px-4 py-3 text-[15px] font-semibold text-brand-blue leading-snug tabular-nums hover:bg-blue-50 transition-colors cursor-pointer">
+                                  잔금에 {won(balanceRest)} 넣기
+                                </button>
+                              )}
+                            </div>
                           </div>
                         ))}
+                        <StageTally c={c} />
                       </div>
                     </details>
                   </div>

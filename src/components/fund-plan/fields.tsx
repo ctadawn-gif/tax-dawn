@@ -35,6 +35,23 @@ export function MoneyField({ label, no, hint, value, onChange, placeholder = "0"
   );
 }
 
+/** 지분율. 소수점 아래 두 자리까지만 받는다 */
+export function PercentField({ label, hint, value, onChange }: { label: string; hint?: string; value: string; onChange: (v: string) => void }) {
+  const id = useId();
+  return (
+    <div>
+      <label htmlFor={id} className={lab}>{label}</label>
+      <div className="relative">
+        <input id={id} type="text" inputMode="decimal" autoComplete="off" placeholder="50" value={value} aria-describedby={hint ? `${id}-h` : undefined}
+          onChange={(e) => { const v = e.target.value.replace(/[^0-9.]/g, ""); if (/^\d{0,3}(\.\d{0,2})?$/.test(v) && Number(v || 0) <= 100) onChange(v); }}
+          className={`${box} pl-4 pr-10 py-3 text-right text-[17px] font-semibold tabular-nums`} />
+        <span className="absolute right-4 top-1/2 -translate-y-1/2 text-[15px] text-text-secondary">%</span>
+      </div>
+      {hint && <p id={`${id}-h`} className="mt-1 text-[14px] text-slate-600 leading-relaxed">{hint}</p>}
+    </div>
+  );
+}
+
 export function SelectField({ label, value, onChange, options }: { label: string; value: string; onChange: (v: string) => void; options: [string, string][] }) {
   return (
     <label className="block min-w-0">
