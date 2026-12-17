@@ -105,8 +105,9 @@ export default function Diagnosis({ example = false }: { example?: boolean }) {
     ["balance", "balanceAmt", "잔금 지급일", "잔금"],
   ];
   if (hasPre) dateRows.unshift(["pre", "preAmt", "가계약금(약정금)을 낸 날", "가계약금(약정금)"]);
-  // i번째 칸까지 냈을 때 남는 금액
-  const leftAfter = (i: number) => dateRows.slice(0, i + 1).reduce((left, [, ak]) => left - (Number(s.dates[ak]) || 0), c.B);
+  // 남은 금액은 금액이 들어 있는 칸 중 맨 뒤 칸에만 보여 준다
+  const lastFilled = dateRows.reduce((last, [, ak], i) => (s.dates[ak] ? i : last), -1);
+  const left = c.B - c.stageSum;
 
   return (
     <div ref={top} className="scroll-mt-[60px] md:scroll-mt-4">
@@ -185,9 +186,9 @@ export default function Diagnosis({ example = false }: { example?: boolean }) {
                             <DateField label={dl} value={s.dates[dk]} onChange={(v) => setDate(dk, v)} />
                             <div>
                               <MoneyField label={al} value={s.dates[ak]} onChange={(v) => setDate(ak, v)} />
-                              {c.B > 0 && !!s.dates[ak] && (
-                                <p className={`mt-0.5 text-[14px] text-right leading-relaxed tabular-nums ${leftAfter(i) < 0 ? "text-red-700" : "text-slate-600"}`}>
-                                  {leftAfter(i) < 0 ? `${won(-leftAfter(i))} 더 많습니다.` : leftAfter(i) ? `${won(leftAfter(i))} 남았습니다.` : "남은 금액이 없습니다."}
+                              {c.B > 0 && i === lastFilled && (
+                                <p className={`mt-0.5 text-[14px] text-right leading-relaxed tabular-nums ${left < 0 ? "text-red-700" : "text-slate-600"}`}>
+                                  {left < 0 ? `${won(-left)} 더 많습니다.` : left ? `${won(left)} 남았습니다.` : "남은 금액이 없습니다."}
                                 </p>
                               )}
                             </div>
