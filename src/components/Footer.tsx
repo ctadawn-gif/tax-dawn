@@ -1,3 +1,5 @@
+import Link from "next/link";
+
 export default function Footer() {
   return (
     <footer className="bg-brand-navy text-white/70 px-6 py-12">
@@ -9,9 +11,14 @@ export default function Footer() {
               <p>대표자: 김근량, 고유빈 &nbsp;|&nbsp; 사업자등록번호: 653-09-02917</p>
               <p>서울 송파구 위례서로 252, 유원플러스송파 610호</p>
               <p>Tel. 010-3262-3295</p>
+              <p>영업시간 오전 9시부터 오후 7시까지</p>
+              <p>영업시간 외에도 문자나 이메일로 문의를 남겨 주시면 확인하는 대로 답변드립니다.</p>
             </div>
           </div>
-          <div className="flex gap-4 items-start">
+          <div className="flex flex-wrap gap-x-4 gap-y-2 items-start md:max-w-[300px] md:justify-end">
+            <Link href="/about" className="text-[13px] text-white/50 hover:text-white transition-colors no-underline">소개</Link>
+            <Link href="/cases" className="text-[13px] text-white/50 hover:text-white transition-colors no-underline">질문과 답</Link>
+            <Link href="/updates" className="text-[13px] text-white/50 hover:text-white transition-colors no-underline">계산기 업데이트 내역</Link>
             <a href="https://blog.naver.com/tax_dawn" target="_blank" rel="noopener noreferrer" className="text-[13px] text-white/50 hover:text-white transition-colors no-underline">블로그</a>
             <a href="https://naver.me/5yP5BKUk" target="_blank" rel="noopener noreferrer" className="text-[13px] text-white/50 hover:text-white transition-colors no-underline">네이버 플레이스</a>
             <a href="https://talk.naver.com/ct/wbwmjv1?frm=mnmb&frm=nmb_detail#nafullscreen" target="_blank" rel="noopener noreferrer" className="text-[13px] text-white/50 hover:text-white transition-colors no-underline">톡톡 문의</a>

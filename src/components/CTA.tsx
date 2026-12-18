@@ -214,6 +214,9 @@ export default function CTA() {
           >
             오시는 길
           </a>
+          <Link href="/about" className="no-underline flex items-center justify-center w-full h-12 border border-slate-200 bg-white text-slate-700 rounded-[12px] text-[15px] font-semibold active:bg-slate-100 transition-colors tracking-tight">
+            세무사 소개 자세히 보기
+          </Link>
         </div>
       </section>
 
@@ -351,6 +354,9 @@ export default function CTA() {
                 />
               </svg>
             </a>
+            <Link href="/about" className="inline-flex items-center gap-2 px-6 py-3 bg-white border border-ui-border rounded-xl font-semibold text-[15px] text-text-primary hover:border-brand-blue hover:text-brand-blue transition-all no-underline">
+              세무사 소개 자세히 보기
+            </Link>
           </div>
         </div>
       </section>

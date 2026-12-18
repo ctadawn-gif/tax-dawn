@@ -127,6 +127,7 @@ export default function Services() {
             </Link>
           ))}
         </div>
+        <div className="mt-6"><Link href="/updates" className="block text-center text-[14px] text-text-secondary underline underline-offset-4 hover:text-brand-blue transition-colors">계산기 업데이트 내역과 근거 법령 보기</Link></div>
       </section>
 
       {/* ── Desktop: 첫 카드(상속·증여)와 마지막 카드(진단)만 넓게, 나머지 6개는 3열 ─────────────────────────── */}
@@ -172,6 +173,7 @@ export default function Services() {
               </Link>
             ))}
           </div>
+          <div className="mt-10"><Link href="/updates" className="block text-center text-[14px] text-text-secondary underline underline-offset-4 hover:text-brand-blue transition-colors">계산기 업데이트 내역과 근거 법령 보기</Link></div>
         </div>
       </section>
     </>

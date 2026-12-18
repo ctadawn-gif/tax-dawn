@@ -5,11 +5,13 @@ import Link from "next/link";
 import { getNavPromo, type NavPromo } from "@/lib/season";
 
 const navLinks: { label: string; href: string; external?: boolean }[] = [
+  { label: "소개", href: "/about" },
   { label: "계산기", href: "/#calculators" },
   { label: "자료실", href: "/resources" },
   { label: "상담 안내", href: "/#contact" },
   { label: "오시는 길", href: "/#location" },
   { label: "블로그", href: "/blog" },
+  { label: "질문과 답", href: "/cases" },
 ];
 
 const noopSubscribe = () => () => {};

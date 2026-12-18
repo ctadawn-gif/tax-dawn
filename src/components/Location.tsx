@@ -112,6 +112,7 @@ export default function Location() {
             유원플러스송파 610호
           </p>
 
+          <p className="text-[14px] text-slate-600 leading-[1.6] tracking-tight mb-3">영업시간 오전 9시부터 오후 7시까지<br />영업시간 외에도 문자나 이메일로 문의를 남겨 주시면 확인하는 대로 답변드립니다.</p>
           <div className="bg-amber-50 rounded-md px-3 py-2 text-[13px] text-amber-600 font-medium tracking-tight flex items-center">
             ※ 방문 상담은 예약 후 가능합니다
           </div>
@@ -183,6 +184,7 @@ export default function Location() {
                 <p className="text-[12.5px] md:text-[13px] text-text-secondary">
                   방문 상담은 예약 후 가능합니다
                 </p>
+                <p className="text-[12.5px] md:text-[13px] text-text-secondary mt-1">영업시간 오전 9시부터 오후 7시까지. 영업시간 외에도 문자나 이메일로 문의를 남겨 주시면 확인하는 대로 답변드립니다.</p>
               </div>
               <a
                 href={PLACE_URL}

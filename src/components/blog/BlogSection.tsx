@@ -78,6 +78,7 @@ export default async function BlogSection() {
         >
           전체 글 보기
         </Link>
+        <p className="mt-6 text-center text-[14px] text-text-secondary">상속·증여 궁금증은 <Link href="/cases" className="font-semibold text-brand-blue underline underline-offset-4">세금 질문과 답</Link>에서 상황별로 정리해 두었습니다.</p>
       </div>
     </section>
   );
