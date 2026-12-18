@@ -3,6 +3,7 @@
 import Image from "next/image";
 import Link from "next/link";
 import { useState } from "react";
+import DawnSky from "@/components/DawnSky";
 
 // 첫 화면: 새벽 하늘이 한 번 천천히 밝아지고, 그 위에서 "어떤 도움이 필요하신가요?"를 묻는다.
 // 고르면 담당 세무사와 맞는 메뉴가 바로 아래 한 줄로 나오고, 안 고르면 그대로 아래 홈페이지로 내려가면 된다.
@@ -23,43 +24,21 @@ const NEEDS: Need[] = [
   { id: "income", label: "종합소득세", who: "kim", links: [["종합소득세 신고대행 안내", "/income-tax"], ["종합소득세 계산기", "/calculator/income-tax"]] },
 ];
 
-// 로고의 물결 줄처럼, 아래로 갈수록 간격이 넓어지는 수면
-const WATER = [0, 7, 15, 25, 37, 51, 67, 85, 105, 127];
-
 export default function HelpHero() {
   const [pick, setPick] = useState<string | null>(null);
   const need = NEEDS.find((n) => n.id === pick) ?? null;
   const p = need ? PEOPLE[need.who] : null;
 
   return (
-    <section className="dawn relative overflow-hidden bg-[#0b1326] text-white">
-      {/* 하늘: 밤색 위에 새벽빛이 한 번 번진다 */}
-      <div className="dawn-glow absolute inset-0" aria-hidden="true" />
-      <div className="dawn-sun absolute left-1/2 bottom-[120px] md:bottom-[152px] w-[340px] h-[340px] md:w-[520px] md:h-[520px] rounded-full" aria-hidden="true" />
-      {/* 수면: 로고의 가로줄 */}
-      <svg className="absolute inset-x-0 bottom-0 w-full h-[120px] md:h-[152px]" viewBox="0 0 1440 152" preserveAspectRatio="none" aria-hidden="true">
-        <defs>
-          <linearGradient id="dawn-reflect" gradientUnits="userSpaceOnUse" x1="0" x2="1440" y1="0" y2="0">
-            <stop offset="0" stopColor="#ffffff" stopOpacity="0.12" />
-            <stop offset="0.38" stopColor="#ffffff" stopOpacity="0.18" />
-            <stop offset="0.5" stopColor="#ffc98f" stopOpacity="0.9" />
-            <stop offset="0.62" stopColor="#ffffff" stopOpacity="0.18" />
-            <stop offset="1" stopColor="#ffffff" stopOpacity="0.12" />
-          </linearGradient>
-        </defs>
-        <rect x="0" y="0" width="1440" height="152" fill="#0b1326" />
-        <g className="dawn-water">
-          {WATER.map((y, i) => (
-            <line key={y} x1="0" x2="1440" y1={y + 4} y2={y + 4} stroke="url(#dawn-reflect)" strokeWidth={1 + i * 0.12} />
-          ))}
-        </g>
-      </svg>
+    <section className="relative overflow-hidden bg-[#0b1326] text-white min-h-[620px] lg:min-h-[680px]">
+      {/* 하늘과 물결: 화면에서 직접 그리는 움직이는 그림 */}
+      <DawnSky className="absolute inset-0 w-full h-full" />
 
-      <div className="dawn-content relative z-10 px-5 md:px-6 pt-16 md:pt-24 pb-[176px] md:pb-[216px] max-w-[960px] mx-auto text-center">
+      <div className="dawn-content relative z-10 px-5 md:px-6 pt-16 md:pt-24 lg:pt-28 pb-[168px] lg:pb-[200px] max-w-[1200px] mx-auto text-center lg:text-left">
         <p className="text-[14px] md:text-[15px] text-white/60 mb-3">안녕하세요, 세무회계 새벽입니다</p>
-        <h1 className="text-[30px] md:text-[48px] font-semibold leading-[1.25] tracking-tight">어떤 도움이 필요하신가요?</h1>
+        <h1 className="text-[30px] md:text-[48px] lg:text-[56px] font-semibold leading-[1.2] tracking-tight">어떤 도움이<br className="hidden lg:block" /> 필요하신가요?</h1>
 
-        <ul className="mt-8 md:mt-10 flex flex-wrap justify-center gap-2.5" role="list">
+        <ul className="mt-8 md:mt-10 flex flex-wrap justify-center lg:justify-start gap-2.5 lg:max-w-[620px]" role="list">
           {NEEDS.map((n) => {
             const on = n.id === pick;
             return (
@@ -80,7 +59,7 @@ export default function HelpHero() {
         </ul>
 
         {need && p && (
-          <div className="mt-6 mx-auto max-w-[640px] bg-white text-text-primary rounded-2xl p-5 text-left flex flex-col sm:flex-row sm:items-center gap-4">
+          <div className="mt-6 mx-auto lg:mx-0 max-w-[640px] bg-white text-text-primary rounded-2xl p-5 text-left flex flex-col sm:flex-row sm:items-center gap-4">
             <div className="flex items-center gap-3 flex-none">
               <div className="w-12 h-12 rounded-full overflow-hidden bg-ui-surface">
                 <Image src={p.img} alt={p.name} width={48} height={48} className="w-full h-full object-cover object-top" />
