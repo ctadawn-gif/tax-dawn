@@ -1,6 +1,6 @@
 import AnnouncementBar from "@/components/AnnouncementBar";
 import Navbar from "@/components/Navbar";
-import Hero from "@/components/Hero";
+import HelpHero from "@/components/HelpHero";
 import Problem from "@/components/Problem";
 import Services from "@/components/Services";
 import Testimonials from "@/components/Testimonials";
@@ -20,7 +20,7 @@ export default function Home() {
       <Navbar />
       <main>
         <FadeInOnScroll>
-          <Hero />
+          <HelpHero />
         </FadeInOnScroll>
         <FadeInOnScroll delay={100}>
           <Services />
