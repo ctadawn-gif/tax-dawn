@@ -19,9 +19,7 @@ export default function Home() {
       <AnnouncementBar />
       <Navbar />
       <main>
-        <FadeInOnScroll>
-          <HelpHero />
-        </FadeInOnScroll>
+        <HelpHero />
         <FadeInOnScroll delay={100}>
           <Services />
         </FadeInOnScroll>

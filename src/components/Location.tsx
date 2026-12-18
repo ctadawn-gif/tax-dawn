@@ -1,6 +1,7 @@
 "use client";
 
 import { useEffect, useRef } from "react";
+import DawnMark from "@/components/DawnMark";
 
 const PLACE_URL = "https://naver.me/5yP5BKUk";
 const KAKAO_MAP_SEARCH_URL = "https://map.kakao.com/link/search/서울 송파구 위례서로 252";
@@ -79,10 +80,8 @@ export default function Location() {
       {/* ── Mobile ─────────────────────────── */}
       <section className="md:hidden bg-white py-16 px-5 w-full flex flex-col">
         <div className="mb-6 flex flex-col items-start">
-          <div className="inline-flex items-center justify-center bg-slate-100 text-slate-600 rounded-full px-3 py-1.5 text-[13px] font-semibold mb-3 tracking-tight">
-            오시는 길
-          </div>
-          <h2 className="text-[24px] font-bold text-slate-900 leading-snug tracking-tight">
+          <p className="text-[13px] font-medium text-text-secondary mb-3 flex items-center gap-2"><DawnMark className="text-slate-400" />오시는 길</p>
+          <h2 className="text-[24px] font-semibold text-slate-900 leading-snug tracking-tight">
             세무회계 새벽
           </h2>
         </div>
@@ -162,12 +161,10 @@ export default function Location() {
       <section
         className="hidden md:block relative pt-14 md:pt-24 pb-14 md:pb-20 px-5 md:px-6"
       >
-        <div className="max-w-[1000px] mx-auto">
-          <div className="text-center mb-8 md:mb-10">
-            <span className="inline-block px-3 md:px-4 py-1 md:py-1.5 rounded-full bg-blue-50 text-brand-blue text-[12px] md:text-[13px] font-bold tracking-wide border border-blue-100 mb-3 md:mb-4">
-              오시는 길
-            </span>
-            <h2 className="text-[24px] md:text-3xl lg:text-4xl font-extrabold text-text-primary tracking-tight leading-tight">
+        <div className="max-w-[1200px] mx-auto">
+          <div className="mb-8 md:mb-10">
+            <p className="text-[14px] font-medium text-text-secondary mb-4 flex items-center gap-2"><DawnMark className="text-slate-400" />오시는 길</p>
+            <h2 className="text-[24px] md:text-3xl lg:text-4xl font-semibold text-text-primary tracking-tight leading-tight">
               세무회계 새벽
             </h2>
           </div>

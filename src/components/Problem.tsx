@@ -1,3 +1,5 @@
+import DawnMark from "@/components/DawnMark";
+
 const problems = [
   {
     icon: (
@@ -14,7 +16,7 @@ const problems = [
       <>
         무신고 가산세 20%가 붙어
         <br />
-        <span className="text-red-500">3,600만 원을 추가로 납부</span>하게 됩니다.
+        <span className="text-[#b4441c]">3,600만 원을 추가로 납부</span>하게 됩니다.
       </>
     ),
     footer: '신고 기한 안에 상담만 받았어도 막을 수 있는 돈입니다.',
@@ -35,7 +37,7 @@ const problems = [
       <>
         장부 작성 시 종합소득세 약 400만 원,
         <br />
-        <span className="text-red-500">추계신고 시 약 4,800만 원 + 무기장 가산세.</span>
+        <span className="text-[#b4441c]">추계신고 시 약 4,800만 원 + 무기장 가산세.</span>
       </>
     ),
   },
@@ -53,7 +55,7 @@ const problems = [
     flow: ["자금조달계획서", "부동산원·구청 소명", "국세청 자금출처조사"],
     highlight: (
       <>
-        증여세 2,000만 원 + <span className="text-red-500">무신고 가산세 20%(400만 원)</span>
+        증여세 2,000만 원 + <span className="text-[#b4441c]">무신고 가산세 20%(400만 원)</span>
         <br />
         소명 단계가 올라갈수록 추징 금액이 커집니다.
       </>
@@ -79,7 +81,7 @@ const MOBILE_CARDS: MobileCard[] = [
   {
     num: "01",
     iconBg: "bg-red-50",
-    iconColor: "text-red-500",
+    iconColor: "text-[#b4441c]",
     icon: (
       <svg xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" strokeWidth={2} stroke="currentColor" className="w-[18px] h-[18px]">
         <path strokeLinecap="round" strokeLinejoin="round" d="M12 6v6h4.5m4.5 0a9 9 0 1 1-18 0 9 9 0 0 1 18 0Z" />
@@ -128,7 +130,7 @@ export default function Problem() {
       {/* ── Mobile ─────────────────────────── */}
       <section className="md:hidden bg-slate-50 py-16 px-5 w-full">
         <div className="flex flex-col mb-8 w-full">
-          <p className="text-[13px] font-medium text-text-secondary mb-3">놓치면 손해입니다</p>
+          <p className="text-[13px] font-medium text-text-secondary mb-3 flex items-center gap-2"><DawnMark className="text-slate-400" />놓치면 손해입니다</p>
           <h2 className="text-[26px] font-semibold text-slate-900 leading-[1.35] tracking-tight">
             세금, 이렇게
             <br />
@@ -143,7 +145,6 @@ export default function Problem() {
               className="bg-white rounded-2xl border border-ui-border p-5 flex flex-col w-full"
             >
               {/* 아이콘 원은 뺌 — 번호와 숫자가 주인공 */}
-              <span className="text-[12px] text-text-secondary tabular-nums mb-3 block">{card.num}</span>
 
               <h3 className="text-[18px] font-semibold text-slate-900 mb-2 leading-[1.4] tracking-tight">
                 {card.title}
@@ -178,11 +179,11 @@ export default function Problem() {
               )}
 
               <div
-                className={`bg-red-50 rounded-lg px-3 py-2.5 flex items-center justify-center w-full ${
+                className={`bg-[#fbf1ea] rounded-lg px-3 py-2.5 flex items-center justify-center w-full ${
                   card.footer ? "mb-2.5" : ""
                 }`}
               >
-                <span className="text-[15px] font-semibold text-red-600 tracking-tight">
+                <span className="text-[15px] font-semibold text-[#9a3412] tracking-tight">
                   {card.highlightBig && (
                     <span className="text-[17px] font-semibold">{card.highlightBig}</span>
                   )}
@@ -201,59 +202,48 @@ export default function Problem() {
         </div>
       </section>
 
-      {/* ── Desktop: 아이콘 원 없이 숫자가 주인공 ─────────────────────────── */}
-      <section className="hidden md:block pt-24 pb-32 px-6 bg-ui-surface">
-
-      <div className="max-w-[1200px] mx-auto">
-        <div className="text-center mb-16">
-          <p className="text-[14px] font-medium text-text-secondary mb-3">놓치면 손해입니다</p>
-          <h2 className="text-3xl md:text-[44px] font-semibold text-text-primary tracking-tight leading-tight">
-            세금, 이렇게 손해 보고 계십니다
-          </h2>
-        </div>
-
-        <div className="grid grid-cols-1 md:grid-cols-3 gap-6 items-stretch">
-          {problems.map((p, i) => (
-            <div
-              key={i}
-              className="bg-white rounded-2xl p-8 lg:p-10 border border-ui-border flex flex-col"
-            >
-              <span className="text-text-secondary text-sm tabular-nums mb-2 block">
-                {p.label}
-              </span>
-              <h3 className="text-xl lg:text-2xl font-semibold text-text-primary mb-5 leading-snug">
-                {p.title}
-              </h3>
-              <div className="text-[14px] md:text-[15px] leading-relaxed text-text-secondary flex-grow flex flex-col gap-3 md:gap-4">
-                {p.flow && (
-                  <div className="bg-ui-surface rounded-lg p-3 text-[13px] font-medium text-brand-navy border border-ui-border flex flex-wrap gap-1 items-center">
-                    {p.flow.map((step, j) => (
-                      <span key={j} className="flex items-center gap-1">
-                        {j > 0 && (
-                          <span className="text-brand-blue">→</span>
-                        )}
-                        <span>{step}</span>
-                      </span>
-                    ))}
-                  </div>
-                )}
-                {p.paragraphs.map((text, j) => (
-                  <p key={j}>{text}</p>
-                ))}
-                {p.highlight && (
-                  <div className="highlight-box p-4 rounded mt-auto">
-                    <p className="text-text-primary font-medium">
-                      {p.highlight}
-                    </p>
-                  </div>
-                )}
-                {p.footer && <p className="mt-auto pt-2">{p.footer}</p>}
-              </div>
+      {/* ── Desktop: 왼쪽 제목, 오른쪽에 사례를 위아래로 ─────────────────────────── */}
+      <section className="hidden md:block pt-24 pb-28 px-6 bg-ui-surface">
+        <div className="max-w-[1200px] mx-auto grid grid-cols-12 gap-10 lg:gap-16">
+          <div className="col-span-12 lg:col-span-4">
+            <div className="lg:sticky lg:top-28">
+              <p className="text-[14px] font-medium text-text-secondary mb-4 flex items-center gap-2"><DawnMark className="text-slate-400" />놓치면 손해입니다</p>
+              <h2 className="text-[36px] lg:text-[40px] font-semibold text-text-primary tracking-tight leading-[1.25]">
+                세금, 이렇게
+                <br />
+                손해 보고 계십니다
+              </h2>
             </div>
-          ))}
+          </div>
+
+          <div className="col-span-12 lg:col-span-8 flex flex-col gap-5">
+            {problems.map((p, i) => (
+              <article key={i} className="bg-white rounded-2xl p-8 border border-ui-border grid grid-cols-12 gap-8">
+                <div className="col-span-7 flex flex-col gap-3 text-[15px] leading-relaxed text-text-secondary">
+                  <h3 className="text-[22px] font-semibold text-text-primary leading-snug mb-1">{p.title}</h3>
+                  {p.flow && (
+                    <p className="text-[13px] font-medium text-text-primary flex flex-wrap gap-1.5 items-center">
+                      {p.flow.map((step, j) => (
+                        <span key={j} className="flex items-center gap-1.5">
+                          {j > 0 && <span className="text-slate-400">→</span>}
+                          <span>{step}</span>
+                        </span>
+                      ))}
+                    </p>
+                  )}
+                  {p.paragraphs.map((text, j) => (
+                    <p key={j}>{text}</p>
+                  ))}
+                  {p.footer && <p className="text-text-primary">{p.footer}</p>}
+                </div>
+                <div className="col-span-5 self-center bg-ui-surface rounded-xl p-5 border border-ui-border">
+                  <p className="text-[15px] text-text-primary font-medium leading-relaxed">{p.highlight}</p>
+                </div>
+              </article>
+            ))}
+          </div>
         </div>
-      </div>
-    </section>
+      </section>
     </>
   );
 }

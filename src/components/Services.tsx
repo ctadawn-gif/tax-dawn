@@ -1,3 +1,4 @@
+import DawnMark from "@/components/DawnMark";
 import Link from "next/link";
 
 // 상속·증여세가 사무소 전문 분야라 맨 앞, PC에서는 넓은 카드
@@ -77,19 +78,27 @@ const services = [
   },
 ];
 
-// 넓게 보여 줄 카드: 첫 카드와 마지막 카드
-const isWide = (i: number) => i === 0 || i === services.length - 1;
+// 자주 쓰는 두 개(상속·증여, 자금조달계획서 진단)는 크게, 나머지는 목록으로
+const FEATURED = ["/calculator/inherit-gift", "/calculator/fund-plan"];
+const featured = FEATURED.map((h) => services.find((s) => s.href === h)!);
+const rest = services.filter((s) => !FEATURED.includes(s.href));
+// 번호("01")는 화면에서 빼고, 뜻이 있는 꼬리표("집을 살 때")만 보여 준다
+const tag = (label: string) => (/^\d+$/.test(label) ? null : label);
+
+const Arrow = ({ className = "" }: { className?: string }) => (
+  <svg className={`w-5 h-5 shrink-0 ${className}`} fill="none" stroke="currentColor" strokeWidth={2} viewBox="0 0 24 24" aria-hidden="true">
+    <path strokeLinecap="round" strokeLinejoin="round" d="M9 5l7 7-7 7" />
+  </svg>
+);
 
 export default function Services() {
   return (
     <>
       <div id="calculators" className="scroll-mt-16" />
       {/* ── Mobile ─────────────────────────── */}
-      <section
-        className="md:hidden bg-white px-5 py-14 w-full"
-      >
+      <section className="md:hidden bg-white px-5 py-14 w-full">
         <div className="mb-8">
-          <p className="text-[13px] font-medium text-text-secondary mb-3">무료 세금 계산기 7종</p>
+          <p className="text-[13px] font-medium text-text-secondary mb-3 flex items-center gap-2"><DawnMark className="text-slate-400" />무료 세금 계산기 7종</p>
           <h2 className="text-[24px] font-semibold text-slate-900 leading-[1.35] tracking-tight">
             검색 10번 하는 시간에,
             <br />
@@ -98,82 +107,74 @@ export default function Services() {
         </div>
 
         <div className="flex flex-col gap-3">
-          {services.map((s, i) => (
-            <Link
-              key={i}
-              href={s.href}
-              className="no-underline group bg-white rounded-2xl p-5 border border-ui-border active:bg-slate-50 transition-colors flex items-center gap-4"
-            >
-              <div className="flex flex-col flex-1 min-w-0">
-                <span className="text-text-secondary text-[12px] tabular-nums mb-1">
-                  {s.label}
-                </span>
-                <h3 className="text-[16px] font-semibold text-slate-900 leading-snug mb-1">
-                  {s.title}
-                </h3>
-                <p className="text-[13px] font-medium text-slate-500 leading-[1.45] tracking-tight">
-                  {s.shortDesc}
-                </p>
-              </div>
-              <svg
-                className="w-5 h-5 text-slate-400 shrink-0 group-active:text-brand-blue group-active:translate-x-0.5 transition-all"
-                fill="none"
-                stroke="currentColor"
-                strokeWidth={2.5}
-                viewBox="0 0 24 24"
-              >
-                <path strokeLinecap="round" strokeLinejoin="round" d="M9 5l7 7-7 7" />
-              </svg>
+          {featured.map((s) => (
+            <Link key={s.href} href={s.href} className="no-underline bg-white rounded-2xl p-5 border border-ui-border active:bg-slate-50 transition-colors">
+              {tag(s.label) && <span className="text-text-secondary text-[12px] mb-1 block">{tag(s.label)}</span>}
+              <h3 className="text-[18px] font-semibold text-slate-900 leading-snug mb-1.5">{s.title}</h3>
+              <p className="text-[14px] text-slate-500 leading-[1.55] tracking-tight mb-3">{s.description}</p>
+              <p className="text-[13px] text-text-primary flex items-start gap-2"><DawnMark className="text-slate-400 mt-[3px]" />{s.result}</p>
             </Link>
           ))}
         </div>
-        <div className="mt-6"><Link href="/updates" className="block text-center text-[14px] text-text-secondary underline underline-offset-4 hover:text-brand-blue transition-colors">계산기 업데이트 내역과 근거 법령 보기</Link></div>
+
+        <ul className="mt-4 border-t border-ui-border" role="list">
+          {rest.map((s) => (
+            <li key={s.href} className="border-b border-ui-border">
+              <Link href={s.href} className="no-underline flex items-center gap-4 py-4 active:bg-slate-50 transition-colors">
+                <div className="flex-1 min-w-0">
+                  <h3 className="text-[16px] font-semibold text-slate-900 leading-snug mb-0.5">{s.title}</h3>
+                  <p className="text-[13px] text-slate-500 leading-[1.45] tracking-tight">{s.shortDesc}</p>
+                </div>
+                <Arrow className="text-slate-300" />
+              </Link>
+            </li>
+          ))}
+        </ul>
+        <div className="mt-6"><Link href="/updates" className="block text-center text-[14px] text-text-secondary underline underline-offset-4 hover:text-text-primary transition-colors">계산기 업데이트 내역과 근거 법령 보기</Link></div>
       </section>
 
-      {/* ── Desktop: 첫 카드(상속·증여)와 마지막 카드(진단)만 넓게, 나머지 6개는 3열 ─────────────────────────── */}
-      <section className="hidden md:block pt-24 pb-32 px-6">
-        <div className="max-w-[1200px] mx-auto">
-          <div className="text-center mb-16">
-            <p className="text-[14px] font-medium text-text-secondary mb-3">무료 세금 계산기 7종</p>
-            <h2 className="text-3xl md:text-[44px] font-semibold text-text-primary tracking-tight leading-tight">
-              검색 10번 하는 시간에, 계산 1번이면 끝납니다
-            </h2>
+      {/* ── Desktop: 왼쪽 제목, 오른쪽에 큰 카드 두 개와 나머지 목록 ─────────────────────────── */}
+      <section className="hidden md:block pt-24 pb-28 px-6">
+        <div className="max-w-[1200px] mx-auto grid grid-cols-12 gap-10 lg:gap-16">
+          <div className="col-span-12 lg:col-span-4">
+            <div className="lg:sticky lg:top-28">
+              <p className="text-[14px] font-medium text-text-secondary mb-4 flex items-center gap-2"><DawnMark className="text-slate-400" />무료 세금 계산기 7종</p>
+              <h2 className="text-[36px] lg:text-[40px] font-semibold text-text-primary tracking-tight leading-[1.25]">
+                검색 10번 하는 시간에,
+                <br />
+                계산 1번이면 끝납니다
+              </h2>
+              <Link href="/updates" className="mt-8 inline-block text-[14px] text-text-secondary underline underline-offset-4 hover:text-text-primary transition-colors">계산기 업데이트 내역과 근거 법령 보기</Link>
+            </div>
           </div>
 
-          <div className="grid md:grid-cols-2 lg:grid-cols-3 gap-6 items-stretch">
-            {services.map((s, i) => (
-              <Link
-                key={s.href}
-                href={s.href}
-                className={`bg-white rounded-2xl p-8 border border-ui-border hover:border-slate-300 transition-colors flex flex-col group no-underline h-full ${
-                  isWide(i) ? "md:col-span-2 lg:col-span-3 lg:flex-row lg:items-center lg:gap-12" : ""
-                }`}
-              >
-                <div className={isWide(i) ? "lg:w-[320px] shrink-0" : ""}>
-                  <span className="text-text-secondary text-sm tabular-nums mb-2 block">{s.label}</span>
-                  <h3
-                    className={`font-semibold text-text-primary mb-4 lg:mb-0 leading-snug group-hover:text-brand-blue transition-colors ${
-                      isWide(i) ? "text-2xl" : "text-xl lg:mb-4"
-                    }`}
-                  >
+          <div className="col-span-12 lg:col-span-8">
+            <div className="grid grid-cols-2 gap-5">
+              {featured.map((s) => (
+                <Link key={s.href} href={s.href} className="no-underline group bg-white rounded-2xl p-7 border border-ui-border hover:border-slate-300 transition-colors flex flex-col">
+                  <span className="text-text-secondary text-[13px] mb-2 block min-h-[20px]">{tag(s.label) ?? "상속·증여"}</span>
+                  <h3 className="text-[22px] font-semibold text-text-primary leading-snug mb-3 flex items-center justify-between gap-3">
                     {s.title}
+                    <Arrow className="text-slate-300 group-hover:text-text-primary transition-colors" />
                   </h3>
-                </div>
-                <div className="flex flex-col flex-grow">
-                  <p className={`leading-relaxed text-text-secondary flex-grow mb-4 ${isWide(i) ? "text-[15px]" : "text-[14px]"}`}>
-                    {s.description}
-                  </p>
-                  <div className="highlight-box p-3 rounded mt-auto">
-                    <p className="text-[13px] text-text-primary flex items-start gap-2">
-                      <span className="text-brand-blue leading-none mt-0.5">→</span>
-                      <span>{s.result}</span>
-                    </p>
-                  </div>
-                </div>
-              </Link>
-            ))}
+                  <p className="text-[15px] leading-relaxed text-text-secondary mb-5 flex-grow">{s.description}</p>
+                  <p className="text-[13px] text-text-primary flex items-start gap-2 pt-4 border-t border-ui-border"><DawnMark className="text-slate-400 mt-[3px]" />{s.result}</p>
+                </Link>
+              ))}
+            </div>
+
+            <ul className="mt-8 border-t border-ui-border" role="list">
+              {rest.map((s) => (
+                <li key={s.href} className="border-b border-ui-border">
+                  <Link href={s.href} className="no-underline group grid grid-cols-12 items-center gap-6 py-5 px-2 -mx-2 rounded-lg hover:bg-ui-surface transition-colors">
+                    <h3 className="col-span-4 text-[17px] font-semibold text-text-primary leading-snug">{s.title}</h3>
+                    <p className="col-span-7 text-[14px] text-text-secondary leading-relaxed">{s.description}</p>
+                    <Arrow className="col-span-1 justify-self-end text-slate-300 group-hover:text-text-primary transition-colors" />
+                  </Link>
+                </li>
+              ))}
+            </ul>
           </div>
-          <div className="mt-10"><Link href="/updates" className="block text-center text-[14px] text-text-secondary underline underline-offset-4 hover:text-brand-blue transition-colors">계산기 업데이트 내역과 근거 법령 보기</Link></div>
         </div>
       </section>
     </>

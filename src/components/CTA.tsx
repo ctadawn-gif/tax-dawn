@@ -1,5 +1,6 @@
 import Image from "next/image";
 import Link from "next/link";
+import DawnMark from "@/components/DawnMark";
 
 const KIM_EXPERT_URL =
   "https://m.expert.naver.com/expert/profile/home?storeId=100058445&u=%2FPXSLGf999lYdP5IwsGyCb6FWam%2FygHjBfMrSAjEZzI%3D";
@@ -14,7 +15,7 @@ export default function CTA() {
       {/* ── Mobile ─────────────────────────── */}
       <section className="md:hidden bg-slate-50 py-16 px-5 w-full">
         <div className="mb-10">
-          <p className="text-[13px] font-medium text-text-secondary mb-3">상담 안내</p>
+          <p className="text-[13px] font-medium text-text-secondary mb-3 flex items-center gap-2"><DawnMark className="text-slate-400" />상담 안내</p>
           <h2 className="text-[26px] font-semibold text-slate-900 leading-[1.35] mb-4 tracking-tight">
             더 구체적인 상담이
             <br />
@@ -51,7 +52,7 @@ export default function CTA() {
                 </div>
                 <a
                   href="tel:01032623295"
-                  className="no-underline inline-flex items-center text-[18px] font-bold text-brand-blue w-fit"
+                  className="no-underline inline-flex items-center text-[18px] font-semibold text-slate-900 tabular-nums w-fit"
                 >
                   <svg
                     xmlns="http://www.w3.org/2000/svg"
@@ -114,7 +115,7 @@ export default function CTA() {
                 </div>
                 <a
                   href="tel:01093744916"
-                  className="no-underline inline-flex items-center text-[18px] font-bold text-brand-blue w-fit"
+                  className="no-underline inline-flex items-center text-[18px] font-semibold text-slate-900 tabular-nums w-fit"
                 >
                   <svg
                     xmlns="http://www.w3.org/2000/svg"
@@ -220,143 +221,70 @@ export default function CTA() {
         </div>
       </section>
 
-      {/* ── Desktop (기존 유지) ─────────────────────────── */}
-      <section className="hidden md:block relative py-14 md:py-20 px-5 md:px-6">
-        <div className="max-w-[1000px] w-full bg-white rounded-[24px] md:rounded-[32px] p-6 md:p-16 border border-ui-border relative z-10 flex flex-col items-center text-center mx-auto">
-          <p className="text-[14px] font-medium text-text-secondary mb-5 md:mb-6">상담 안내</p>
+      {/* ── Desktop: 왼쪽 안내와 상담 신청, 오른쪽에 두 세무사 사진 ─────────────────────────── */}
+      <section className="hidden md:block pt-24 pb-28 px-6">
+        <div className="max-w-[1200px] mx-auto grid grid-cols-12 gap-10 lg:gap-16 items-start">
+          <div className="col-span-12 lg:col-span-5">
+            <p className="text-[14px] font-medium text-text-secondary mb-4 flex items-center gap-2"><DawnMark className="text-slate-400" />상담 안내</p>
+            <h2 className="text-[36px] lg:text-[40px] font-semibold text-text-primary tracking-tight leading-[1.25] mb-6">
+              더 구체적인 상담이
+              <br />
+              필요하신가요?
+            </h2>
+            <p className="text-[17px] text-text-secondary leading-[1.7] mb-10">
+              계산기로 간단하게 확인해보셨다면, 이제 정확한 절세 방법을 찾을
+              차례입니다. 상속·증여세 신고, 종합소득세 절세, 사업자 기장대행,
+              자금출처 소명 등 세무 업무 전반에 대해 편하게 연락주세요.
+            </p>
 
-          <h2 className="text-[24px] md:text-[42px] font-semibold text-text-primary tracking-tight leading-[1.3] md:leading-[1.25] mb-4 md:mb-6">
-            더 구체적인 상담이{" "}
-            <br className="md:hidden" />
-            필요하신가요?
-          </h2>
-
-          <p className="text-[15px] md:text-[19px] text-text-secondary leading-[1.6] md:leading-[1.7] mb-8 md:mb-12 max-w-[640px]">
-            계산기로 간단하게 확인해보셨다면, 이제 정확한 절세 방법을 찾을
-            차례입니다. 상속·증여세 신고, 종합소득세 절세, 사업자 기장대행,
-            자금출처 소명 등 세무 업무 전반에 대해 편하게 연락주세요.
-          </p>
-
-          {/* 세무사 연락처 */}
-          <p className="text-[13px] text-text-secondary mb-4">프로필을 누르면 네이버 엑스퍼트에서 상담을 예약할 수 있습니다</p>
-          <div className="grid grid-cols-1 sm:grid-cols-2 gap-4 w-full max-w-[640px] mb-10">
-            <a
-              href={KIM_EXPERT_URL}
-              target="_blank"
-              rel="noopener noreferrer"
-              className="flex flex-col items-center gap-3 p-6 bg-ui-surface rounded-2xl border border-ui-border hover:border-brand-blue transition-colors group"
+            <Link
+              href="/contact"
+              className="inline-flex items-center gap-2 px-7 py-4 bg-brand-blue text-white rounded-xl font-semibold text-[16px] hover:bg-blue-700 transition-colors no-underline"
             >
-              <div className="w-20 h-20 rounded-full overflow-hidden mb-1">
-                <Image
-                  src="/kim.jpg"
-                  alt="김근량 세무사"
-                  width={80}
-                  height={80}
-                  className="w-full h-full object-cover"
-                />
-              </div>
-              <span className="text-text-primary font-bold text-[17px] group-hover:text-brand-blue transition-colors">
-                김근량 세무사
-              </span>
-              <span className="text-brand-blue font-semibold text-[20px] tabular-nums">
-                010-3262-3295
-              </span>
-              <span className="text-text-secondary text-[13px] leading-snug text-center">
-                종합소득세 · 부가가치세 · 사업자 기장대행
-              </span>
-            </a>
-            <a
-              href={KO_EXPERT_URL}
-              target="_blank"
-              rel="noopener noreferrer"
-              className="flex flex-col items-center gap-3 p-6 bg-ui-surface rounded-2xl border border-ui-border hover:border-brand-blue transition-colors group"
-            >
-              <div className="w-20 h-20 rounded-full overflow-hidden mb-1">
-                <Image
-                  src="/ko.jpg"
-                  alt="고유빈 세무사"
-                  width={80}
-                  height={80}
-                  className="w-full h-full object-cover object-top"
-                />
-              </div>
-              <span className="text-text-primary font-bold text-[17px] group-hover:text-brand-blue transition-colors">
-                고유빈 세무사
-              </span>
-              <span className="text-brand-blue font-semibold text-[20px] tabular-nums">
-                010-9374-4916
-              </span>
-              <span className="text-text-secondary text-[13px] leading-snug text-center">
-                상속·증여세 · 자금조달계획서 · 자금출처 소명
-              </span>
-            </a>
+              상담 신청하기
+              <svg xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" strokeWidth={2.5} stroke="currentColor" className="w-4 h-4" aria-hidden="true">
+                <path strokeLinecap="round" strokeLinejoin="round" d="M13.5 4.5L21 12m0 0l-7.5 7.5M21 12H3" />
+              </svg>
+            </Link>
+            <p className="mt-4 text-[13px] text-text-secondary leading-relaxed">
+              번호를 남겨주시면 구체적인 사안 파악을 위해 세무사가 먼저 문자를 보내드립니다.<br />
+              상속·증여·양도세 및 기타 세무 컨설팅 상담은 유료로 진행됩니다.
+            </p>
+
+            <div className="mt-10 pt-6 border-t border-ui-border flex flex-wrap gap-x-6 gap-y-3 text-[15px]">
+              <a href={BLOG_URL} target="_blank" rel="noopener noreferrer" className="text-text-primary underline underline-offset-4 decoration-slate-300 hover:decoration-slate-900 transition-colors">
+                블로그에서 절세 사례 보기
+              </a>
+              <a href="#location" className="text-text-primary underline underline-offset-4 decoration-slate-300 hover:decoration-slate-900 transition-colors">
+                오시는 길
+              </a>
+              <Link href="/about" className="text-text-primary underline underline-offset-4 decoration-slate-300 hover:decoration-slate-900 transition-colors">
+                세무사 소개 자세히 보기
+              </Link>
+            </div>
           </div>
 
-          {/* 상담 신청 CTA */}
-          <a
-            href="/contact"
-            className="inline-flex items-center gap-2 px-8 py-4 bg-brand-blue text-white rounded-xl font-bold text-[16px] hover:bg-blue-700 transition-colors no-underline mb-3"
-          >
-            <svg className="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
-              <path
-                strokeLinecap="round"
-                strokeLinejoin="round"
-                strokeWidth={2}
-                d="M9 5H7a2 2 0 00-2 2v12a2 2 0 002 2h10a2 2 0 002-2V7a2 2 0 00-2-2h-2M9 5a2 2 0 002 2h2a2 2 0 002-2M9 5a2 2 0 012-2h2a2 2 0 012 2m-6 9l2 2 4-4"
-              />
-            </svg>
-            상담 신청하기
-          </a>
-          <p className="text-[12.5px] text-text-secondary mb-10 leading-relaxed max-w-[520px]">
-            번호를 남겨주시면 구체적인 사안 파악을 위해 세무사가 먼저 문자를 보내드립니다.<br />
-            상속·증여·양도세 및 기타 세무 컨설팅 상담은 유료로 진행됩니다.
-          </p>
-
-          {/* 블로그 & 플레이스 */}
-          <div className="flex flex-col sm:flex-row items-center justify-center gap-4 mb-12">
-            <a
-              href={BLOG_URL}
-              target="_blank"
-              rel="noopener noreferrer"
-              className="inline-flex items-center gap-2 px-6 py-3 bg-white border border-ui-border rounded-xl font-semibold text-[15px] text-text-primary hover:border-brand-blue hover:text-brand-blue transition-all group"
-            >
-              블로그에서 절세 사례 보기
-              <svg
-                className="w-4 h-4 transform group-hover:translate-x-1 transition-transform"
-                fill="none"
-                stroke="currentColor"
-                viewBox="0 0 24 24"
-              >
-                <path
-                  strokeLinecap="round"
-                  strokeLinejoin="round"
-                  strokeWidth={2.5}
-                  d="M9 5l7 7-7 7"
-                />
-              </svg>
-            </a>
-            <a
-              href="#location"
-              className="inline-flex items-center gap-2 px-6 py-3 bg-white border border-ui-border rounded-xl font-semibold text-[15px] text-text-primary hover:border-brand-blue hover:text-brand-blue transition-all group"
-            >
-              오시는 길
-              <svg
-                className="w-4 h-4 transform group-hover:translate-x-1 transition-transform"
-                fill="none"
-                stroke="currentColor"
-                viewBox="0 0 24 24"
-              >
-                <path
-                  strokeLinecap="round"
-                  strokeLinejoin="round"
-                  strokeWidth={2.5}
-                  d="M9 5l7 7-7 7"
-                />
-              </svg>
-            </a>
-            <Link href="/about" className="inline-flex items-center gap-2 px-6 py-3 bg-white border border-ui-border rounded-xl font-semibold text-[15px] text-text-primary hover:border-brand-blue hover:text-brand-blue transition-all no-underline">
-              세무사 소개 자세히 보기
-            </Link>
+          <div className="col-span-12 lg:col-span-7">
+            <div className="grid grid-cols-2 gap-5">
+              {[
+                { name: "김근량 세무사", img: "/kim.jpg", pos: "50% 20%", tel: "010-3262-3295", telHref: "tel:01032623295", areas: "종합소득세 · 부가가치세 · 사업자 기장대행", url: KIM_EXPERT_URL },
+                { name: "고유빈 세무사", img: "/ko.jpg", pos: "50% 12%", tel: "010-9374-4916", telHref: "tel:01093744916", areas: "상속·증여세 · 자금조달계획서 · 자금출처 소명", url: KO_EXPERT_URL },
+              ].map((t) => (
+                <figure key={t.name} className="m-0">
+                  <div className="relative aspect-[4/5] rounded-2xl overflow-hidden bg-slate-200">
+                    <Image src={t.img} alt={t.name} fill sizes="(min-width: 1200px) 340px, 40vw" className="object-cover" style={{ objectPosition: t.pos }} />
+                  </div>
+                  <figcaption className="pt-5">
+                    <p className="text-[19px] font-semibold text-text-primary">{t.name}</p>
+                    <a href={t.telHref} className="mt-1 inline-block text-[17px] text-text-primary tabular-nums no-underline hover:underline underline-offset-4">{t.tel}</a>
+                    <p className="mt-2 text-[14px] text-text-secondary leading-snug">{t.areas}</p>
+                    <a href={t.url} target="_blank" rel="noopener noreferrer" className="mt-3 inline-block text-[14px] text-text-primary underline underline-offset-4 decoration-slate-300 hover:decoration-slate-900 transition-colors">
+                      네이버 엑스퍼트에서 예약
+                    </a>
+                  </figcaption>
+                </figure>
+              ))}
+            </div>
           </div>
         </div>
       </section>
