@@ -139,3 +139,23 @@ body {
   .print-schedule .print-summary > div { padding: 7pt 9pt !important; border-radius: 6pt !important; }
   .print-schedule .print-notes { font-size: 8.5pt !important; margin-top: 10pt !important; break-inside: avoid; }
 }
+
+/* 첫 화면 손글씨 인사 (HelpHero) */
+.hh-hello { animation: hh-out 0.5s ease 2.6s both; }
+.hh-hello text {
+  fill: #1e293b; fill-opacity: 0; stroke: #1e293b; stroke-width: 2.4;
+  stroke-dasharray: 700; stroke-dashoffset: 700;
+  clip-path: inset(0 100% 0 0);
+  animation: hh-draw 1.5s cubic-bezier(.45,.05,.35,1) 0.1s forwards, hh-fill 0.5s ease 1.2s forwards;
+}
+.hh-main { animation: hh-in 0.6s ease 2.9s both; }
+@keyframes hh-draw { to { stroke-dashoffset: 0; clip-path: inset(0 0 0 0); } }
+@keyframes hh-fill { to { fill-opacity: 1; } }
+@keyframes hh-out { to { opacity: 0; transform: translateY(-12px); visibility: hidden; } }
+@keyframes hh-in { from { opacity: 0; transform: translateY(12px); } to { opacity: 1; transform: none; } }
+.hh-skip .hh-hello { display: none; }
+.hh-skip .hh-main { animation: none; }
+@media (prefers-reduced-motion: reduce) {
+  .hh-hello { display: none; }
+  .hh-main { animation: none; }
+}

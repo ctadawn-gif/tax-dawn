@@ -2,7 +2,12 @@
 
 import Image from "next/image";
 import Link from "next/link";
-import { useState } from "react";
+import { useEffect, useState } from "react";
+import { Nanum_Pen_Script } from "next/font/google";
+
+// 아이폰 처음 켤 때 "hello"처럼, 손글씨 "안녕하세요"가 써진 뒤 질문이 나온다.
+// 화면을 누르거나 스크롤하면 바로 넘어가고, 같은 창에서 다시 오면 생략한다.
+const pen = Nanum_Pen_Script({ weight: "400", subsets: ["latin"], preload: false, display: "block" });
 
 // 첫 화면: 가볍게 "어떤 도움이 필요하신가요?"만 묻는다.
 // 고르면 담당 세무사와 맞는 메뉴가 바로 아래 한 줄로 나오고, 안 고르면 그대로 아래 홈페이지로 내려가면 된다.
@@ -15,9 +20,9 @@ const PEOPLE: Record<"ko" | "kim", Person> = {
 type Need = { id: string; label: string; who: "ko" | "kim"; links: [string, string][] };
 const NEEDS: Need[] = [
   { id: "gift", label: "가족 간 돈 거래·증여", who: "ko", links: [["상속·증여세 계산기", "/calculator/inherit-gift"], ["차용증 자동작성", "/loan-agreement"]] },
-  { id: "house", label: "집 살 때 자금조달", who: "ko", links: [["자금조달계획서 진단", "/calculator/fund-plan"], ["취득세 계산기", "/calculator/acquisition-tax"]] },
+  { id: "house", label: "주택 자금조달계획서", who: "ko", links: [["자금조달계획서 진단", "/calculator/fund-plan"], ["취득세 계산기", "/calculator/acquisition-tax"]] },
   { id: "inherit", label: "상속", who: "ko", links: [["상속·증여세 계산기", "/calculator/inherit-gift"], ["세금 질문과 답", "/cases"]] },
-  { id: "notice", label: "소명 요청을 받았어요", who: "ko", links: [["소명 요청을 받았을 때", "/calculator/fund-plan/notice"]] },
+  { id: "notice", label: "자금조달 소명 요청을 받았어요", who: "ko", links: [["소명 요청을 받았을 때", "/calculator/fund-plan/notice"]] },
   { id: "biz", label: "사업자 장부·부가세", who: "kim", links: [["부가가치세 신고접수", "/vat"], ["부가가치세 계산기", "/calculator/vat"]] },
   { id: "income", label: "종합소득세", who: "kim", links: [["종합소득세 신고대행 안내", "/income-tax"], ["종합소득세 계산기", "/calculator/income-tax"]] },
 ];
@@ -26,9 +31,30 @@ export default function HelpHero() {
   const [pick, setPick] = useState<string | null>(null);
   const need = NEEDS.find((n) => n.id === pick) ?? null;
   const p = need ? PEOPLE[need.who] : null;
+  const [skip, setSkip] = useState(false);
+
+  useEffect(() => {
+    let seen = false;
+    try { seen = sessionStorage.getItem("hh-seen") === "1"; sessionStorage.setItem("hh-seen", "1"); } catch {}
+    if (seen) { setSkip(true); return; }
+    const go = () => setSkip(true);
+    const t = setTimeout(() => cleanup(), 3500);
+    const opts = { passive: true } as const;
+    function cleanup() { window.removeEventListener("wheel", go); window.removeEventListener("touchmove", go); window.removeEventListener("keydown", go); }
+    window.addEventListener("wheel", go, opts);
+    window.addEventListener("touchmove", go, opts);
+    window.addEventListener("keydown", go);
+    return () => { clearTimeout(t); cleanup(); };
+  }, []);
 
   return (
-    <section className="px-5 md:px-6 pt-12 md:pt-20 pb-12 md:pb-16 max-w-[960px] mx-auto text-center">
+    <section className={`hh relative px-5 md:px-6 pt-12 md:pt-20 pb-12 md:pb-16 max-w-[960px] mx-auto text-center ${skip ? "hh-skip" : ""}`}>
+      <div className="hh-hello absolute inset-0 z-10 flex items-center justify-center bg-white cursor-pointer" onClick={() => setSkip(true)} aria-hidden="true">
+        <svg viewBox="0 0 600 180" className="w-[min(88vw,560px)] h-auto">
+          <text x="300" y="125" textAnchor="middle" className={pen.className} fontSize="140">안녕하세요</text>
+        </svg>
+      </div>
+      <div className="hh-main">
       <p className="text-[14px] md:text-[15px] text-text-secondary mb-3">안녕하세요, 세무회계 새벽입니다</p>
       <h1 className="text-[30px] md:text-[46px] font-semibold leading-[1.25] tracking-tight text-text-primary">
         어떤 도움이 필요하신가요?
@@ -81,6 +107,7 @@ export default function HelpHero() {
       <a href="#calculators" className="mt-8 inline-block text-[14px] text-text-secondary hover:text-text-primary no-underline">
         그냥 둘러볼게요 ↓
       </a>
+      </div>
     </section>
   );
 }
