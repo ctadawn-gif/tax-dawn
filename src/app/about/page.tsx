@@ -217,7 +217,7 @@ export default function AboutPage() {
               <br />
               유원플러스송파 610호
             </p>
-            <p className="text-[14px] text-slate-600 leading-[1.6] tracking-tight mt-3">영업시간 평일 09:00 ~ 19:00 (주말·공휴일 휴무)<br />시간 외 문의는 문자나 이메일로 남겨 주시면 확인 후 답변드립니다.</p>
+            <p className="text-[14px] text-slate-600 leading-[1.6] tracking-tight mt-3">영업시간 평일 09:00 ~ 19:00 (주말·공휴일 휴무)<br />시간 외 문의는 문자나 이메일(<a href="mailto:cta.dawn@gmail.com" className="underline underline-offset-2">cta.dawn@gmail.com</a>)로 남겨 주시면 확인 후 답변드립니다.</p>
             <div className="bg-amber-50 rounded-md px-3 py-2 mt-3 text-[13px] font-medium text-amber-700 tracking-tight w-fit">
               ※ 방문 상담은 예약 후 가능합니다
             </div>
@@ -331,7 +331,7 @@ export default function AboutPage() {
                 <h3 className="text-lg font-bold text-text-primary mb-1">세무회계 새벽</h3>
                 <p className="text-[14px] text-text-secondary">서울 송파구 위례서로 252, 유원플러스송파 610호</p>
                 <p className="text-[13px] text-text-secondary mt-1">방문 상담은 예약 후 가능합니다</p>
-                <p className="text-[13px] text-text-secondary mt-1">영업시간 평일 09:00 ~ 19:00 (주말·공휴일 휴무) · 시간 외 문의는 문자나 이메일로 남겨 주시면 확인 후 답변드립니다.</p>
+                <p className="text-[13px] text-text-secondary mt-1">영업시간 평일 09:00 ~ 19:00 (주말·공휴일 휴무) · 시간 외 문의는 문자나 이메일(<a href="mailto:cta.dawn@gmail.com" className="underline underline-offset-2">cta.dawn@gmail.com</a>)로 남겨 주시면 확인 후 답변드립니다.</p>
               </div>
               <div className="flex gap-3">
                 <a href={PLACE_URL} target="_blank" rel="noopener noreferrer" className="px-5 py-2.5 bg-white border-2 border-ui-border rounded-xl text-[13px] font-bold text-text-primary hover:border-brand-blue hover:text-brand-blue transition-colors no-underline">

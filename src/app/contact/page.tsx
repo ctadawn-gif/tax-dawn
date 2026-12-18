@@ -22,7 +22,7 @@ export default function ContactPage() {
         {/* 상단 안내·빠른 연락 카드 없이 간편 상담 신청 폼만 노출 */}
         <h1 className="sr-only">상담 신청</h1>
         <ContactForm variant="general" />
-        <p className="max-w-[640px] mx-auto px-5 pb-16 text-center text-[14px] text-slate-600 leading-relaxed">영업시간 평일 09:00 ~ 19:00 (주말·공휴일 휴무)<br />시간 외 문의는 문자나 이메일로 남겨 주시면 확인 후 답변드립니다.</p>
+        <p className="max-w-[640px] mx-auto px-5 pb-16 text-center text-[14px] text-slate-600 leading-relaxed">영업시간 평일 09:00 ~ 19:00 (주말·공휴일 휴무)<br />시간 외 문의는 문자나 이메일(<a href="mailto:cta.dawn@gmail.com" className="underline underline-offset-2">cta.dawn@gmail.com</a>)로 남겨 주시면 확인 후 답변드립니다.</p>
       </main>
       <Footer />
     </>

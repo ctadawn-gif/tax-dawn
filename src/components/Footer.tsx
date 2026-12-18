@@ -10,7 +10,7 @@ export default function Footer() {
             <div className="text-[13px] leading-[2] space-y-0">
               <p>대표자: 김근량, 고유빈 &nbsp;|&nbsp; 사업자등록번호: 653-09-02917</p>
               <p>서울 송파구 위례서로 252, 유원플러스송파 610호</p>
-              <p>Tel. 010-3262-3295</p>
+              <p>Tel. 010-3262-3295 &nbsp;|&nbsp; Email. <a href="mailto:cta.dawn@gmail.com" className="text-white/70 hover:text-white no-underline">cta.dawn@gmail.com</a></p>
               <p>영업시간 평일 09:00 ~ 19:00 (주말·공휴일 휴무)</p>
               <p>시간 외 문의는 문자나 이메일로 남겨 주시면 확인 후 답변드립니다.</p>
             </div>

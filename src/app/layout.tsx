@@ -54,6 +54,7 @@ const organizationJsonLd = {
   },
   areaServed: { "@type": "Country", name: "KR" },
   telephone: ["+82-10-3262-3295", "+82-10-9374-4916"],
+  email: "cta.dawn@gmail.com",
   openingHoursSpecification: {
     "@type": "OpeningHoursSpecification",
     dayOfWeek: ["Monday", "Tuesday", "Wednesday", "Thursday", "Friday"],
