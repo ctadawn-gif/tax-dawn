@@ -11,8 +11,8 @@ export default function Footer() {
               <p>대표자: 김근량, 고유빈 &nbsp;|&nbsp; 사업자등록번호: 653-09-02917</p>
               <p>서울 송파구 위례서로 252, 유원플러스송파 610호</p>
               <p>Tel. 010-3262-3295</p>
-              <p>영업시간 오전 9시부터 오후 7시까지</p>
-              <p>영업시간 외에도 문자나 이메일로 문의를 남겨 주시면 확인하는 대로 답변드립니다.</p>
+              <p>영업시간 평일 09:00 ~ 19:00 (주말·공휴일 휴무)</p>
+              <p>시간 외 문의는 문자나 이메일로 남겨 주시면 확인 후 답변드립니다.</p>
             </div>
           </div>
           <div className="flex flex-wrap gap-x-4 gap-y-2 items-start md:max-w-[300px] md:justify-end">

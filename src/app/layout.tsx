@@ -54,6 +54,12 @@ const organizationJsonLd = {
   },
   areaServed: { "@type": "Country", name: "KR" },
   telephone: ["+82-10-3262-3295", "+82-10-9374-4916"],
+  openingHoursSpecification: {
+    "@type": "OpeningHoursSpecification",
+    dayOfWeek: ["Monday", "Tuesday", "Wednesday", "Thursday", "Friday"],
+    opens: "09:00",
+    closes: "19:00",
+  },
   sameAs: [
     "https://blog.naver.com/tax_dawn",
     "https://naver.me/5yP5BKUk",
