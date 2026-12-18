@@ -143,7 +143,7 @@ body {
 /* 첫 화면 손글씨 인사 (HelpHero) */
 .hh-hello { animation: hh-out 0.5s ease 2.6s both; }
 .hh-hello text {
-  fill: #1e293b; fill-opacity: 0; stroke: #1e293b; stroke-width: 2.4;
+  fill: #1e293b; fill-opacity: 0; stroke: #1e293b; stroke-width: 1.5;
   stroke-dasharray: 700; stroke-dashoffset: 700;
   clip-path: inset(0 100% 0 0);
   animation: hh-draw 1.5s cubic-bezier(.45,.05,.35,1) 0.1s forwards, hh-fill 0.5s ease 1.2s forwards;

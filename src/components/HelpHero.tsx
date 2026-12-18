@@ -3,11 +3,9 @@
 import Image from "next/image";
 import Link from "next/link";
 import { useEffect, useState } from "react";
-import { Nanum_Pen_Script } from "next/font/google";
 
-// 아이폰 처음 켤 때 "hello"처럼, 손글씨 "안녕하세요"가 써진 뒤 질문이 나온다.
+// 아이폰 처음 켤 때 "hello"처럼, "안녕하세요"가 왼쪽부터 써진 뒤 질문이 나온다.
 // 화면을 누르거나 스크롤하면 바로 넘어가고, 같은 창에서 다시 오면 생략한다.
-const pen = Nanum_Pen_Script({ weight: "400", subsets: ["latin"], preload: false, display: "block" });
 
 // 첫 화면: 가볍게 "어떤 도움이 필요하신가요?"만 묻는다.
 // 고르면 담당 세무사와 맞는 메뉴가 바로 아래 한 줄로 나오고, 안 고르면 그대로 아래 홈페이지로 내려가면 된다.
@@ -51,7 +49,7 @@ export default function HelpHero() {
     <section className={`hh relative px-5 md:px-6 pt-12 md:pt-20 pb-12 md:pb-16 max-w-[960px] mx-auto text-center ${skip ? "hh-skip" : ""}`}>
       <div className="hh-hello absolute inset-0 z-10 flex items-center justify-center bg-white cursor-pointer" onClick={() => setSkip(true)} aria-hidden="true">
         <svg viewBox="0 0 600 180" className="w-[min(88vw,560px)] h-auto">
-          <text x="300" y="125" textAnchor="middle" className={pen.className} fontSize="140">안녕하세요</text>
+          <text x="300" y="122" textAnchor="middle" fontSize="104" fontWeight="600" letterSpacing="-2">안녕하세요</text>
         </svg>
       </div>
       <div className="hh-main">
