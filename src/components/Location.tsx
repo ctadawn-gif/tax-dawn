@@ -2,6 +2,7 @@
 
 import { useEffect, useRef } from "react";
 import DawnMark from "@/components/DawnMark";
+import { serif } from "@/lib/fonts";
 
 const PLACE_URL = "https://naver.me/5yP5BKUk";
 const KAKAO_MAP_SEARCH_URL = "https://map.kakao.com/link/search/서울 송파구 위례서로 252";
@@ -81,7 +82,7 @@ export default function Location() {
       <section className="md:hidden bg-white py-16 px-5 w-full flex flex-col">
         <div className="mb-6 flex flex-col items-start">
           <p className="text-[13px] font-medium text-text-secondary mb-3 flex items-center gap-2"><DawnMark className="text-slate-400" />오시는 길</p>
-          <h2 className="text-[24px] font-semibold text-slate-900 leading-snug tracking-tight">
+          <h2 className={`${serif.className} text-[24px] font-medium text-slate-900 leading-snug tracking-tight`}>
             세무회계 새벽
           </h2>
         </div>
@@ -164,7 +165,7 @@ export default function Location() {
         <div className="max-w-[1200px] mx-auto">
           <div className="mb-8 md:mb-10">
             <p className="text-[14px] font-medium text-text-secondary mb-4 flex items-center gap-2"><DawnMark className="text-slate-400" />오시는 길</p>
-            <h2 className="text-[24px] md:text-3xl lg:text-4xl font-semibold text-text-primary tracking-tight leading-tight">
+            <h2 className={`${serif.className} text-[24px] md:text-3xl lg:text-4xl font-medium text-text-primary tracking-tight leading-tight`}>
               세무회계 새벽
             </h2>
           </div>

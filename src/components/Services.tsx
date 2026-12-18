@@ -1,5 +1,6 @@
 import DawnMark from "@/components/DawnMark";
 import Link from "next/link";
+import { serif } from "@/lib/fonts";
 
 // 상속·증여세가 사무소 전문 분야라 맨 앞, PC에서는 넓은 카드
 const services = [
@@ -99,7 +100,7 @@ export default function Services() {
       <section className="md:hidden bg-white px-5 py-14 w-full">
         <div className="mb-8">
           <p className="text-[13px] font-medium text-text-secondary mb-3 flex items-center gap-2"><DawnMark className="text-slate-400" />무료 세금 계산기 7종</p>
-          <h2 className="text-[24px] font-semibold text-slate-900 leading-[1.35] tracking-tight">
+          <h2 className={`${serif.className} text-[24px] font-medium text-slate-900 leading-[1.35] tracking-tight`}>
             검색 10번 하는 시간에,
             <br />
             계산 1번이면 끝납니다.
@@ -139,7 +140,7 @@ export default function Services() {
           <div className="col-span-12 lg:col-span-4">
             <div className="lg:sticky lg:top-28">
               <p className="text-[14px] font-medium text-text-secondary mb-4 flex items-center gap-2"><DawnMark className="text-slate-400" />무료 세금 계산기 7종</p>
-              <h2 className="text-[36px] lg:text-[40px] font-semibold text-text-primary tracking-tight leading-[1.25]">
+              <h2 className={`${serif.className} text-[32px] lg:text-[34px] font-medium text-text-primary tracking-tight leading-[1.25]`}>
                 검색 10번 하는 시간에,
                 <br />
                 계산 1번이면 끝납니다

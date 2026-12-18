@@ -1,6 +1,7 @@
 "use client";
 
 import { useState, useEffect, useRef, useCallback } from "react";
+import { serif } from "@/lib/fonts";
 
 // 모바일용 큐레이션 리뷰 (짧고 임팩트 있는 6개)
 type MobileReview = { quote: string; reviewer: string; source: "숨고" | "네이버 엑스퍼트" | "택슬리" };
@@ -149,7 +150,7 @@ export default function Testimonials() {
       {/* ── Mobile + Tablet (xl 미만) ─────────────────────────── */}
       <section className="xl:hidden py-16 bg-white w-full relative overflow-hidden">
         <div className="flex flex-col items-center justify-center px-5 mb-10 w-full text-center">
-          <h2 className="text-[24px] font-semibold text-slate-900 leading-[1.35] tracking-tight">
+          <h2 className={`${serif.className} text-[24px] font-medium text-slate-900 leading-[1.35] tracking-tight`}>
             실제 상담을 받으신
             <br />
             분들의 이야기
@@ -244,7 +245,7 @@ export default function Testimonials() {
       <div className="max-w-[1200px] w-full mx-auto">
         <div className="text-center mb-6">
           <p className="text-[14px] font-medium text-text-secondary mb-3">고객 후기</p>
-          <h2 className="text-3xl md:text-[44px] font-semibold text-text-primary tracking-tight leading-tight">
+          <h2 className={`${serif.className} text-3xl md:text-[44px] font-medium text-text-primary tracking-tight leading-tight`}>
             실제 상담을 받으신 분들의 이야기
           </h2>
         </div>

@@ -1,6 +1,7 @@
 import Image from "next/image";
 import Link from "next/link";
 import DawnMark from "@/components/DawnMark";
+import { serif } from "@/lib/fonts";
 
 const KIM_EXPERT_URL =
   "https://m.expert.naver.com/expert/profile/home?storeId=100058445&u=%2FPXSLGf999lYdP5IwsGyCb6FWam%2FygHjBfMrSAjEZzI%3D";
@@ -16,7 +17,7 @@ export default function CTA() {
       <section className="md:hidden bg-slate-50 py-16 px-5 w-full">
         <div className="mb-10">
           <p className="text-[13px] font-medium text-text-secondary mb-3 flex items-center gap-2"><DawnMark className="text-slate-400" />상담 안내</p>
-          <h2 className="text-[26px] font-semibold text-slate-900 leading-[1.35] mb-4 tracking-tight">
+          <h2 className={`${serif.className} text-[26px] font-medium text-slate-900 leading-[1.35] mb-4 tracking-tight`}>
             더 구체적인 상담이
             <br />
             필요하신가요?
@@ -226,7 +227,7 @@ export default function CTA() {
         <div className="max-w-[1200px] mx-auto grid grid-cols-12 gap-10 lg:gap-16 items-start">
           <div className="col-span-12 lg:col-span-5">
             <p className="text-[14px] font-medium text-text-secondary mb-4 flex items-center gap-2"><DawnMark className="text-slate-400" />상담 안내</p>
-            <h2 className="text-[36px] lg:text-[40px] font-semibold text-text-primary tracking-tight leading-[1.25] mb-6">
+            <h2 className={`${serif.className} text-[32px] lg:text-[34px] font-medium text-text-primary tracking-tight leading-[1.25] mb-6`}>
               더 구체적인 상담이
               <br />
               필요하신가요?

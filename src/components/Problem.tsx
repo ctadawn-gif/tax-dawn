@@ -1,4 +1,5 @@
 import DawnMark from "@/components/DawnMark";
+import { serif } from "@/lib/fonts";
 
 const problems = [
   {
@@ -131,7 +132,7 @@ export default function Problem() {
       <section className="md:hidden bg-slate-50 py-16 px-5 w-full">
         <div className="flex flex-col mb-8 w-full">
           <p className="text-[13px] font-medium text-text-secondary mb-3 flex items-center gap-2"><DawnMark className="text-slate-400" />놓치면 손해입니다</p>
-          <h2 className="text-[26px] font-semibold text-slate-900 leading-[1.35] tracking-tight">
+          <h2 className={`${serif.className} text-[26px] font-medium text-slate-900 leading-[1.35] tracking-tight`}>
             세금, 이렇게
             <br />
             손해 보고 계십니다.
@@ -208,7 +209,7 @@ export default function Problem() {
           <div className="col-span-12 lg:col-span-4">
             <div className="lg:sticky lg:top-28">
               <p className="text-[14px] font-medium text-text-secondary mb-4 flex items-center gap-2"><DawnMark className="text-slate-400" />놓치면 손해입니다</p>
-              <h2 className="text-[36px] lg:text-[40px] font-semibold text-text-primary tracking-tight leading-[1.25]">
+              <h2 className={`${serif.className} text-[32px] lg:text-[34px] font-medium text-text-primary tracking-tight leading-[1.25]`}>
                 세금, 이렇게
                 <br />
                 손해 보고 계십니다

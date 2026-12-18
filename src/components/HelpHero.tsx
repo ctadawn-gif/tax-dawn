@@ -3,11 +3,13 @@
 import Image from "next/image";
 import Link from "next/link";
 import { useState } from "react";
-import DawnSky from "@/components/DawnSky";
+import { serif } from "@/lib/fonts";
 
-// 첫 화면: 새벽 하늘이 한 번 천천히 밝아지고, 그 위에서 "어떤 도움이 필요하신가요?"를 묻는다.
+// 첫 화면: 새벽 사진 네 장이 천천히 바뀌고, 그 위에서 "어떤 도움이 필요하신가요?"를 묻는다.
+// 사진 출처: Unsplash 무료 사진 (자금조달 진단 사이트\홈페이지 사진 출처.txt)
 // 고르면 담당 세무사와 맞는 메뉴가 바로 아래 한 줄로 나오고, 안 고르면 그대로 아래 홈페이지로 내려가면 된다.
-// 움직이는 효과는 이 하늘 하나뿐이다. 나머지 화면은 조용하게 둔다.
+// 움직이는 효과는 이 사진 전환 하나뿐이다. 나머지 화면은 조용하게 둔다.
+const SLIDES = ["/dawn/sea-calm.jpg", "/dawn/mountain-blue.jpg", "/dawn/mountain-sun.jpg", "/dawn/sea-horizon.jpg"];
 type Person = { name: string; tel: string; img: string };
 const PEOPLE: Record<"ko" | "kim", Person> = {
   ko: { name: "고유빈 세무사", tel: "010-9374-4916", img: "/ko.jpg" },
@@ -30,13 +32,21 @@ export default function HelpHero() {
   const p = need ? PEOPLE[need.who] : null;
 
   return (
-    <section className="relative overflow-hidden bg-[#0b1326] text-white min-h-[620px] lg:min-h-[680px]">
-      {/* 하늘과 물결: 화면에서 직접 그리는 움직이는 그림 */}
-      <DawnSky className="absolute inset-0 w-full h-full" />
+    <section className="relative overflow-hidden bg-[#0b1326] text-white min-h-[620px] lg:min-h-[calc(100vh-128px)] flex items-center">
+      {/* 새벽 사진: 7초마다 천천히 겹쳐 바뀌고 아주 조금씩 다가온다 */}
+      <div className="absolute inset-0" aria-hidden="true">
+        {SLIDES.map((src, i) => (
+          <div key={src} className="dawn-slide absolute inset-0" style={{ ["--i" as string]: i }}>
+            <Image src={src} alt="" fill priority={i === 0} sizes="100vw" quality={80} className="object-cover" />
+          </div>
+        ))}
+        <div className="absolute inset-0 bg-[#060b18]/45 lg:bg-transparent lg:bg-[linear-gradient(90deg,rgba(6,11,24,0.78)_0%,rgba(6,11,24,0.5)_45%,rgba(6,11,24,0.12)_100%)]" />
+        <div className="absolute inset-x-0 bottom-0 h-40 bg-gradient-to-t from-[#060b18]/60 to-transparent" />
+      </div>
 
-      <div className="dawn-content relative z-10 px-5 md:px-6 pt-16 md:pt-24 lg:pt-28 pb-[168px] lg:pb-[200px] max-w-[1200px] mx-auto text-center lg:text-left">
+      <div className="dawn-content relative z-10 px-5 md:px-6 w-full py-20 lg:py-24 max-w-[1200px] mx-auto text-center lg:text-left">
         <p className="text-[14px] md:text-[15px] text-white/60 mb-3">안녕하세요, 세무회계 새벽입니다</p>
-        <h1 className="text-[30px] md:text-[48px] lg:text-[56px] font-semibold leading-[1.2] tracking-tight">어떤 도움이<br className="hidden lg:block" /> 필요하신가요?</h1>
+        <h1 className={`${serif.className} text-[32px] md:text-[50px] lg:text-[60px] font-medium leading-[1.22] tracking-[-0.01em]`}>어떤 도움이<br className="hidden lg:block" /> 필요하신가요?</h1>
 
         <ul className="mt-8 md:mt-10 flex flex-wrap justify-center lg:justify-start gap-2.5 lg:max-w-[620px]" role="list">
           {NEEDS.map((n) => {

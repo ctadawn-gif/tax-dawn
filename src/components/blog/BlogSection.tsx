@@ -2,6 +2,7 @@
 import Link from "next/link";
 import { getBlogPosts } from "@/lib/naverBlog";
 import { PostCard, PostRow, Thumb, CategoryChip, Meta } from "./BlogCards";
+import { serif } from "@/lib/fonts";
 
 export default async function BlogSection() {
   const posts = await getBlogPosts();
@@ -14,7 +15,7 @@ export default async function BlogSection() {
         <div className="flex items-end justify-between gap-4 mb-8 lg:mb-10">
           <div>
             <p className="text-[14px] font-medium text-text-secondary mb-3">세무회계 새벽 블로그</p>
-            <h2 className="text-[28px] lg:text-[44px] font-semibold text-text-primary tracking-tight leading-tight">
+            <h2 className={`${serif.className} text-[28px] lg:text-[44px] font-medium text-text-primary tracking-tight leading-tight`}>
               세무사가 직접 씁니다.
             </h2>
             <p className="mt-2 text-[15px] lg:text-[17px] text-text-secondary font-medium">
