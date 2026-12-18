@@ -9,7 +9,8 @@ import { serif } from "@/lib/fonts";
 // 사진 출처: Unsplash 무료 사진 (자금조달 진단 사이트\홈페이지 사진 출처.txt)
 // 고르면 담당 세무사와 맞는 메뉴가 바로 아래 한 줄로 나오고, 안 고르면 그대로 아래 홈페이지로 내려가면 된다.
 // 움직이는 효과는 이 사진 전환 하나뿐이다. 나머지 화면은 조용하게 둔다.
-const SLIDES = ["/dawn/sea-calm.jpg", "/dawn/mountain-blue.jpg", "/dawn/mountain-sun.jpg", "/dawn/sea-horizon.jpg"];
+// 어두운 사진에서 밝은 사진 순서로 한 번만 바뀌고, 마지막 아침 사진에서 멈춘다.
+const SLIDES = ["/dawn/sea-horizon.jpg", "/dawn/sea-calm.jpg", "/dawn/mountain-sun.jpg", "/dawn/mountain-blue.jpg"];
 type Person = { name: string; tel: string; img: string };
 const PEOPLE: Record<"ko" | "kim", Person> = {
   ko: { name: "고유빈 세무사", tel: "010-9374-4916", img: "/ko.jpg" },
@@ -33,7 +34,7 @@ export default function HelpHero() {
 
   return (
     <section className="relative overflow-hidden bg-[#0b1326] text-white min-h-[620px] lg:min-h-[calc(100vh-128px)] flex items-center">
-      {/* 새벽 사진: 7초마다 천천히 겹쳐 바뀌고 아주 조금씩 다가온다 */}
+      {/* 새벽 사진: 깜깜한 데서 시작해 2.5초마다 한 장씩 밝아지고, 아침 사진에서 멈춘다 */}
       <div className="absolute inset-0" aria-hidden="true">
         {SLIDES.map((src, i) => (
           <div key={src} className="dawn-slide absolute inset-0" style={{ ["--i" as string]: i }}>
@@ -42,13 +43,19 @@ export default function HelpHero() {
         ))}
         <div className="absolute inset-0 bg-[#060b18]/45 lg:bg-transparent lg:bg-[linear-gradient(90deg,rgba(6,11,24,0.78)_0%,rgba(6,11,24,0.5)_45%,rgba(6,11,24,0.12)_100%)]" />
         <div className="absolute inset-x-0 bottom-0 h-40 bg-gradient-to-t from-[#060b18]/60 to-transparent" />
+        <div className="dawn-veil absolute inset-0 bg-[#02040a]" />
       </div>
 
       <div className="dawn-content relative z-10 px-5 md:px-6 w-full py-20 lg:py-24 max-w-[1200px] mx-auto text-center lg:text-left">
-        <p className="text-[14px] md:text-[15px] text-white/60 mb-3">안녕하세요, 세무회계 새벽입니다</p>
-        <h1 className={`${serif.className} text-[32px] md:text-[50px] lg:text-[60px] font-medium leading-[1.22] tracking-[-0.01em]`}>어떤 도움이<br className="hidden lg:block" /> 필요하신가요?</h1>
+        <h1 className={`${serif.className} text-[32px] md:text-[50px] lg:text-[58px] font-medium leading-[1.25] tracking-[-0.01em]`}>
+          <span className="dawn-line block" style={{ ["--t" as string]: "0.6s" }}>어두운 밤을 지나</span>
+          <span className="dawn-line block" style={{ ["--t" as string]: "5s" }}>밝은 아침이 오기까지,</span>
+        </h1>
+        <p className={`${serif.className} dawn-line mt-4 text-[19px] md:text-[24px] font-medium`} style={{ ["--t" as string]: "7.5s" }}>세무회계 새벽이 함께합니다</p>
 
-        <ul className="mt-8 md:mt-10 flex flex-wrap justify-center lg:justify-start gap-2.5 lg:max-w-[620px]" role="list">
+        <p className="mt-10 md:mt-12 text-[15px] md:text-[16px] text-white/75">어떤 도움이 필요하신가요?</p>
+
+        <ul className="mt-4 flex flex-wrap justify-center lg:justify-start gap-2.5 lg:max-w-[620px]" role="list">
           {NEEDS.map((n) => {
             const on = n.id === pick;
             return (
