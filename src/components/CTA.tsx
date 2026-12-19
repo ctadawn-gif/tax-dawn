@@ -2,11 +2,6 @@ import Image from "next/image";
 import Link from "next/link";
 import DawnMark from "@/components/DawnMark";
 import { serif } from "@/lib/fonts";
-
-const KIM_EXPERT_URL =
-  "https://m.expert.naver.com/expert/profile/home?storeId=100058445&u=%2FPXSLGf999lYdP5IwsGyCb6FWam%2FygHjBfMrSAjEZzI%3D";
-const KO_EXPERT_URL =
-  "https://m.expert.naver.com/expert/profile/home?storeId=100055567&u=pPfkLxZfCoZXp4gZwIn7Gwh13UsHEXKuynJIyvXjZ5A%3D";
 const BLOG_URL = "https://blog.naver.com/tax_dawn";
 
 export default function CTA() {
@@ -84,14 +79,12 @@ export default function CTA() {
               </span>
             </div>
 
-            <a
-              href={KIM_EXPERT_URL}
-              target="_blank"
-              rel="noopener noreferrer"
+            <Link
+              href="/contact"
               className="no-underline flex items-center justify-center w-full h-11 border border-slate-200 bg-white text-slate-700 rounded-[12px] text-[14px] font-bold active:bg-slate-100 transition-colors tracking-tight"
             >
-              엑스퍼트 상담 예약
-            </a>
+              상담 신청하기
+            </Link>
           </article>
 
           {/* 고유빈 */}
@@ -150,14 +143,12 @@ export default function CTA() {
               </span>
             </div>
 
-            <a
-              href={KO_EXPERT_URL}
-              target="_blank"
-              rel="noopener noreferrer"
+            <Link
+              href="/contact"
               className="no-underline flex items-center justify-center w-full h-11 border border-slate-200 bg-white text-slate-700 rounded-[12px] text-[14px] font-bold active:bg-slate-100 transition-colors tracking-tight"
             >
-              엑스퍼트 상담 예약
-            </a>
+              상담 신청하기
+            </Link>
           </article>
         </div>
 
@@ -268,20 +259,20 @@ export default function CTA() {
           <div className="col-span-12 lg:col-span-7">
             <div className="grid grid-cols-2 gap-5">
               {[
-                { name: "김근량 세무사", img: "/kim.jpg", pos: "50% 20%", tel: "010-3262-3295", telHref: "tel:01032623295", areas: "종합소득세 · 부가가치세 · 사업자 기장대행", url: KIM_EXPERT_URL },
-                { name: "고유빈 세무사", img: "/ko.jpg", pos: "50% 12%", tel: "010-9374-4916", telHref: "tel:01093744916", areas: "상속·증여세 · 자금조달계획서 · 자금출처 소명", url: KO_EXPERT_URL },
+                { name: "김근량 세무사", img: "/kim.jpg", pos: "50% 20%", zoom: 1, tel: "010-3262-3295", telHref: "tel:01032623295", areas: "종합소득세 · 부가가치세 · 사업자 기장대행" },
+                { name: "고유빈 세무사", img: "/ko.jpg", pos: "50% 0%", zoom: 1.3, tel: "010-9374-4916", telHref: "tel:01093744916", areas: "상속·증여세 · 자금조달계획서 · 자금출처 소명" },
               ].map((t) => (
                 <figure key={t.name} className="m-0">
                   <div className="relative aspect-[4/5] rounded-2xl overflow-hidden bg-slate-200">
-                    <Image src={t.img} alt={t.name} fill sizes="(min-width: 1200px) 340px, 40vw" className="object-cover" style={{ objectPosition: t.pos }} />
+                    <Image src={t.img} alt={t.name} fill sizes="(min-width: 1200px) 340px, 40vw" className="object-cover" style={{ objectPosition: t.pos, transform: `scale(${t.zoom})`, transformOrigin: "50% 0%" }} />
                   </div>
                   <figcaption className="pt-5">
                     <p className="text-[19px] font-semibold text-text-primary">{t.name}</p>
                     <a href={t.telHref} className="mt-1 inline-block text-[17px] text-text-primary tabular-nums no-underline hover:underline underline-offset-4">{t.tel}</a>
                     <p className="mt-2 text-[14px] text-text-secondary leading-snug">{t.areas}</p>
-                    <a href={t.url} target="_blank" rel="noopener noreferrer" className="mt-3 inline-block text-[14px] text-text-primary underline underline-offset-4 decoration-slate-300 hover:decoration-slate-900 transition-colors">
-                      네이버 엑스퍼트에서 예약
-                    </a>
+                    <Link href="/contact" className="mt-3 inline-block text-[14px] text-text-primary underline underline-offset-4 decoration-slate-300 hover:decoration-slate-900 transition-colors">
+                      상담 신청하기
+                    </Link>
                   </figcaption>
                 </figure>
               ))}

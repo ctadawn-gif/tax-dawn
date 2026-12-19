@@ -360,9 +360,9 @@ export default function AboutPage() {
                 <p>상속·증여세 · 자금조달계획서</p>
                 <p>자금출처 소명 · 양도소득세</p>
               </div>
-              <a href={KO_EXPERT_URL} target="_blank" rel="noopener noreferrer" className="mt-5 px-5 py-2.5 bg-brand-blue text-white rounded-xl text-[13px] font-bold hover:bg-blue-700 transition-colors no-underline">
-                엑스퍼트 상담 →
-              </a>
+              <Link href="/contact" className="mt-5 px-5 py-2.5 bg-brand-blue text-white rounded-xl text-[13px] font-bold hover:bg-blue-700 transition-colors no-underline">
+                상담 신청하기 →
+              </Link>
             </div>
 
             <div className="bg-white rounded-3xl p-8 border border-ui-border shadow-[0_10px_40px_-10px_rgba(0,0,0,0.08)] flex flex-col items-center text-center">
@@ -375,9 +375,9 @@ export default function AboutPage() {
                 <p>종합소득세 · 부가가치세</p>
                 <p>사업자 기장대행 · 법인세</p>
               </div>
-              <a href={KIM_EXPERT_URL} target="_blank" rel="noopener noreferrer" className="mt-5 px-5 py-2.5 bg-brand-blue text-white rounded-xl text-[13px] font-bold hover:bg-blue-700 transition-colors no-underline">
-                엑스퍼트 상담 →
-              </a>
+              <Link href="/contact" className="mt-5 px-5 py-2.5 bg-brand-blue text-white rounded-xl text-[13px] font-bold hover:bg-blue-700 transition-colors no-underline">
+                상담 신청하기 →
+              </Link>
             </div>
           </div>
         </div>
