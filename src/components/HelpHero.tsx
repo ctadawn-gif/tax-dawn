@@ -2,7 +2,7 @@
 
 import Image from "next/image";
 import Link from "next/link";
-import { useState } from "react";
+import { useEffect, useState } from "react";
 import { serif } from "@/lib/fonts";
 
 // 첫 화면: 새벽 사진 네 장이 천천히 바뀌고, 그 위에서 "어떤 도움이 필요하신가요?"를 묻는다.
@@ -10,7 +10,12 @@ import { serif } from "@/lib/fonts";
 // 고르면 담당 세무사와 맞는 메뉴가 바로 아래 한 줄로 나오고, 안 고르면 그대로 아래 홈페이지로 내려가면 된다.
 // 움직이는 효과는 이 사진 전환 하나뿐이다. 나머지 화면은 조용하게 둔다.
 // 어두운 사진에서 밝은 사진 순서로 한 번만 바뀌고, 마지막 아침 사진에서 멈춘다.
-const SLIDES = ["/dawn/sea-horizon.jpg", "/dawn/sea-calm.jpg", "/dawn/mountain-sun.jpg", "/dawn/mountain-blue.jpg"];
+const SETS: Record<string, string[]> = {
+  now: ["/dawn/sea-horizon.jpg", "/dawn/sea-calm.jpg", "/dawn/mountain-sun.jpg", "/dawn/mountain-blue.jpg"],
+  ko: ["/dawn/ko-1-night.jpg", "/dawn/ko-2-dawn.jpg", "/dawn/ko-3-sunrise.jpg", "/dawn/ko-4-morning.jpg"],
+  city: ["/dawn/city-1-night.jpg", "/dawn/city-2-dawn.jpg", "/dawn/city-3-sunrise.jpg", "/dawn/city-4-morning.jpg"],
+};
+// 시안 비교용(공개 전 삭제): 주소 끝에 ?v=ko 또는 ?v=city 를 붙이면 사진 묶음이 바뀐다.
 type Person = { name: string; tel: string; img: string };
 const PEOPLE: Record<"ko" | "kim", Person> = {
   ko: { name: "고유빈 세무사", tel: "010-9374-4916", img: "/ko.jpg" },
@@ -29,13 +34,19 @@ const NEEDS: Need[] = [
 
 export default function HelpHero() {
   const [pick, setPick] = useState<string | null>(null);
+  const [set, setSet] = useState("now");
+  useEffect(() => {
+    const v = new URLSearchParams(window.location.search).get("v");
+    if (v && SETS[v]) setSet(v);
+  }, []);
+  const SLIDES = SETS[set];
   const need = NEEDS.find((n) => n.id === pick) ?? null;
   const p = need ? PEOPLE[need.who] : null;
 
   return (
     <section className="relative overflow-hidden bg-[#0b1326] text-white min-h-[620px] lg:min-h-[calc(100vh-128px)] flex items-center">
       {/* 새벽 사진: 깜깜한 데서 시작해 2.5초마다 한 장씩 밝아지고, 아침 사진에서 멈춘다 */}
-      <div className="absolute inset-0" aria-hidden="true">
+      <div key={set} className="absolute inset-0" aria-hidden="true">
         {SLIDES.map((src, i) => (
           <div key={src} className="dawn-slide absolute inset-0" style={{ ["--i" as string]: i }}>
             <Image src={src} alt="" fill priority={i === 0} sizes="100vw" quality={80} className="object-cover" />
