@@ -16,8 +16,11 @@ export const revalidate = 3600;
 export default function Home() {
   return (
     <>
-      <AnnouncementBar />
-      <Navbar />
+      {/* 머리글은 첫 화면 사진 위에 투명하게 얹는다 */}
+      <header className="absolute inset-x-0 top-0 z-30">
+        <AnnouncementBar overlay />
+        <Navbar overlay />
+      </header>
       <main>
         <HelpHero />
         <FadeInOnScroll delay={100}>

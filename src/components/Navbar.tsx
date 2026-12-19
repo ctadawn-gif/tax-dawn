@@ -21,7 +21,8 @@ const TALK_URL = "https://talk.naver.com/ct/wbwmjv1?frm=mnmb&frm=nmb_detail#nafu
 // 시즌 프로모션 버튼 — 날짜에 따라 자동 전환 (src/lib/season.ts getNavPromo)
 //   4.15~6.1 종소세 / 6.15~7.26·12.16~1.26 부가세 / 10.15~12.15 종부세 계산기 / 그 외 숨김
 
-export default function Navbar() {
+// overlay: 첫 화면 사진 위에 투명하게 얹는 모양(홈에서만). 글자와 로고가 흰색이 된다.
+export default function Navbar({ overlay = false }: { overlay?: boolean }) {
   const [menuOpen, setMenuOpen] = useState(false);
   const [scrolled, setScrolled] = useState(false);
   // 정적 페이지라 빌드 시점이 아닌 "지금" 날짜로 정하려고 클라이언트에서 계산 (서버 렌더는 숨김)
@@ -29,9 +30,9 @@ export default function Navbar() {
   const promo = JSON.parse(promoKey) as NavPromo | null;
 
   return (
-    <nav className="flex justify-between items-center gap-4 px-6 lg:px-10 xl:px-20 py-5 max-w-[1440px] mx-auto w-full bg-white relative z-20">
+    <nav className={`flex justify-between items-center gap-4 px-6 lg:px-10 xl:px-20 py-4 lg:py-5 max-w-[1440px] mx-auto w-full relative z-20 ${overlay ? "bg-transparent text-white" : "bg-white"}`}>
       <Link href="/" className="no-underline">
-        <img src="/logo.png" alt="세무회계 새벽" className="h-12 md:h-14 w-auto shrink-0" />
+        <img src={overlay ? "/logo-white.png" : "/logo.png"} alt="세무회계 새벽" className="h-11 md:h-12 w-auto shrink-0" />
       </Link>
 
       <ul className="hidden lg:flex gap-6 xl:gap-8 list-none m-0 p-0">
@@ -41,7 +42,7 @@ export default function Navbar() {
               href={link.href}
               target={link.external ? "_blank" : undefined}
               rel={link.external ? "noopener noreferrer" : undefined}
-              className="text-text-secondary text-sm font-medium hover:text-brand-blue transition-colors whitespace-nowrap"
+              className={`text-[15px] font-medium transition-colors whitespace-nowrap ${overlay ? "text-white/85 hover:text-white" : "text-text-secondary hover:text-text-primary"}`}
             >
               {link.label}
             </a>
@@ -55,21 +56,21 @@ export default function Navbar() {
         {promo && (
           <Link
             href="/#contact"
-            className="text-sm font-medium text-text-primary hover:text-brand-blue transition-colors no-underline"
+            className={`text-[15px] font-medium transition-colors no-underline ${overlay ? "text-white/85 hover:text-white" : "text-text-primary hover:text-brand-blue"}`}
           >
             상담 문의
           </Link>
         )}
         <Link
           href={promo ? promo.href : "/#contact"}
-          className="px-4 py-2.5 rounded-lg text-sm font-semibold bg-brand-blue text-white hover:bg-blue-700 transition-colors no-underline"
+          className={`px-4 py-2.5 rounded-lg text-sm font-semibold transition-colors no-underline ${overlay ? "bg-white text-[#0b1326] hover:bg-white/90" : "bg-brand-blue text-white hover:bg-blue-700"}`}
         >
           {promo ? promo.label : "상담 문의"}
         </Link>
       </div>
 
       <button
-        className="lg:hidden p-2"
+        className={`lg:hidden p-2 ${overlay ? "text-white" : ""}`}
         onClick={() => setMenuOpen(!menuOpen)}
         aria-label="메뉴 열기"
       >

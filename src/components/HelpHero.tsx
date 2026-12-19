@@ -34,7 +34,7 @@ export default function HelpHero() {
   const p = need ? PEOPLE[need.who] : null;
 
   return (
-    <section className="relative overflow-hidden bg-[#0b1326] text-white min-h-[620px] lg:min-h-[calc(100vh-128px)] flex items-center">
+    <section className="relative overflow-hidden bg-[#0b1326] text-white min-h-[720px] lg:min-h-screen flex items-center">
       {/* 새벽 사진: 깜깜한 데서 시작해 2.5초마다 한 장씩 밝아지고, 아침 사진에서 멈춘다 */}
       <div className="absolute inset-0" aria-hidden="true">
         {SLIDES.map((src, i) => (
@@ -44,10 +44,11 @@ export default function HelpHero() {
         ))}
         <div className="absolute inset-0 bg-[#060b18]/45 lg:bg-transparent lg:bg-[linear-gradient(90deg,rgba(6,11,24,0.78)_0%,rgba(6,11,24,0.5)_45%,rgba(6,11,24,0.12)_100%)]" />
         <div className="absolute inset-x-0 bottom-0 h-40 bg-gradient-to-t from-[#060b18]/60 to-transparent" />
+        <div className="absolute inset-x-0 top-0 h-48 bg-gradient-to-b from-[#060b18]/55 to-transparent" />
         <div className="dawn-veil absolute inset-0 bg-[#02040a]" />
       </div>
 
-      <div className="dawn-content relative z-10 px-5 md:px-6 w-full py-20 lg:py-24 max-w-[1200px] mx-auto text-center lg:text-left">
+      <div className="dawn-content relative z-10 px-5 md:px-6 w-full pt-40 pb-20 lg:pt-44 lg:pb-24 max-w-[1200px] mx-auto text-center lg:text-left">
         <h1 className={`${serif.className} text-[32px] md:text-[50px] lg:text-[58px] font-medium leading-[1.25] tracking-[-0.01em]`}>
           <span className="dawn-line block" style={{ ["--t" as string]: "0.6s" }}>어두운 밤을 지나</span>
           <span className="dawn-line block" style={{ ["--t" as string]: "5s" }}>밝은 아침이 오기까지,</span>
