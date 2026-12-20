@@ -23,14 +23,10 @@ export type OGContent = {
   photo?: OGPhoto;
 };
 
-const SERIF_KO = "https://cdn.jsdelivr.net/npm/@fontsource/noto-serif-kr@5/files/noto-serif-kr-korean-500-normal.woff";
-const SERIF_LATIN = "https://cdn.jsdelivr.net/npm/@fontsource/noto-serif-kr@5/files/noto-serif-kr-latin-500-normal.woff";
-const SANS_MEDIUM = "https://fastly.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/packages/pretendard/dist/public/static/Pretendard-Medium.otf";
-const SANS_BOLD = "https://fastly.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/packages/pretendard/dist/public/static/Pretendard-SemiBold.otf";
-
-async function loadFont(url: string): Promise<ArrayBuffer> {
-  const res = await fetch(url);
-  return res.arrayBuffer();
+// 글꼴은 사이트 안(assets/og-fonts)에 넣어 두고 읽는다. 빌드 때마다 인터넷에서 받으면 가끔 깨져서 빌드가 멈춘다.
+// Noto Serif KR, Pretendard 모두 무료 글꼴(SIL OFL)이다.
+async function loadFont(name: string): Promise<Buffer> {
+  return readFile(join(process.cwd(), "assets", "og-fonts", name));
 }
 
 async function dataUrl(rel: string, mime: string) {
@@ -40,10 +36,10 @@ async function dataUrl(rel: string, mime: string) {
 
 export async function renderOGImage(content: OGContent): Promise<ImageResponse> {
   const [serifKo, serifLatin, sansMedium, sansBold, photo, logo] = await Promise.all([
-    loadFont(SERIF_KO),
-    loadFont(SERIF_LATIN),
-    loadFont(SANS_MEDIUM),
-    loadFont(SANS_BOLD),
+    loadFont("serif-ko-500.woff"),
+    loadFont("serif-latin-500.woff"),
+    loadFont("pretendard-500.otf"),
+    loadFont("pretendard-600.otf"),
     dataUrl(`og/${content.photo ?? "ko-2-dawn"}.jpg`, "image/jpeg"),
     dataUrl("logo-white.png", "image/png"),
   ]);
