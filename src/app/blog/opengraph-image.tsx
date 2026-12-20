@@ -6,6 +6,7 @@ export const contentType = OG_CONTENT_TYPE;
 
 export default async function Image() {
   return renderOGImage({
+    photo: "ko-4-morning",
     badge: { emoji: "✍️", text: "네이버 블로그 연동", scheme: "blue" },
     headline: {
       line1: "세무사가",

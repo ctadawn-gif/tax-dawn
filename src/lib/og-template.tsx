@@ -1,243 +1,99 @@
 import { ImageResponse } from "next/og";
+import { readFile } from "node:fs/promises";
+import { join } from "node:path";
 
 export const OG_SIZE = { width: 1200, height: 630 };
 export const OG_CONTENT_TYPE = "image/png";
 
 type BadgeScheme = "red" | "blue";
+export type OGPhoto = "ko-1-night" | "ko-2-dawn" | "ko-3-sunrise" | "ko-4-morning";
 
 export type OGContent = {
+  /** emoji는 예전 디자인용으로 남겨 둔 칸이고 그림에는 쓰지 않는다 */
   badge: { emoji: string; text: string; scheme: BadgeScheme };
   headline: {
     line1: string;
-    /** 선택: line1 뒤에 붙는 파란 강조 텍스트 */
+    /** 선택: line1 뒤에 붙는 강조 글자 */
     line1Accent?: string;
     line2: string;
   };
-  /** 점 구분자로 렌더되는 서브 라인 항목들 */
+  /** 점 구분자로 이어지는 작은 글 */
   subtitle: string[];
+  /** 바탕 사진(홈 첫 화면과 같은 한국 풍경). 기본은 새벽 사진 */
+  photo?: OGPhoto;
 };
+
+const SERIF_KO = "https://cdn.jsdelivr.net/npm/@fontsource/noto-serif-kr@5/files/noto-serif-kr-korean-500-normal.woff";
+const SERIF_LATIN = "https://cdn.jsdelivr.net/npm/@fontsource/noto-serif-kr@5/files/noto-serif-kr-latin-500-normal.woff";
+const SANS_MEDIUM = "https://fastly.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/packages/pretendard/dist/public/static/Pretendard-Medium.otf";
+const SANS_BOLD = "https://fastly.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/packages/pretendard/dist/public/static/Pretendard-SemiBold.otf";
 
 async function loadFont(url: string): Promise<ArrayBuffer> {
   const res = await fetch(url);
   return res.arrayBuffer();
 }
 
-const BADGE_COLORS: Record<BadgeScheme, { bg: string; fg: string; border: string }> = {
-  red: { bg: "#fef2f2", fg: "#dc2626", border: "rgba(254, 202, 202, 0.5)" },
-  blue: { bg: "#eff6ff", fg: "#2563eb", border: "rgba(191, 219, 254, 0.5)" },
-};
+async function dataUrl(rel: string, mime: string) {
+  const buf = await readFile(join(process.cwd(), "public", rel));
+  return `data:${mime};base64,${buf.toString("base64")}`;
+}
 
 export async function renderOGImage(content: OGContent): Promise<ImageResponse> {
-  const [pretendardBold, pretendardExtraBold, pretendardRegular] = await Promise.all([
-    loadFont(
-      "https://fastly.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/packages/pretendard/dist/public/static/Pretendard-Bold.otf",
-    ),
-    loadFont(
-      "https://fastly.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/packages/pretendard/dist/public/static/Pretendard-ExtraBold.otf",
-    ),
-    loadFont(
-      "https://fastly.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/packages/pretendard/dist/public/static/Pretendard-Medium.otf",
-    ),
+  const [serifKo, serifLatin, sansMedium, sansBold, photo, logo] = await Promise.all([
+    loadFont(SERIF_KO),
+    loadFont(SERIF_LATIN),
+    loadFont(SANS_MEDIUM),
+    loadFont(SANS_BOLD),
+    dataUrl(`og/${content.photo ?? "ko-2-dawn"}.jpg`, "image/jpeg"),
+    dataUrl("logo-white.png", "image/png"),
   ]);
 
-  const b = BADGE_COLORS[content.badge.scheme];
+  const accent = content.badge.scheme === "red" ? "#ffb4a2" : "#e6d5b3";
 
   return new ImageResponse(
     (
-      <div
-        style={{
-          width: "100%",
-          height: "100%",
-          background: "white",
-          display: "flex",
-          flexDirection: "column",
-          justifyContent: "space-between",
-          padding: "64px 80px",
-          position: "relative",
-          fontFamily: "Pretendard",
-          letterSpacing: "-0.03em",
-        }}
-      >
-        {/* 하단 블루 그라데이션 */}
-        <div
-          style={{
-            position: "absolute",
-            left: 0,
-            right: 0,
-            bottom: 0,
-            height: "350px",
-            background:
-              "linear-gradient(to top, rgba(219, 234, 254, 0.9), rgba(219, 234, 254, 0.3) 40%, transparent)",
-          }}
-        />
-        {/* 블루 블러 오브 */}
-        <div
-          style={{
-            position: "absolute",
-            right: -160,
-            bottom: -160,
-            width: 800,
-            height: 800,
-            background: "rgba(191, 219, 254, 0.3)",
-            borderRadius: "50%",
-            filter: "blur(80px)",
-          }}
-        />
+      <div style={{ width: "100%", height: "100%", display: "flex", position: "relative", background: "#0b1326", fontFamily: "Sans" }}>
+        {/* eslint-disable-next-line @next/next/no-img-element */}
+        <img src={photo} width={1200} height={630} style={{ position: "absolute", left: 0, top: 0, width: 1200, height: 630, objectFit: "cover" }} />
+        <div style={{ position: "absolute", left: 0, top: 0, width: 1200, height: 630, display: "flex", background: "linear-gradient(90deg, rgba(6,11,24,0.88) 0%, rgba(6,11,24,0.62) 55%, rgba(6,11,24,0.25) 100%)" }} />
 
-        {/* 상단 뱃지 */}
-        <div style={{ display: "flex", position: "relative", zIndex: 10 }}>
-          <div
-            style={{
-              background: b.bg,
-              color: b.fg,
-              padding: "14px 30px",
-              borderRadius: "999px",
-              fontSize: 30,
-              fontWeight: 700,
-              display: "flex",
-              alignItems: "center",
-              gap: 12,
-              border: `1px solid ${b.border}`,
-            }}
-          >
-            <span style={{ fontSize: 32 }}>{content.badge.emoji}</span>
-            <span>{content.badge.text}</span>
-          </div>
-        </div>
+        <div style={{ position: "relative", display: "flex", flexDirection: "column", justifyContent: "space-between", width: "100%", height: "100%", padding: "56px 72px" }}>
+          {/* eslint-disable-next-line @next/next/no-img-element */}
+          <img src={logo} height={64} width={214} style={{ height: 64, width: 214 }} />
 
-        {/* 메인 헤드라인 + 서브 */}
-        <div
-          style={{
-            display: "flex",
-            flexDirection: "column",
-            gap: 24,
-            position: "relative",
-            zIndex: 10,
-            marginTop: 32,
-            marginBottom: "auto",
-          }}
-        >
-          <div
-            style={{
-              fontSize: 82,
-              lineHeight: 1.2,
-              fontWeight: 800,
-              color: "#0f172a",
-              display: "flex",
-              flexDirection: "column",
-            }}
-          >
-            <div style={{ display: "flex", flexWrap: "wrap" }}>
-              <span>{content.headline.line1}</span>
-              {content.headline.line1Accent && (
-                <span style={{ color: "#2563eb" }}>
-                  {content.headline.line1Accent.startsWith(" ") ||
-                  content.headline.line1.endsWith(" ")
-                    ? content.headline.line1Accent
-                    : `\u00A0${content.headline.line1Accent}`}
-                </span>
-              )}
+          <div style={{ display: "flex", flexDirection: "column" }}>
+            <div style={{ display: "flex", alignItems: "center", gap: 16, marginBottom: 26 }}>
+              <div style={{ width: 44, height: 2, background: accent, display: "flex" }} />
+              <span style={{ fontSize: 28, color: accent, fontWeight: 500 }}>{content.badge.text}</span>
             </div>
-            <div>{content.headline.line2}</div>
-          </div>
-          <div
-            style={{
-              fontSize: 36,
-              fontWeight: 500,
-              color: "#475569",
-              display: "flex",
-              alignItems: "center",
-              gap: 18,
-              flexWrap: "wrap",
-            }}
-          >
-            {content.subtitle.flatMap((item, i) => {
-              const els = [] as React.ReactNode[];
-              if (i > 0) {
-                els.push(
-                  <span
-                    key={`dot-${i}`}
-                    style={{
-                      width: 8,
-                      height: 8,
-                      borderRadius: "50%",
-                      background: "#cbd5e1",
-                      display: "flex",
-                    }}
-                  />,
-                );
-              }
-              els.push(<span key={`t-${i}`}>{item}</span>);
-              return els;
-            })}
-          </div>
-        </div>
-
-        {/* 하단 브랜드 */}
-        <div
-          style={{
-            position: "relative",
-            zIndex: 10,
-            display: "flex",
-            justifyContent: "space-between",
-            alignItems: "flex-end",
-            marginTop: 32,
-          }}
-        >
-          <div style={{ display: "flex", alignItems: "center", gap: 20 }}>
-            <div
-              style={{
-                width: 60,
-                height: 60,
-                background: "#2563eb",
-                borderRadius: 16,
-                display: "flex",
-                alignItems: "center",
-                justifyContent: "center",
-                boxShadow: "0 10px 15px -3px rgba(37, 99, 235, 0.2)",
-              }}
-            >
-              <svg
-                width="32"
-                height="32"
-                fill="none"
-                stroke="white"
-                viewBox="0 0 24 24"
-                xmlns="http://www.w3.org/2000/svg"
-              >
-                <path
-                  strokeLinecap="round"
-                  strokeLinejoin="round"
-                  strokeWidth={2.5}
-                  d="M9 12l2 2 4-4m5.618-4.016A11.955 11.955 0 0112 2.944a11.955 11.955 0 01-8.618 3.04A12.02 12.02 0 003 9c0 5.591 3.824 10.29 9 11.622 5.176-1.332 9-6.03 9-11.622 0-1.042-.133-2.052-.382-3.016z"
-                />
-              </svg>
+            <div style={{ display: "flex", flexDirection: "column", fontFamily: "Serif", fontSize: 76, lineHeight: 1.22, color: "white" }}>
+              <div style={{ display: "flex", flexWrap: "wrap" }}>
+                <span>{content.headline.line1}</span>
+                {content.headline.line1Accent && <span style={{ color: accent }}>{`\u00A0${content.headline.line1Accent.trim()}`}</span>}
+              </div>
+              <div style={{ display: "flex" }}>{content.headline.line2}</div>
             </div>
-            <span style={{ fontSize: 34, fontWeight: 700, color: "#1e293b" }}>세무회계 새벽</span>
+            <div style={{ display: "flex", alignItems: "center", gap: 16, marginTop: 28, fontSize: 30, color: "rgba(255,255,255,0.78)", fontWeight: 500 }}>
+              {content.subtitle.flatMap((item, i) => {
+                const els = [] as React.ReactNode[];
+                if (i > 0) els.push(<span key={`d${i}`} style={{ color: "rgba(255,255,255,0.4)" }}>·</span>);
+                els.push(<span key={`t${i}`}>{item}</span>);
+                return els;
+              })}
+            </div>
           </div>
-          <div
-            style={{
-              fontSize: 32,
-              fontWeight: 600,
-              color: "#64748b",
-              background: "rgba(255, 255, 255, 0.8)",
-              padding: "10px 24px",
-              borderRadius: 12,
-              border: "1px solid #f1f5f9",
-              display: "flex",
-            }}
-          >
-            dawntax.com
-          </div>
+
+          <div style={{ display: "flex", justifyContent: "flex-end", fontSize: 26, color: "rgba(255,255,255,0.7)", fontWeight: 600, letterSpacing: "0.02em" }}>dawntax.com</div>
         </div>
       </div>
     ),
     {
       ...OG_SIZE,
       fonts: [
-        { name: "Pretendard", data: pretendardRegular, weight: 500, style: "normal" },
-        { name: "Pretendard", data: pretendardBold, weight: 700, style: "normal" },
-        { name: "Pretendard", data: pretendardExtraBold, weight: 800, style: "normal" },
+        { name: "Serif", data: serifLatin, weight: 500, style: "normal" },
+        { name: "Serif", data: serifKo, weight: 500, style: "normal" },
+        { name: "Sans", data: sansMedium, weight: 500, style: "normal" },
+        { name: "Sans", data: sansBold, weight: 600, style: "normal" },
       ],
     },
   );

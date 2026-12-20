@@ -10,6 +10,7 @@ export default async function Image() {
   const due = vat.short.slice(5).replace(/^0/, "").replace(".0", ".");
   const half = vat.period.includes("1기") ? "1기" : "2기";
   return renderOGImage({
+    photo: "ko-1-night",
     badge: { emoji: "🧾", text: `부가세 ${half} · ${due} 마감`, scheme: "red" },
     headline: {
       line1: "AI 아닌",

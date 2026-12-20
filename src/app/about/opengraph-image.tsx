@@ -6,6 +6,7 @@ export const contentType = OG_CONTENT_TYPE;
 
 export default async function Image() {
   return renderOGImage({
+    photo: "ko-4-morning",
     badge: { emoji: "👥", text: "세무회계 새벽", scheme: "blue" },
     headline: {
       line1: "대표 세무사 2인,",
