@@ -26,7 +26,7 @@ export function Thumb({ post, className = "" }: { post: BlogPost; className?: st
 // NEW 표시는 showNew를 준 곳(홈 대표 글)에만. 매주 글이 올라와 모든 글에 붙으면 아무 뜻이 없다
 export function CategoryChip({ post, showNew = false }: { post: BlogPost; showNew?: boolean }) {
   return (
-    <span className="inline-flex items-center gap-2 text-[12px] font-medium text-brand-blue">
+    <span className="inline-flex items-center gap-2 text-[12px] font-medium text-[#9a7b4f]">
       {post.category}
       {showNew && isNew(post.publishedAt) && (
         <span className="text-[11px] font-medium text-red-600">새 글</span>
@@ -56,7 +56,7 @@ export function PostCard({ post }: { post: BlogPost }) {
       <Thumb post={post} className="aspect-square rounded-2xl border border-ui-border" />
       <div className="pt-4 flex flex-col gap-1.5">
         <CategoryChip post={post} />
-        <h3 className="text-[16px] font-extrabold text-text-primary leading-snug tracking-tight line-clamp-2 group-hover:text-brand-blue transition-colors">
+        <h3 className="text-[16px] font-semibold text-text-primary leading-snug tracking-tight line-clamp-2 group-hover:text-[#9a7b4f] transition-colors">
           {post.title}
         </h3>
         <p className="text-[13px] text-text-secondary leading-relaxed line-clamp-2">{post.excerpt}</p>
@@ -77,7 +77,7 @@ export function PostRow({ post }: { post: BlogPost }) {
     >
       <div className="flex-1 min-w-0 flex flex-col gap-1">
         <CategoryChip post={post} />
-        <h3 className="text-[15px] md:text-[16px] font-semibold text-text-primary leading-snug tracking-tight line-clamp-2 md:line-clamp-1 group-hover:text-brand-blue transition-colors">
+        <h3 className="text-[15px] md:text-[16px] font-semibold text-text-primary leading-snug tracking-tight line-clamp-2 md:line-clamp-1 group-hover:text-[#9a7b4f] transition-colors">
           {post.title}
         </h3>
         {/* md:block 이 line-clamp 의 display:-webkit-box 를 덮어써서 한 줄로 안 잘리던 것 → 감싸는 div 에서 숨김 처리 */}
@@ -98,7 +98,7 @@ export function FeaturedPost({ post, label = "최신 글" }: { post: BlogPost; l
       href={post.url}
       target="_blank"
       rel="noopener noreferrer"
-      className="group grid md:grid-cols-[minmax(0,420px)_1fr] gap-6 md:gap-10 items-center rounded-3xl border border-ui-border bg-white p-4 md:p-6 hover:border-brand-blue/40 hover:shadow-xl hover:shadow-blue-900/5 transition-all no-underline"
+      className="group grid md:grid-cols-[minmax(0,420px)_1fr] gap-6 md:gap-10 items-center rounded-3xl border border-ui-border bg-white p-4 md:p-6 hover:border-[#9a7b4f]/50 hover:shadow-xl hover:shadow-[#0b1326]/5 transition-all no-underline"
     >
       <Thumb post={post} className="aspect-square rounded-2xl" />
       <div className="flex flex-col gap-3 md:pr-4 pb-2 md:pb-0">
@@ -108,7 +108,7 @@ export function FeaturedPost({ post, label = "최신 글" }: { post: BlogPost; l
           </span>
           <CategoryChip post={post} />
         </div>
-        <h3 className="text-[22px] md:text-[28px] font-extrabold text-text-primary leading-[1.3] tracking-tight group-hover:text-brand-blue transition-colors">
+        <h3 className="text-[22px] md:text-[28px] font-semibold text-text-primary leading-[1.3] tracking-tight group-hover:text-[#9a7b4f] transition-colors">
           {post.title}
         </h3>
         <p className="text-[14px] md:text-[15px] text-text-secondary leading-relaxed line-clamp-3 md:line-clamp-4">
@@ -116,7 +116,7 @@ export function FeaturedPost({ post, label = "최신 글" }: { post: BlogPost; l
         </p>
         <div className="flex items-center justify-between mt-1">
           <Meta post={post} />
-          <span className="text-[13px] font-bold text-brand-blue">읽어보기 →</span>
+          <span className="text-[13px] font-bold text-[#9a7b4f]">읽어보기 →</span>
         </div>
       </div>
     </a>

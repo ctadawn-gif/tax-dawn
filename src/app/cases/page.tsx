@@ -1,6 +1,7 @@
 import type { Metadata } from "next";
 import Link from "next/link";
-import Navbar from "@/components/Navbar";
+import PageHero from "@/components/PageHero";
+import { serif } from "@/lib/fonts";
 import Footer from "@/components/Footer";
 import { formatKoreanDate, getPublishedCases } from "@/lib/cases";
 
@@ -18,30 +19,27 @@ export default function CasesPage() {
   const posts = getPublishedCases();
 
   return (
-    <div className="min-h-screen bg-white relative">
-      <Navbar />
+    <div className="min-h-screen bg-[#f6f2ea] relative">
+      <PageHero
+        compact
+        image="/dawn/ko-3-sunrise.jpg"
+        eyebrow="조문으로 확인한 답"
+        title="세금 질문과 답"
+        desc="자주 나오는 질문을 가정한 상황으로 풀고, 근거 조문을 함께 적습니다."
+      />
 
-      <main className="max-w-[820px] mx-auto px-5 lg:px-10 py-10 lg:py-14">
-        <header className="mb-10">
-          <h1 className="text-[30px] lg:text-[42px] font-extrabold text-text-primary tracking-tight leading-tight">
-            세금 질문과 답
-          </h1>
-          <p className="mt-3 text-[15px] lg:text-[17px] text-text-secondary font-medium leading-relaxed">
-            자주 나오는 질문을 가정한 상황으로 풀고, 근거 조문을 함께 적습니다.
-          </p>
-        </header>
-
+      <main className="max-w-[820px] mx-auto px-5 lg:px-10 py-12 lg:py-16">
         {posts.length > 0 ? (
-          <ul className="list-none p-0 m-0 border-t border-ui-border">
+          <ul className="list-none p-0 m-0 border-t border-[#0b1326]/15">
             {posts.map((post) => (
-              <li key={post.slug} className="border-b border-ui-border">
+              <li key={post.slug} className="border-b border-[#0b1326]/15">
                 <Link href={`/cases/${post.slug}`} className="block py-6 no-underline group">
                   <div className="flex items-center gap-2 text-[13px] font-semibold text-text-secondary mb-2">
-                    <span className="text-brand-blue">{post.category}</span>
+                    <span className="text-[#9a7b4f]">{post.category}</span>
                     <span aria-hidden>·</span>
                     <time dateTime={post.publishAt}>{formatKoreanDate(post.publishAt)}</time>
                   </div>
-                  <h2 className="text-[19px] lg:text-[22px] font-extrabold text-text-primary tracking-tight leading-snug group-hover:text-brand-blue transition-colors">
+                  <h2 className={`${serif.className} text-[19px] lg:text-[23px] font-medium text-[#0b1326] leading-snug group-hover:text-[#9a7b4f] transition-colors`}>
                     {post.title}
                   </h2>
                   <p className="mt-2 text-[15px] text-text-secondary leading-relaxed">{post.summary}</p>

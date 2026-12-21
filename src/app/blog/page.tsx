@@ -1,5 +1,6 @@
 import Link from "next/link";
-import Navbar from "@/components/Navbar";
+import PageHero from "@/components/PageHero";
+import { serif } from "@/lib/fonts";
 import Footer from "@/components/Footer";
 import BlogExplorer from "@/components/blog/BlogExplorer";
 import { BLOG_URL, getBlogPosts } from "@/lib/naverBlog";
@@ -11,35 +12,27 @@ export default async function BlogPage() {
   const posts = await getBlogPosts();
 
   return (
-    <div className="min-h-screen bg-white relative">
-      <Navbar />
-
-      <main className="max-w-[1100px] mx-auto px-5 lg:px-10 py-10 lg:py-14">
-        <header className="mb-10 flex flex-col md:flex-row md:items-end md:justify-between gap-5">
-          <div>
-            <div className="inline-flex items-center gap-2 bg-[#03C75A]/10 text-[#03a14a] rounded-full px-3 py-1.5 text-[13px] font-semibold mb-3">
-              <span className="w-1.5 h-1.5 rounded-full bg-[#03C75A]" />
-              네이버 블로그 연동
-            </div>
-            <h1 className="text-[30px] lg:text-[42px] font-extrabold text-text-primary tracking-tight leading-tight">
-              세무 블로그
-            </h1>
-            <p className="mt-3 text-[15px] lg:text-[17px] text-text-secondary font-medium leading-relaxed">
-              대표세무사 2인이 직접 씁니다.
-              <br className="md:hidden" />
-              <span className="hidden md:inline"> </span>실제 상담에서 나온 이야기만.
-            </p>
-          </div>
+    <div className="min-h-screen bg-[#f6f2ea] relative">
+      <PageHero
+        compact
+        image="/dawn/ko-2-dawn.jpg"
+        eyebrow="세무회계 새벽 블로그"
+        title="세무 블로그"
+        desc={<>대표세무사 2인이 직접 씁니다.<br className="md:hidden" /> 실제 상담에서 나온 이야기만.</>}
+      >
+        <div className="mt-7">
           <a
             href={BLOG_URL}
             target="_blank"
             rel="noopener noreferrer"
-            className="inline-flex items-center justify-center gap-2 px-5 py-3 rounded-xl bg-[#03C75A] text-white text-[14px] font-bold hover:bg-[#02b351] transition-colors no-underline shrink-0"
+            className="inline-flex items-center gap-2 px-5 py-3 rounded-lg border border-white/40 text-white text-[14px] font-semibold hover:bg-white hover:text-[#0b1326] transition-colors no-underline"
           >
-            <span className="font-extrabold">N</span> 블로그 이웃추가
+            네이버 블로그 이웃추가 →
           </a>
-        </header>
+        </div>
+      </PageHero>
 
+      <main className="max-w-[1100px] mx-auto px-5 lg:px-10 py-12 lg:py-16">
         {posts.length > 0 ? (
           <BlogExplorer posts={posts} />
         ) : (
@@ -51,9 +44,9 @@ export default async function BlogPage() {
           </div>
         )}
 
-        <div className="mt-20 rounded-3xl bg-brand-navy px-6 py-10 md:px-12 md:py-12 flex flex-col md:flex-row md:items-center md:justify-between gap-6">
+        <div className="mt-20 rounded-2xl bg-[#0b1326] px-6 py-10 md:px-12 md:py-12 flex flex-col md:flex-row md:items-center md:justify-between gap-6">
           <div>
-            <p className="text-white text-[20px] md:text-[24px] font-extrabold tracking-tight">
+            <p className={`${serif.className} text-white text-[20px] md:text-[24px] font-medium`}>
               내 상황은 어떨까요?
             </p>
             <p className="text-white/60 text-[14px] md:text-[15px] mt-1.5">
@@ -69,7 +62,7 @@ export default async function BlogPage() {
             </Link>
             <Link
               href="/contact"
-              className="flex-1 md:flex-none text-center px-5 py-3 rounded-xl bg-brand-blue text-white text-[14px] font-bold hover:bg-blue-700 transition-colors no-underline"
+              className="flex-1 md:flex-none text-center px-5 py-3 rounded-xl bg-white text-[#0b1326] text-[14px] font-bold hover:bg-[#e6d5b3] transition-colors no-underline"
             >
               상담 문의
             </Link>

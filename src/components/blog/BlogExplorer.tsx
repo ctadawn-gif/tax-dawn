@@ -72,7 +72,7 @@ export default function BlogExplorer({ posts }: { posts: BlogPost[] }) {
             onChange={(e) => { setQuery(e.target.value); setShown(PAGE); }}
             placeholder="글 검색"
             aria-label="블로그 글 검색"
-            className="min-w-0 flex-1 lg:w-44 lg:flex-none px-4 py-2 rounded-full border border-ui-border text-[13px] outline-none focus:border-brand-blue"
+            className="min-w-0 flex-1 lg:w-44 lg:flex-none px-4 py-2 rounded-full border border-ui-border text-[13px] outline-none focus:border-[#0b1326]"
           />
         </div>
       </div>
@@ -99,7 +99,7 @@ export default function BlogExplorer({ posts }: { posts: BlogPost[] }) {
         <div className="mt-12 text-center">
           <button
             onClick={() => setShown(shown + PAGE)}
-            className="px-8 py-3.5 rounded-xl border border-ui-border text-[14px] font-bold text-text-primary hover:border-brand-blue hover:text-brand-blue transition-colors"
+            className="px-8 py-3.5 rounded-xl border border-ui-border text-[14px] font-bold text-text-primary hover:border-[#0b1326] hover:text-[#0b1326] transition-colors"
           >
             더 보기 ({others.length - shown})
           </button>

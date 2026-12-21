@@ -10,6 +10,7 @@ export default function PageHero({
   title,
   desc,
   children,
+  compact = false,
 }: {
   image: string;
   position?: string;
@@ -17,6 +18,7 @@ export default function PageHero({
   title: React.ReactNode;
   desc?: React.ReactNode;
   children?: React.ReactNode;
+  compact?: boolean;
 }) {
   return (
     <section className="relative overflow-hidden bg-[#0b1326] text-white">
@@ -26,12 +28,12 @@ export default function PageHero({
       <div className="relative z-30">
         <Navbar overlay />
       </div>
-      <div className="relative z-10 max-w-[1100px] mx-auto px-6 lg:px-10 pt-16 pb-20 lg:pt-28 lg:pb-32">
+      <div className={`relative z-10 max-w-[1100px] mx-auto px-6 lg:px-10 ${compact ? "pt-10 pb-14 lg:pt-16 lg:pb-20" : "pt-16 pb-20 lg:pt-28 lg:pb-32"}`}>
         <div className="flex items-center gap-3 mb-5">
           <span className="block w-8 h-px bg-[#d9c39a]" />
           <span className="text-[13px] tracking-[0.08em] text-[#e6d5b3]">{eyebrow}</span>
         </div>
-        <h1 className={`${serif.className} text-[34px] lg:text-[54px] font-medium leading-[1.2]`}>{title}</h1>
+        <h1 className={`${serif.className} ${compact ? "text-[30px] lg:text-[44px]" : "text-[34px] lg:text-[54px]"} font-medium leading-[1.2]`}>{title}</h1>
         {desc && <p className="mt-5 text-[15px] lg:text-[17px] text-white/75 leading-[1.7] max-w-[560px]">{desc}</p>}
         {children}
       </div>
