@@ -327,7 +327,7 @@ export default function AboutClient({ columns }: { columns: Record<string, Colum
         <SectionTitle no="02" title="세무사 소개" />
         <div className="grid md:grid-cols-2 gap-10 lg:gap-14">
           {PEOPLE.map((p) => (
-            <article key={p.name}>
+            <article key={p.name} id={`profile-${p.name}`} className="scroll-mt-24">
               <a href={`#work-${p.name}`} aria-label={`${p.name} 세무사 업무 분야 보기`} className="block relative aspect-[4/5] rounded-2xl overflow-hidden bg-[#e4ddd0]">
                 <Image src={p.img} alt={`${p.name} 세무사`} fill sizes="(min-width: 1100px) 480px, (min-width: 768px) 45vw, 90vw" className="object-cover" style={{ objectPosition: p.pos, transform: `scale(${p.zoom})`, transformOrigin: "50% 0%" }} />
                 <div className="absolute inset-x-0 bottom-0 h-1/3 bg-gradient-to-t from-[#0b1326]/70 to-transparent" />

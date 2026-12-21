@@ -30,7 +30,7 @@ export default function CTA() {
           {/* 김근량 */}
           <article className="bg-white rounded-2xl border border-ui-border p-5 flex flex-col w-full">
             <div className="flex items-start gap-4 mb-4">
-              <Link href="/about#work-김근량" aria-label="김근량 세무사 업무 소개 보기" className="block relative w-[88px] h-[88px] rounded-full overflow-hidden shrink-0 bg-slate-100">
+              <Link href="/about#profile-김근량" aria-label="김근량 세무사 세무사 소개 보기" className="block relative w-[88px] h-[88px] rounded-full overflow-hidden shrink-0 bg-slate-100">
                 <Image
                   src="/kim.jpg"
                   alt="김근량 대표세무사"
@@ -90,7 +90,7 @@ export default function CTA() {
           {/* 고유빈 */}
           <article className="bg-white rounded-2xl border border-ui-border p-5 flex flex-col w-full">
             <div className="flex items-start gap-4 mb-4">
-              <Link href="/about#work-고유빈" aria-label="고유빈 세무사 업무 소개 보기" className="block relative w-[88px] h-[88px] rounded-full overflow-hidden shrink-0 bg-slate-100">
+              <Link href="/about#profile-고유빈" aria-label="고유빈 세무사 세무사 소개 보기" className="block relative w-[88px] h-[88px] rounded-full overflow-hidden shrink-0 bg-slate-100">
                 <Image
                   src="/ko.jpg"
                   alt="고유빈 대표세무사"
@@ -259,13 +259,13 @@ export default function CTA() {
           <div className="col-span-12 lg:col-span-7">
             <div className="grid grid-cols-2 gap-5">
               {[
-                { name: "김근량 세무사", work: "/about#work-김근량", img: "/kim.jpg", pos: "50% 20%", zoom: 1, tel: "010-3262-3295", telHref: "tel:01032623295", areas: "종합소득세 · 부가가치세 · 사업자 기장대행" },
-                { name: "고유빈 세무사", work: "/about#work-고유빈", img: "/ko.jpg", pos: "50% 0%", zoom: 1.3, tel: "010-9374-4916", telHref: "tel:01093744916", areas: "상속·증여세 · 자금조달계획서 · 자금출처 소명" },
+                { name: "김근량 세무사", work: "/about#profile-김근량", img: "/kim.jpg", pos: "50% 20%", zoom: 1, tel: "010-3262-3295", telHref: "tel:01032623295", areas: "종합소득세 · 부가가치세 · 사업자 기장대행" },
+                { name: "고유빈 세무사", work: "/about#profile-고유빈", img: "/ko.jpg", pos: "50% 0%", zoom: 1.3, tel: "010-9374-4916", telHref: "tel:01093744916", areas: "상속·증여세 · 자금조달계획서 · 자금출처 소명" },
               ].map((t) => (
                 <figure key={t.name} className="m-0">
-                  <Link href={t.work} aria-label={`${t.name} 업무 소개 보기`} className="group relative block aspect-[4/5] rounded-2xl overflow-hidden bg-slate-200">
+                  <Link href={t.work} aria-label={`${t.name} 세무사 소개 보기`} className="group relative block aspect-[4/5] rounded-2xl overflow-hidden bg-slate-200">
                     <Image src={t.img} alt={t.name} fill sizes="(min-width: 1200px) 340px, 40vw" className="object-cover" style={{ objectPosition: t.pos, transform: `scale(${t.zoom})`, transformOrigin: "50% 0%" }} />
-                    <span className="absolute inset-x-0 bottom-0 px-5 py-4 bg-gradient-to-t from-[#0b1326]/75 to-transparent text-white text-[14px] font-medium opacity-0 group-hover:opacity-100 group-focus-visible:opacity-100 transition-opacity">업무 소개 보기 →</span>
+                    <span className="absolute inset-x-0 bottom-0 px-5 py-4 bg-gradient-to-t from-[#0b1326]/75 to-transparent text-white text-[14px] font-medium opacity-0 group-hover:opacity-100 group-focus-visible:opacity-100 transition-opacity">세무사 소개 보기 →</span>
                   </Link>
                   <figcaption className="pt-5">
                     <p className="text-[19px] font-semibold text-text-primary">{t.name}</p>
@@ -275,7 +275,7 @@ export default function CTA() {
                       상담 신청하기
                     </Link>
                     <Link href={t.work} className="mt-3 ml-5 inline-block text-[14px] text-text-secondary underline underline-offset-4 decoration-slate-300 hover:text-text-primary hover:decoration-slate-900 transition-colors">
-                      업무 소개 보기
+                      세무사 소개 보기
                     </Link>
                   </figcaption>
                 </figure>
