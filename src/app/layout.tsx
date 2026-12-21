@@ -43,7 +43,7 @@ const organizationJsonLd = {
   logo: "https://www.dawntax.com/logo.png",
   image: "https://www.dawntax.com/logo.png",
   description:
-    "종합소득세·부가세·상속증여세·취득세·보유세·4대보험까지, 세무사가 직접 만든 무료 세금 계산기 7종과 대표세무사 2인 크로스체크 신고대행.",
+    "자금조달계획서, 자금출처 소명, 상속·증여, 사업자 부가세·종합소득세. 세무회계 새벽이 처음부터 끝까지 함께합니다.",
   priceRange: "₩₩",
   address: {
     "@type": "PostalAddress",

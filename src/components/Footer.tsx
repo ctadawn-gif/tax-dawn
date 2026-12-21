@@ -17,6 +17,9 @@ export default function Footer() {
           </div>
           <div className="flex flex-wrap gap-x-4 gap-y-2 items-start md:max-w-[300px] md:justify-end">
             <Link href="/about" className="text-[13px] text-white/50 hover:text-white transition-colors no-underline">소개</Link>
+            <Link href="/contact" className="text-[13px] text-white/50 hover:text-white transition-colors no-underline">상담 신청</Link>
+            <Link href="/calculator/fund-plan" className="text-[13px] text-white/50 hover:text-white transition-colors no-underline">자금조달 진단</Link>
+            <Link href="/resources" className="text-[13px] text-white/50 hover:text-white transition-colors no-underline">자료실</Link>
             <Link href="/cases" className="text-[13px] text-white/50 hover:text-white transition-colors no-underline">질문과 답</Link>
             <Link href="/updates" className="text-[13px] text-white/50 hover:text-white transition-colors no-underline">계산기 업데이트 내역</Link>
             <a href="https://blog.naver.com/tax_dawn" target="_blank" rel="noopener noreferrer" className="text-[13px] text-white/50 hover:text-white transition-colors no-underline">블로그</a>
