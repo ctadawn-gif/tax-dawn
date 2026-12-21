@@ -13,10 +13,10 @@ export const metadata: Metadata = {
     template: "%s | 세무회계 새벽",
   },
   description:
-    "종합소득세, 부가세, 상속·증여세, 취득세, 4대보험료까지 — 로그인 없이 3분이면 내 세금을 확인할 수 있습니다. 세무사가 직접 만든 무료 계산기.",
+    "자금조달계획서와 소명, 상속·증여, 사업자 장부와 부가세·종합소득세 신고를 세무사 2인이 서로 확인하며 진행합니다. 서울 송파구 위례.",
   openGraph: {
     title: "세무회계 새벽",
-    description: "종소세·부가세·상속증여세·취득세·4대보험 계산기",
+    description: "자금조달·상속·증여·사업자 세무. 서울 송파구 위례.",
     type: "website",
     locale: "ko_KR",
     siteName: "세무회계 새벽",
@@ -24,7 +24,7 @@ export const metadata: Metadata = {
   twitter: {
     card: "summary_large_image",
     title: "세무회계 새벽",
-    description: "종소세·부가세·상속증여세·취득세·4대보험 계산기",
+    description: "자금조달·상속·증여·사업자 세무. 서울 송파구 위례.",
   },
   verification: {
     google: "sSGI8YNGJUTOdLmL7jIc8WkB-654YhwQnRoEI06CqaM",
