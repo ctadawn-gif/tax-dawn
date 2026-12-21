@@ -1,5 +1,6 @@
 import type { Metadata } from "next";
 import Link from "next/link";
+import PageHero from "@/components/PageHero";
 
 export const metadata: Metadata = {
   title: "계산기 업데이트 내역",
@@ -127,43 +128,13 @@ const updates = [
 
 export default function UpdatesPage() {
   return (
-    <div className="min-h-screen bg-white relative">
-      <div className="bg-grid hidden md:block" />
-
-      {/* ── Mobile Nav ─────────────────────────── */}
-      <header className="md:hidden sticky top-0 z-50 flex items-center justify-between h-[48px] px-5 bg-white border-b border-slate-100">
-        <Link href="/" className="no-underline text-[14px] font-medium text-slate-800 tracking-tight">세무회계 새벽</Link>
-        <Link href="/" className="text-slate-500 text-[13px] font-medium no-underline">← 홈으로</Link>
-      </header>
-
-      {/* ── Desktop Nav (기존 유지) ─────────────────────────── */}
-      <nav className="hidden md:flex justify-between items-center px-6 lg:px-20 py-5 max-w-[1440px] mx-auto bg-white relative z-20">
-        <Link href="/" className="no-underline"><img src="/logo.png" alt="세무회계 새벽" className="h-10 md:h-12 w-auto" /></Link>
-        <Link href="/" className="text-text-secondary text-sm font-medium hover:text-brand-blue transition-colors no-underline">← 홈으로</Link>
-      </nav>
+    <div className="min-h-screen bg-[#f6f2ea] relative">
+      <PageHero compact image="/dawn/ko-2-dawn.jpg" eyebrow="마지막 업데이트: 2026년 10월" title="계산기 업데이트 내역" desc="각 계산기에 반영된 최신 세법 개정사항과 법령 근거를 확인하세요." />
 
       {/* ── Mobile Content ─────────────────────────── */}
       <div className="md:hidden">
-        {/* Hero */}
-        <section className="bg-white pt-12 pb-8 px-5 flex flex-col items-start w-full">
-          <div className="inline-flex items-center gap-1.5 bg-blue-50 text-brand-blue rounded-full px-3 py-1.5 text-[13px] font-semibold mb-4 tracking-tight">
-            <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 20 20" fill="currentColor" className="w-3.5 h-3.5">
-              <path fillRule="evenodd" d="M10 18a8 8 0 100-16 8 8 0 000 16zm.75-13a.75.75 0 00-1.5 0v5c0 .414.336.75.75.75h4a.75.75 0 000-1.5h-3.25V5z" clipRule="evenodd" />
-            </svg>
-            마지막 업데이트: 2026년 10월
-          </div>
-          <h1 className="text-[26px] font-extrabold text-slate-900 leading-[1.3] tracking-tight mb-3">
-            계산기 업데이트 내역
-          </h1>
-          <p className="text-[15px] font-medium text-slate-500 leading-[1.6] tracking-tight">
-            각 계산기에 반영된 최신
-            <br />
-            세법 개정사항을 확인하세요.
-          </p>
-        </section>
-
         {/* 업데이트 카드 */}
-        <section className="bg-white px-5 pb-8 flex flex-col gap-4 w-full">
+        <section className="px-5 pt-8 pb-8 flex flex-col gap-4 w-full">
           {updates.map((item, i) => {
             const hasChange = item.changes.some((c) => "tag" in c && c.tag);
             return (
@@ -245,7 +216,7 @@ export default function UpdatesPage() {
         </section>
 
         {/* 면책 */}
-        <section className="bg-white px-5 pb-12 w-full">
+        <section className="px-5 pb-12 w-full">
           <div className="bg-slate-50 rounded-[16px] p-5 w-full">
             <p className="text-[14px] font-medium text-slate-500 leading-[1.65] tracking-tight">
               본 페이지의 내용은 참고용이며, 세법은 수시로 개정될 수 있습니다. 정확한 법령 확인은{" "}
@@ -264,21 +235,8 @@ export default function UpdatesPage() {
       </div>
 
       {/* ── Desktop Content (기존 유지) ─────────────────────────── */}
-      <section className="hidden md:block pt-16 pb-12 px-6 text-center max-w-3xl mx-auto relative z-10">
-        <div className="inline-flex items-center gap-2 px-4 py-1.5 bg-blue-50 border border-blue-100 rounded-full mb-6">
-          <svg className="w-4 h-4 text-brand-blue" fill="none" stroke="currentColor" viewBox="0 0 24 24" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round"><circle cx="12" cy="12" r="10" /><polyline points="12 6 12 12 16 14" /></svg>
-          <span className="text-sm font-bold text-brand-blue">마지막 업데이트: 2026년 10월</span>
-        </div>
-        <h1 className="text-4xl md:text-5xl font-extrabold tracking-tight text-text-primary mb-6 leading-tight">
-          계산기 업데이트 내역
-        </h1>
-        <p className="text-lg text-text-secondary font-medium leading-relaxed">
-          각 계산기에 반영된 최신 세법 개정사항과 법령 근거를 확인하세요.
-        </p>
-      </section>
-
       {/* 타임라인 (PC) */}
-      <main className="hidden md:block max-w-4xl mx-auto px-6 pb-32 relative z-10">
+      <main className="hidden md:block max-w-4xl mx-auto px-6 pt-16 pb-32 relative z-10">
         <div className="space-y-12">
           {updates.map((item, i) => (
             <div key={i} className="relative">

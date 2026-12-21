@@ -1,6 +1,7 @@
 "use client";
 
 import { useState, useMemo } from "react";
+import PageHero from "@/components/PageHero";
 import Link from "next/link";
 import ConsultButton from "@/components/ConsultButton";
 import { wonKo } from "@/lib/calcSummary";
@@ -82,41 +83,14 @@ export default function InsuranceCalculator() {
   ] : [];
 
   return (
-    <div className="min-h-screen bg-white relative">
-      <div className="bg-grid hidden md:block" />
+    <div className="min-h-screen bg-[#f6f2ea] relative">
+      <PageHero compact image="/dawn/ko-4-morning.jpg" eyebrow="무료 세금 계산기" title="4대보험료 계산기" desc="월 급여를 입력하면 근로자·사업주 부담분을 바로 확인할 수 있습니다" />
 
-      {/* ── Mobile Nav ─────────────────────────── */}
-      <header className="md:hidden sticky top-0 z-50 flex items-center justify-between h-[48px] px-5 bg-white border-b border-slate-100">
-        <Link href="/" className="no-underline text-[14px] font-medium text-slate-800 tracking-tight">세무회계 새벽</Link>
-        <Link href="/contact" className="no-underline px-3 py-1.5 rounded-lg bg-brand-blue text-white text-[12px] font-bold tracking-tight">
-          상담하기 →
-        </Link>
-      </header>
 
-      {/* ── Mobile Hero ─────────────────────────── */}
-      <section className="md:hidden bg-white pt-8 pb-10 px-5 flex flex-col items-center text-center">
-        <p className="text-[13px] font-medium text-text-secondary mb-3">무료 세금 계산기</p>
-        <h1 className="text-[28px] font-semibold text-slate-900 leading-[1.25] tracking-tight mb-3.5">4대보험료 계산기</h1>
-        <p className="text-[15px] font-medium text-slate-500 leading-[1.5] tracking-tight">
-          월 급여를 입력하면
-          <br />
-          근로자·사업주 부담분을 확인합니다.
-        </p>
-      </section>
 
-      {/* ── Desktop Nav (기존 유지) ─────────────────────────── */}
-      <nav className="hidden md:flex justify-between items-center px-6 lg:px-20 py-5 max-w-[1440px] mx-auto bg-white relative z-20">
-        <Link href="/" className="no-underline"><img src="/logo.png" alt="세무회계 새벽" className="h-10 md:h-12 w-auto" /></Link>
-        <Link href="/contact" className="px-4 py-2.5 rounded-lg text-sm font-semibold bg-brand-blue text-white hover:bg-blue-700 transition-colors no-underline">상담 문의</Link>
-      </nav>
 
       <section className="relative pt-12 pb-32 px-6 overflow-hidden">
         <div className="max-w-[1000px] w-full mx-auto relative z-10">
-          <div className="hidden md:block text-center mb-16">
-            <p className="text-[14px] font-medium text-text-secondary mb-3">무료 세금 계산기</p>
-            <h1 className="text-4xl md:text-5xl font-semibold text-text-primary tracking-tight leading-tight mb-4">4대보험료 계산기</h1>
-            <p className="text-lg text-text-secondary font-medium">월 급여를 입력하면 근로자·사업주 부담분을 바로 확인할 수 있습니다</p>
-          </div>
 
           <CalculatorShareBar
             title="4대보험료 계산기"

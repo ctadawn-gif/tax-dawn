@@ -1,14 +1,27 @@
 @import "tailwindcss";
 
 @theme inline {
-  --color-brand-blue: #0052FF;
-  --color-brand-navy: #1e293b;
+  --color-brand-blue: #0b1326;
+  --color-brand-navy: #0b1326;
   --color-text-primary: #0f172a;
-  --color-text-secondary: #64748b;
-  --color-ui-border: #e2e8f0;
-  --color-ui-surface: #f8fafc;
+  --color-text-secondary: #5b6170;
+  --color-ui-border: #e6dfd2;
+  --color-ui-surface: #fbf9f4;
+  --color-blue-50: #f6f0e4;
+  --color-blue-100: #ece2cf;
+  --color-blue-200: #dccdb0;
+  --color-blue-300: #c9b48d;
+  --color-blue-400: #b0946a;
+  --color-blue-500: #9a7b4f;
+  --color-blue-600: #1c2740;
+  --color-blue-700: #1c2740;
+  --color-slate-50: #faf7f1;
+  --color-slate-100: #f0ebe1;
   --font-sans: 'Pretendard', -apple-system, BlinkMacSystemFont, system-ui, Roboto, sans-serif;
 }
+
+/* 강조 글씨는 금색, 버튼 바탕은 남색 */
+.text-brand-blue { color: #8a6a3c; }
 
 * {
   -webkit-font-smoothing: antialiased;

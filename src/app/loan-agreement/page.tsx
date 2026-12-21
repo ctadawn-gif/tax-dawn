@@ -5,7 +5,7 @@ import { useSearchParams } from "next/navigation";
 import Link from "next/link";
 import ConsultButton from "@/components/ConsultButton";
 import { wonKo } from "@/lib/calcSummary";
-import Navbar from "@/components/Navbar";
+import PageHero from "@/components/PageHero";
 import Footer from "@/components/Footer";
 import PrintButton from "@/components/PrintButton";
 import ShareButton from "@/components/ShareButton";
@@ -212,8 +212,14 @@ export default function LoanAgreementPage() {
   ] : [];
 
   return (
-    <div className="min-h-screen bg-white relative" data-print={tab}>
-      <Navbar />
+    <div className="min-h-screen bg-[#f6f2ea] relative" data-print={tab}>
+      <PageHero
+        compact
+        image="/dawn/ko-4-morning.jpg"
+        eyebrow="무료 서식 · 로그인 없음"
+        title={<>차용증 자동작성 <span className="text-white/60 text-[18px] lg:text-[22px]">(금전소비대차 계약서)</span></>}
+        desc={<>빈칸만 채우면 오른쪽에 실시간으로 완성됩니다. 가족 간 차용 시 <b className="text-white">증여세 안전선(4.6%·무이자 2.17억)</b>과 <b className="text-white">상환계획</b>까지 자동으로 점검해 드려요.</>}
+      />
       <Suspense fallback={null}>
         <PrefillAmount onAmount={setAmount} />
       </Suspense>
@@ -250,23 +256,6 @@ export default function LoanAgreementPage() {
       )}
 
       <main className="print-a4-root max-w-[1280px] mx-auto px-5 lg:px-10 py-8 lg:py-12">
-        {/* 헤더 */}
-        <header className="no-print mb-8">
-          <p className="text-[13px] font-medium text-text-secondary mb-3">무료 서식 · 로그인 없음</p>
-          <h1 className="text-[28px] lg:text-[36px] font-semibold text-text-primary tracking-tight leading-tight">
-            차용증 자동작성
-            <span className="text-text-secondary font-bold text-[18px] lg:text-[22px]">
-              {" "}
-              (금전소비대차 계약서)
-            </span>
-          </h1>
-          <p className="mt-3 text-[15px] lg:text-[16px] text-text-secondary leading-relaxed">
-            빈칸만 채우면 오른쪽에 실시간으로 완성됩니다. 가족 간 차용 시{" "}
-            <b className="text-text-primary">증여세 안전선(4.6%·무이자 2.17억)</b>과{" "}
-            <b className="text-text-primary">상환계획</b>까지 자동으로 점검해 드려요.
-          </p>
-        </header>
-
         {/* 탭: 차용증 작성 ↔ 상환 스케줄표 */}
         <div className="no-print mb-6 flex p-1 rounded-xl bg-ui-surface border border-ui-border md:inline-flex">
           {(

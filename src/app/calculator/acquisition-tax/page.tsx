@@ -1,6 +1,7 @@
 "use client";
 
 import { useState, useMemo } from "react";
+import PageHero from "@/components/PageHero";
 import Link from "next/link";
 import ConsultButton from "@/components/ConsultButton";
 import { manKo } from "@/lib/calcSummary";
@@ -80,41 +81,14 @@ export default function AcquisitionTaxCalculator() {
   ] : [];
 
   return (
-    <div className="min-h-screen bg-white relative">
-      <div className="bg-grid hidden md:block" />
+    <div className="min-h-screen bg-[#f6f2ea] relative">
+      <PageHero compact image="/dawn/ko-3-sunrise.jpg" eyebrow="무료 세금 계산기" title="취득세 계산기" desc="부동산 취득 시 납부할 취득세·농특세·지방교육세를 간편하게 확인하세요" />
 
-      {/* ── Mobile Nav ─────────────────────────── */}
-      <header className="md:hidden sticky top-0 z-50 flex items-center justify-between h-[48px] px-5 bg-white border-b border-slate-100">
-        <Link href="/" className="no-underline text-[14px] font-medium text-slate-800 tracking-tight">세무회계 새벽</Link>
-        <Link href="/contact" className="no-underline px-3 py-1.5 rounded-lg bg-brand-blue text-white text-[12px] font-bold tracking-tight">
-          상담하기 →
-        </Link>
-      </header>
 
-      {/* ── Mobile Hero ─────────────────────────── */}
-      <section className="md:hidden bg-white pt-8 pb-10 px-5 flex flex-col items-center text-center">
-        <p className="text-[13px] font-medium text-text-secondary mb-3">무료 세금 계산기</p>
-        <h1 className="text-[28px] font-semibold text-slate-900 leading-[1.25] tracking-tight mb-3.5">취득세 계산기</h1>
-        <p className="text-[15px] font-medium text-slate-500 leading-[1.5] tracking-tight">
-          부동산 취득 시 납부할
-          <br />
-          취득세·농특세·지방교육세를 확인합니다.
-        </p>
-      </section>
 
-      {/* ── Desktop Nav (기존 유지) ─────────────────────────── */}
-      <nav className="hidden md:flex justify-between items-center px-6 lg:px-20 py-5 max-w-[1440px] mx-auto bg-white relative z-20">
-        <Link href="/" className="no-underline"><img src="/logo.png" alt="세무회계 새벽" className="h-10 md:h-12 w-auto" /></Link>
-        <Link href="/contact" className="px-4 py-2.5 rounded-lg text-sm font-semibold bg-brand-blue text-white hover:bg-blue-700 transition-colors no-underline">상담 문의</Link>
-      </nav>
 
       <section className="relative pt-12 pb-32 px-6 overflow-hidden">
         <div className="max-w-[1000px] w-full mx-auto relative z-10">
-          <div className="hidden md:block text-center mb-16">
-            <p className="text-[14px] font-medium text-text-secondary mb-3">무료 세금 계산기</p>
-            <h1 className="text-4xl md:text-5xl font-semibold text-text-primary tracking-tight leading-tight mb-4">취득세 계산기</h1>
-            <p className="text-lg text-text-secondary font-medium">부동산 취득 시 납부할 취득세·농특세·지방교육세를 간편하게 확인하세요</p>
-          </div>
 
           <CalculatorShareBar
             title="취득세 계산기"
