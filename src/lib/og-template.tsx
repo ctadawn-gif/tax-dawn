@@ -62,7 +62,7 @@ export async function renderOGImage(content: OGContent): Promise<ImageResponse> 
               <div style={{ width: 44, height: 2, background: accent, display: "flex" }} />
               <span style={{ fontSize: 28, color: accent, fontWeight: 500 }}>{content.badge.text}</span>
             </div>
-            <div style={{ display: "flex", flexDirection: "column", fontFamily: "Serif", fontSize: 76, lineHeight: 1.22, color: "white" }}>
+            <div style={{ display: "flex", flexDirection: "column", fontFamily: "SerifKo", fontSize: 76, fontWeight: 500, lineHeight: 1.22, color: "white" }}>
               <div style={{ display: "flex", flexWrap: "wrap" }}>
                 <span>{content.headline.line1}</span>
                 {content.headline.line1Accent && <span style={{ color: accent }}>{`\u00A0${content.headline.line1Accent.trim()}`}</span>}
@@ -87,7 +87,7 @@ export async function renderOGImage(content: OGContent): Promise<ImageResponse> 
       ...OG_SIZE,
       fonts: [
         { name: "Serif", data: serifLatin, weight: 500, style: "normal" },
-        { name: "Serif", data: serifKo, weight: 500, style: "normal" },
+        { name: "SerifKo", data: serifKo, weight: 500, style: "normal" },
         { name: "Sans", data: sansMedium, weight: 500, style: "normal" },
         { name: "Sans", data: sansBold, weight: 600, style: "normal" },
       ],
