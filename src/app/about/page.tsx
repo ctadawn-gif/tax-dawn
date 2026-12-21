@@ -303,8 +303,8 @@ export default function AboutPage() {
         <SectionTitle no="01" title="세무회계 새벽" />
         <div className="grid lg:grid-cols-[1fr_1.1fr] gap-10 lg:gap-16">
           <div>
-            <p className={`${serif.className} text-[24px] lg:text-[30px] font-medium leading-[1.5] text-[#0b1326]`}>새벽은 가장 어둡지만,<br />아침이 가장 가까운 시간입니다.</p>
-            <p className="mt-6 text-[16px] text-[#3a4050] leading-[1.9]">세무서 안내문을 받은 날, 큰돈이 오가는 계약을 앞둔 밤. 세금 문제는 대개 그런 시간에 찾아옵니다. 세무회계 새벽은 그때 가장 먼저 곁에 서는 사무실이 되고자 합니다. 무엇이 문제인지 정리하고, 할 수 있는 일을 가려내고, 신고가 끝나는 날까지 함께합니다.</p>
+            <p className={`${serif.className} text-[24px] lg:text-[30px] font-medium leading-[1.5] text-[#0b1326]`}>새벽은 아침을 여는<br />시간입니다.</p>
+            <p className="mt-6 text-[16px] text-[#3a4050] leading-[1.9]">세무서 안내문을 받은 날, 큰돈이 오가는 계약을 앞둔 밤. 세금 문제는 대개 그런 때 찾아옵니다. 세무회계 새벽은 그 걱정이 아침까지 이어지지 않도록 먼저 움직이는 사무실입니다. 무엇이 문제인지 정리하고, 할 수 있는 일을 가려내고, 신고가 끝나는 날까지 함께합니다.</p>
           </div>
           <ol className="border-t border-[#0b1326]/15">
             {PRINCIPLES.map(([t, d], i) => (
