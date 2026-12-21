@@ -9,15 +9,15 @@ export default function CTA() {
     <>
       <div id="contact" className="scroll-mt-16" />
       {/* ── Mobile ─────────────────────────── */}
-      <section className="md:hidden bg-slate-50 py-16 px-5 w-full">
+      <section className="md:hidden bg-[#0b1326] py-16 px-5 w-full" style={{ backgroundImage: "linear-gradient(rgba(11,19,38,0.78), rgba(11,19,38,0.90)), url(/dawn/ko-2-dawn.jpg)", backgroundSize: "cover", backgroundPosition: "50% 50%" }}>
         <div className="mb-10">
-          <p className="text-[13px] font-medium text-text-secondary mb-3 flex items-center gap-2"><DawnMark className="text-slate-400" />상담 안내</p>
-          <h2 className={`${serif.className} text-[26px] font-medium text-slate-900 leading-[1.35] mb-4 tracking-tight`}>
+          <p className="text-[13px] font-medium text-[#e6d5b3] mb-3 flex items-center gap-2"><DawnMark className="text-[#e6d5b3]" />상담 안내</p>
+          <h2 className={`${serif.className} text-[26px] font-medium text-white leading-[1.35] mb-4 tracking-tight`}>
             대표세무사 2인이
             <br />
             직접 상담합니다
           </h2>
-          <p className="text-[15px] font-medium text-slate-500 leading-[1.6] tracking-tight">
+          <p className="text-[15px] font-medium text-white/75 leading-[1.6] tracking-tight">
             집을 살 때의 자금조달과 소명, 증여와 상속,
             <br />
             사업자의 부가가치세와 종합소득세까지.
@@ -153,7 +153,7 @@ export default function CTA() {
         </div>
 
         {/* 유료 상담 안내 */}
-        <div className="mt-8 bg-amber-50/70 border border-amber-100 rounded-xl p-4 flex items-start gap-2.5">
+        <div className="mt-8 bg-amber-50 border border-amber-100 rounded-xl p-4 flex items-start gap-2.5">
           <svg
             xmlns="http://www.w3.org/2000/svg"
             viewBox="0 0 24 24"
@@ -176,7 +176,7 @@ export default function CTA() {
         {/* 메인 CTA */}
         <Link
           href="/contact"
-          className="no-underline mt-8 flex items-center justify-center w-full h-14 bg-brand-blue text-white rounded-[14px] text-[16px] font-semibold active:bg-blue-700 transition-colors tracking-tight"
+          className="no-underline mt-8 flex items-center justify-center w-full h-14 bg-white text-[#0b1326] rounded-[14px] text-[16px] font-semibold active:bg-slate-100 transition-colors tracking-tight"
         >
           상담 신청하기
           <svg
@@ -214,16 +214,16 @@ export default function CTA() {
       </section>
 
       {/* ── Desktop: 왼쪽 안내와 상담 신청, 오른쪽에 두 세무사 사진 ─────────────────────────── */}
-      <section className="hidden md:block pt-24 pb-28 px-6">
+      <section className="hidden md:block pt-24 pb-28 px-6 bg-[#0b1326]" style={{ backgroundImage: "linear-gradient(rgba(11,19,38,0.78), rgba(11,19,38,0.90)), url(/dawn/ko-2-dawn.jpg)", backgroundSize: "cover", backgroundPosition: "50% 50%" }}>
         <div className="max-w-[1200px] mx-auto grid grid-cols-12 gap-10 lg:gap-16 items-start">
           <div className="col-span-12 lg:col-span-5">
-            <p className="text-[14px] font-medium text-text-secondary mb-4 flex items-center gap-2"><DawnMark className="text-slate-400" />상담 안내</p>
-            <h2 className={`${serif.className} text-[32px] lg:text-[34px] font-medium text-text-primary tracking-tight leading-[1.25] mb-6`}>
+            <p className="text-[14px] font-medium text-[#e6d5b3] mb-4 flex items-center gap-2"><DawnMark className="text-[#e6d5b3]" />상담 안내</p>
+            <h2 className={`${serif.className} text-[32px] lg:text-[34px] font-medium text-white tracking-tight leading-[1.25] mb-6`}>
               대표세무사 2인이
               <br />
               직접 상담합니다
             </h2>
-            <p className="text-[17px] text-text-secondary leading-[1.7] mb-10">
+            <p className="text-[17px] text-white/70 leading-[1.7] mb-10">
               집을 살 때의 자금조달계획서와 소명, 가족 간 증여와 상속, 사업자의
               부가가치세와 종합소득세까지. 상담한 세무사가 신고까지 맡습니다.
               혼자 고민하지 마시고 편하게 연락 주세요.
@@ -231,26 +231,26 @@ export default function CTA() {
 
             <Link
               href="/contact"
-              className="inline-flex items-center gap-2 px-7 py-4 bg-brand-blue text-white rounded-xl font-semibold text-[16px] hover:bg-blue-700 transition-colors no-underline"
+              className="inline-flex items-center gap-2 px-7 py-4 bg-white text-[#0b1326] rounded-xl font-semibold text-[16px] hover:bg-[#e6d5b3] transition-colors no-underline"
             >
               상담 신청하기
               <svg xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" strokeWidth={2.5} stroke="currentColor" className="w-4 h-4" aria-hidden="true">
                 <path strokeLinecap="round" strokeLinejoin="round" d="M13.5 4.5L21 12m0 0l-7.5 7.5M21 12H3" />
               </svg>
             </Link>
-            <p className="mt-4 text-[13px] text-text-secondary leading-relaxed">
+            <p className="mt-4 text-[13px] text-white/70 leading-relaxed">
               번호를 남겨주시면 구체적인 사안 파악을 위해 세무사가 먼저 문자를 보내드립니다.<br />
               상속·증여·양도세 및 기타 세무 컨설팅 상담은 유료로 진행됩니다.
             </p>
 
-            <div className="mt-10 pt-6 border-t border-ui-border flex flex-wrap gap-x-6 gap-y-3 text-[15px]">
-              <a href={BLOG_URL} target="_blank" rel="noopener noreferrer" className="text-text-primary underline underline-offset-4 decoration-slate-300 hover:decoration-slate-900 transition-colors">
+            <div className="mt-10 pt-6 border-t border-white/20 flex flex-wrap gap-x-6 gap-y-3 text-[15px]">
+              <a href={BLOG_URL} target="_blank" rel="noopener noreferrer" className="text-white underline underline-offset-4 decoration-white/40 hover:decoration-white transition-colors">
                 블로그에서 절세 사례 보기
               </a>
-              <a href="#location" className="text-text-primary underline underline-offset-4 decoration-slate-300 hover:decoration-slate-900 transition-colors">
+              <a href="#location" className="text-white underline underline-offset-4 decoration-white/40 hover:decoration-white transition-colors">
                 오시는 길
               </a>
-              <Link href="/about" className="text-text-primary underline underline-offset-4 decoration-slate-300 hover:decoration-slate-900 transition-colors">
+              <Link href="/about" className="text-white underline underline-offset-4 decoration-white/40 hover:decoration-white transition-colors">
                 세무사 소개 자세히 보기
               </Link>
             </div>
@@ -268,13 +268,13 @@ export default function CTA() {
                     <span className="absolute inset-x-0 bottom-0 px-5 py-4 bg-gradient-to-t from-[#0b1326]/75 to-transparent text-white text-[14px] font-medium opacity-0 group-hover:opacity-100 group-focus-visible:opacity-100 transition-opacity">세무사 소개 보기 →</span>
                   </Link>
                   <figcaption className="pt-5">
-                    <p className="text-[19px] font-semibold text-text-primary">{t.name}</p>
-                    <a href={t.telHref} className="mt-1 inline-block text-[17px] text-text-primary tabular-nums no-underline hover:underline underline-offset-4">{t.tel}</a>
-                    <p className="mt-2 text-[14px] text-text-secondary leading-snug">{t.areas}</p>
-                    <Link href="/contact" className="mt-3 inline-block text-[14px] text-text-primary underline underline-offset-4 decoration-slate-300 hover:decoration-slate-900 transition-colors">
+                    <p className="text-[19px] font-semibold text-white">{t.name}</p>
+                    <a href={t.telHref} className="mt-1 inline-block text-[17px] text-white tabular-nums no-underline hover:underline underline-offset-4">{t.tel}</a>
+                    <p className="mt-2 text-[14px] text-white/70 leading-snug">{t.areas}</p>
+                    <Link href="/contact" className="mt-3 inline-block text-[14px] text-white underline underline-offset-4 decoration-white/40 hover:decoration-white transition-colors">
                       상담 신청하기
                     </Link>
-                    <Link href={t.work} className="mt-3 ml-5 inline-block text-[14px] text-text-secondary underline underline-offset-4 decoration-slate-300 hover:text-text-primary hover:decoration-slate-900 transition-colors">
+                    <Link href={t.work} className="mt-3 ml-5 inline-block text-[14px] text-white/70 underline underline-offset-4 decoration-white/40 hover:text-white hover:decoration-white transition-colors">
                       세무사 소개 보기
                     </Link>
                   </figcaption>
