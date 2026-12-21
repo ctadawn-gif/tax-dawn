@@ -79,7 +79,7 @@ export default function Location() {
     <>
       <div id="location" className="scroll-mt-16" />
       {/* ── Mobile ─────────────────────────── */}
-      <section className="md:hidden bg-white py-16 px-5 w-full flex flex-col">
+      <section className="md:hidden bg-[#fbf9f4] py-16 px-5 w-full flex flex-col">
         <div className="mb-6 flex flex-col items-start">
           <p className="text-[13px] font-medium text-text-secondary mb-3 flex items-center gap-2"><DawnMark className="text-slate-400" />오시는 길</p>
           <h2 className={`${serif.className} text-[24px] font-medium text-slate-900 leading-snug tracking-tight`}>
@@ -160,7 +160,7 @@ export default function Location() {
 
       {/* ── Desktop (기존 유지) ─────────────────────────── */}
       <section
-        className="hidden md:block relative pt-14 md:pt-24 pb-14 md:pb-20 px-5 md:px-6"
+        className="hidden md:block relative pt-14 md:pt-24 pb-14 md:pb-20 px-5 md:px-6 bg-[#fbf9f4]"
       >
         <div className="max-w-[1200px] mx-auto">
           <div className="mb-8 md:mb-10">

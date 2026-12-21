@@ -97,7 +97,7 @@ export default function Services() {
     <>
       <div id="calculators" className="scroll-mt-16" />
       {/* ── Mobile ─────────────────────────── */}
-      <section className="md:hidden bg-white px-5 py-14 w-full">
+      <section className="md:hidden bg-[#fbf9f4] px-5 py-14 w-full">
         <div className="mb-8">
           <p className="text-[13px] font-medium text-text-secondary mb-3 flex items-center gap-2"><DawnMark className="text-slate-400" />무료 세금 계산기 7종</p>
           <h2 className={`${serif.className} text-[24px] font-medium text-slate-900 leading-[1.35] tracking-tight`}>
@@ -135,7 +135,7 @@ export default function Services() {
       </section>
 
       {/* ── Desktop: 왼쪽 제목, 오른쪽에 큰 카드 두 개와 나머지 목록 ─────────────────────────── */}
-      <section className="hidden md:block pt-24 pb-28 px-6">
+      <section className="hidden md:block pt-24 pb-28 px-6 bg-[#fbf9f4]">
         <div className="max-w-[1200px] mx-auto grid grid-cols-12 gap-10 lg:gap-16">
           <div className="col-span-12 lg:col-span-4">
             <div className="lg:sticky lg:top-28">

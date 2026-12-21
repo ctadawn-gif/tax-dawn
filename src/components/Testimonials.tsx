@@ -148,7 +148,7 @@ export default function Testimonials() {
   return (
     <>
       {/* ── Mobile + Tablet (xl 미만) ─────────────────────────── */}
-      <section className="xl:hidden py-16 bg-white w-full relative overflow-hidden">
+      <section className="xl:hidden py-16 bg-[#f6f2ea] w-full relative overflow-hidden" style={{ backgroundImage: "linear-gradient(rgba(246,242,234,0.84), rgba(246,242,234,0.92)), url(/dawn/ko-4-morning.jpg)", backgroundSize: "cover", backgroundPosition: "50% 50%" }}>
         <div className="flex flex-col items-center justify-center px-5 mb-10 w-full text-center">
           <h2 className={`${serif.className} text-[24px] font-medium text-slate-900 leading-[1.35] tracking-tight`}>
             실제 상담을 받으신
@@ -240,7 +240,7 @@ export default function Testimonials() {
       </section>
 
       {/* ── Desktop (xl 이상) ─────────────────────────── */}
-      <section className="hidden xl:block pt-24 pb-32 px-6 overflow-hidden">
+      <section className="hidden xl:block pt-24 pb-32 px-6 overflow-hidden bg-[#f6f2ea]" style={{ backgroundImage: "linear-gradient(rgba(246,242,234,0.84), rgba(246,242,234,0.92)), url(/dawn/ko-4-morning.jpg)", backgroundSize: "cover", backgroundPosition: "50% 50%" }}>
 
       <div className="max-w-[1200px] w-full mx-auto">
         <div className="text-center mb-6">

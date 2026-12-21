@@ -129,7 +129,7 @@ export default function Problem() {
   return (
     <>
       {/* ── Mobile ─────────────────────────── */}
-      <section className="md:hidden bg-slate-50 py-16 px-5 w-full">
+      <section className="md:hidden bg-[#f6f2ea] py-16 px-5 w-full">
         <div className="flex flex-col mb-8 w-full">
           <p className="text-[13px] font-medium text-text-secondary mb-3 flex items-center gap-2"><DawnMark className="text-slate-400" />놓치면 손해입니다</p>
           <h2 className={`${serif.className} text-[26px] font-medium text-slate-900 leading-[1.35] tracking-tight`}>
@@ -204,7 +204,7 @@ export default function Problem() {
       </section>
 
       {/* ── Desktop: 왼쪽 제목, 오른쪽에 사례를 위아래로 ─────────────────────────── */}
-      <section className="hidden md:block pt-24 pb-28 px-6 bg-ui-surface">
+      <section className="hidden md:block pt-24 pb-28 px-6 bg-[#f6f2ea]">
         <div className="max-w-[1200px] mx-auto grid grid-cols-12 gap-10 lg:gap-16">
           <div className="col-span-12 lg:col-span-4">
             <div className="lg:sticky lg:top-28">

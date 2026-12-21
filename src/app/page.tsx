@@ -37,7 +37,9 @@ export default function Home() {
           <Services />
         </FadeInOnScroll>
         <FadeInOnScroll delay={100}>
-          <BlogSection />
+          <div className="bg-[#f6f2ea]" style={{ backgroundImage: "linear-gradient(rgba(246,242,234,0.84), rgba(246,242,234,0.92)), url(/dawn/ko-2-dawn.jpg)", backgroundSize: "cover", backgroundPosition: "50% 40%" }}>
+            <BlogSection />
+          </div>
         </FadeInOnScroll>
         <FadeInOnScroll delay={100}>
           <Location />

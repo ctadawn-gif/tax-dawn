@@ -9,7 +9,7 @@ export default function CTA() {
     <>
       <div id="contact" className="scroll-mt-16" />
       {/* ── Mobile ─────────────────────────── */}
-      <section className="md:hidden bg-[#0b1326] py-16 px-5 w-full" style={{ backgroundImage: "linear-gradient(rgba(11,19,38,0.78), rgba(11,19,38,0.90)), url(/dawn/ko-2-dawn.jpg)", backgroundSize: "cover", backgroundPosition: "50% 50%" }}>
+      <section className="md:hidden bg-[#0b1326] py-16 px-5 w-full" style={{ backgroundImage: "linear-gradient(rgba(11,19,38,0.52), rgba(11,19,38,0.72)), url(/dawn/ko-3-sunrise.jpg)", backgroundSize: "cover", backgroundPosition: "50% 50%" }}>
         <div className="mb-10">
           <p className="text-[13px] font-medium text-[#e6d5b3] mb-3 flex items-center gap-2"><DawnMark className="text-[#e6d5b3]" />상담 안내</p>
           <h2 className={`${serif.className} text-[26px] font-medium text-white leading-[1.35] mb-4 tracking-tight`}>
@@ -214,7 +214,7 @@ export default function CTA() {
       </section>
 
       {/* ── Desktop: 왼쪽 안내와 상담 신청, 오른쪽에 두 세무사 사진 ─────────────────────────── */}
-      <section className="hidden md:block pt-24 pb-28 px-6 bg-[#0b1326]" style={{ backgroundImage: "linear-gradient(rgba(11,19,38,0.78), rgba(11,19,38,0.90)), url(/dawn/ko-2-dawn.jpg)", backgroundSize: "cover", backgroundPosition: "50% 50%" }}>
+      <section className="hidden md:block pt-24 pb-28 px-6 bg-[#0b1326]" style={{ backgroundImage: "linear-gradient(rgba(11,19,38,0.52), rgba(11,19,38,0.72)), url(/dawn/ko-3-sunrise.jpg)", backgroundSize: "cover", backgroundPosition: "50% 50%" }}>
         <div className="max-w-[1200px] mx-auto grid grid-cols-12 gap-10 lg:gap-16 items-start">
           <div className="col-span-12 lg:col-span-5">
             <p className="text-[14px] font-medium text-[#e6d5b3] mb-4 flex items-center gap-2"><DawnMark className="text-[#e6d5b3]" />상담 안내</p>
