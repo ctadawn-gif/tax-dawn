@@ -296,14 +296,6 @@ export default function AboutPage() {
           <a href="#cases" className="text-[15px] text-white/85 hover:text-white no-underline">업무 사례 ↓</a>
           <a href="#location" className="text-[15px] text-white/85 hover:text-white no-underline">오시는 길 ↓</a>
         </div>
-        <dl className="mt-14 lg:mt-20 grid grid-cols-2 lg:grid-cols-4 border-t border-white/20">
-          {[["상담", "대표세무사가 직접"], ["검토", "세무사 2인이 서로 확인"], ["분야", "자금조달·상속·증여·사업자"], ["사무실", "서울 송파구 위례"]].map(([k, v]) => (
-            <div key={k} className="pt-5 pb-1 pr-4">
-              <dt className="text-[13px] text-[#e6d5b3] mb-1.5">{k}</dt>
-              <dd className={`${serif.className} text-[17px] lg:text-[18px] text-white`}>{v}</dd>
-            </div>
-          ))}
-        </dl>
       </PageHero>
 
       {/* 01 세무회계 새벽 */}
