@@ -27,6 +27,68 @@ const MOBILE_REVIEWS = [
   { text: "오프라인에서 세무사에 알아볼 때 잘 안 알려주려 하는 게 많아 답답했는데, 하나하나 꼼꼼히 봐주셨어요.", reviewer: "이**", source: "네이버 엑스퍼트" as const },
 ];
 
+// 세무사별 주요 업무. 실제로 맡아 온 일의 종류만 적는다(고객 정보·건수·결과는 쓰지 않는다).
+const WORK = [
+  {
+    name: "고유빈",
+    lead: "집을 사고, 가족에게 넘기고, 물려주는 과정의 세금을 맡습니다.",
+    groups: [
+      {
+        title: "주택 취득과 자금조달",
+        items: [
+          ["자금조달계획서 작성·검토", "매수 자금의 출처를 계획서 항목에 맞춰 정리하고 증빙 서류를 함께 준비합니다."],
+          ["구청·한국부동산원 실거래 조사 소명", "소명 요청을 받은 거래의 자금 흐름을 정리해 소명서와 증빙을 제출합니다."],
+          ["자금출처조사 대응", "세무서의 자금출처 해명 요청과 부채 사후관리에 대응합니다."],
+        ],
+      },
+      {
+        title: "가족 간 거래와 증여",
+        items: [
+          ["차용증·채무면제 계약", "가족 간에 빌려주는 돈의 계약서와 이자, 상환 계획을 함께 짭니다."],
+          ["저가양도·부담부증여 검토", "가족 간 부동산 이전 방식을 세금 기준으로 견주어 봅니다."],
+          ["증여세 신고", "현금, 부동산, 상가, 해외주식 증여 신고와 해명자료 제출을 맡습니다."],
+        ],
+      },
+      {
+        title: "상속과 양도",
+        items: [
+          ["상속세 신고", "상속공제, 사전증여, 추정상속재산을 검토해 신고합니다."],
+          ["상속·증여 사전 검토", "협업 평가기관의 부동산 탁상감정과 예상 세액 계산을 함께 드립니다."],
+          ["양도소득세 신고", "부동산 양도 신고와 사전 컨설팅을 맡습니다."],
+        ],
+      },
+    ],
+  },
+  {
+    name: "김근량",
+    lead: "사업자의 신고와 장부를 처음부터 끝까지 맡습니다.",
+    groups: [
+      {
+        title: "사업자 세금 신고",
+        items: [
+          ["부가가치세 신고", "일반·간이과세자의 확정 신고와 예정 신고를 맡습니다."],
+          ["종합소득세 신고", "개인사업자의 결산과 종합소득세 신고를 맡습니다."],
+          ["기한후 신고", "기한을 놓친 부가가치세와 종합소득세 신고를 정리합니다."],
+        ],
+      },
+      {
+        title: "장부와 법인",
+        items: [
+          ["사업자 기장 대행", "달마다 장부를 작성하고 신고 때까지 이어서 관리합니다."],
+          ["법인세", "법인의 결산과 법인세 신고를 맡습니다."],
+        ],
+      },
+      {
+        title: "공공 업무와 경정청구",
+        items: [
+          ["지방자치단체 부가가치세 신고", "군 단위 지방자치단체의 부가가치세 신고를 담당하고 있습니다."],
+          ["경정청구", "이미 신고한 내용을 다시 검토해 경정청구를 진행합니다."],
+        ],
+      },
+    ],
+  },
+];
+
 const PEOPLE = [
   { name: "고유빈", img: "/ko.jpg", pos: "50% 0%", zoom: 1.3, areas: ["상속세 · 증여세", "자금조달계획서", "자금출처 소명", "양도소득세"], tel: "010-9374-4916", telHref: "tel:01093744916", expert: KO_EXPERT_URL },
   { name: "김근량", img: "/kim.jpg", pos: "50% 20%", zoom: 1, areas: ["종합소득세 · 부가가치세", "사업자 기장대행", "법인세"], tel: "010-3262-3295", telHref: "tel:01032623295", expert: KIM_EXPERT_URL },
@@ -121,6 +183,7 @@ export default function AboutPage() {
                   상담 신청하기 →
                 </Link>
                 <a href={p.telHref} className="text-[15px] font-semibold text-[#0b1326] no-underline tabular-nums">{p.tel}</a>
+                <a href={`#work-${p.name}`} className="text-[14px] font-semibold text-[#9a7b4f] no-underline hover:underline underline-offset-4">주요 업무 보기 ↓</a>
                 <a href={p.expert} target="_blank" rel="noopener noreferrer" className="md:hidden text-[14px] text-[#5b6170] underline underline-offset-4">엑스퍼트 프로필 보기</a>
               </div>
             </article>
@@ -128,12 +191,46 @@ export default function AboutPage() {
         </div>
       </section>
 
-      {/* 02 오시는 길 */}
+      {/* 02 주요 업무 */}
       <PhotoBand image="/dawn/ko-2-dawn.jpg">
         <div className="max-w-[1100px] mx-auto px-6 lg:px-10 py-20 lg:py-28">
-          <SectionTitle no="02" title="오시는 길" dark />
+          <SectionTitle no="02" title="주요 업무" sub="두 세무사가 실제로 맡아 온 일을 분야별로 정리했습니다." dark />
+          <div className="grid lg:grid-cols-2 gap-14 lg:gap-16">
+            {WORK.map((w) => (
+              <div key={w.name} id={`work-${w.name}`} className="scroll-mt-8">
+                <div className="flex items-baseline gap-3 pb-5 border-b border-white/25">
+                  <h3 className={`${serif.className} text-[26px] lg:text-[30px] font-medium`}>{w.name}</h3>
+                  <span className="text-[14px] text-[#e6d5b3]">대표세무사</span>
+                </div>
+                <p className="mt-5 text-[16px] text-white/85 leading-[1.7]">{w.lead}</p>
+                {w.groups.map((g, gi) => (
+                  <div key={g.title} className="mt-9">
+                    <div className="flex items-center gap-3 mb-3">
+                      <span className={`${serif.className} text-[14px] text-[#e6d5b3]`}>{String(gi + 1).padStart(2, "0")}</span>
+                      <h4 className="text-[15px] font-semibold text-[#e6d5b3]">{g.title}</h4>
+                    </div>
+                    <ul className="border-t border-white/15">
+                      {g.items.map(([t, d]) => (
+                        <li key={t} className="py-4 border-b border-white/10">
+                          <div className="text-[16px] font-semibold text-white">{t}</div>
+                          <div className="mt-1 text-[14px] text-white/65 leading-[1.7]">{d}</div>
+                        </li>
+                      ))}
+                    </ul>
+                  </div>
+                ))}
+              </div>
+            ))}
+          </div>
+        </div>
+      </PhotoBand>
+
+      {/* 03 오시는 길 */}
+      <section className="bg-white border-y border-[#0b1326]/10">
+        <div className="max-w-[1100px] mx-auto px-6 lg:px-10 py-20 lg:py-28">
+          <SectionTitle no="03" title="오시는 길" />
           <div className="grid lg:grid-cols-[1.4fr_1fr] gap-8 lg:gap-12 items-start">
-            <a href={PLACE_URL} target="_blank" rel="noopener noreferrer" className="block rounded-2xl overflow-hidden border border-white/15">
+            <a href={PLACE_URL} target="_blank" rel="noopener noreferrer" className="block rounded-2xl overflow-hidden border border-[#0b1326]/15">
               <iframe
                 src="https://www.google.com/maps/embed/v1/place?key=AIzaSyBFw0Qbyq9zTFTd-tUY6dZWTgaQzuU17R8&q=서울+송파구+위례서로+252&zoom=16&language=ko"
                 width="100%"
@@ -145,18 +242,18 @@ export default function AboutPage() {
               />
             </a>
             <div>
-              <div className={`${serif.className} text-[22px] font-medium mb-5`}>세무회계 새벽</div>
+              <div className={`${serif.className} text-[22px] font-medium mb-5 text-[#0b1326]`}>세무회계 새벽</div>
               <dl className="text-[15px] leading-[1.7]">
-                <div className="py-3 border-t border-white/15"><dt className="text-[13px] text-[#e6d5b3] mb-1">주소</dt><dd className="text-white/85">서울 송파구 위례서로 252, 유원플러스송파 610호</dd></div>
-                <div className="py-3 border-t border-white/15"><dt className="text-[13px] text-[#e6d5b3] mb-1">영업시간</dt><dd className="text-white/85">평일 09:00 ~ 19:00 (주말·공휴일 휴무)</dd></div>
-                <div className="py-3 border-t border-white/15"><dt className="text-[13px] text-[#e6d5b3] mb-1">방문 상담</dt><dd className="text-white/85">방문 상담은 예약 후 가능합니다</dd></div>
-                <div className="py-3 border-y border-white/15"><dt className="text-[13px] text-[#e6d5b3] mb-1">시간 외 문의</dt><dd className="text-white/85">문자나 이메일(<a href="mailto:cta.dawn@gmail.com" className="text-white underline underline-offset-2">cta.dawn@gmail.com</a>)로 남겨 주시면 확인 후 답변드립니다.</dd></div>
+                <div className="py-3 border-t border-[#0b1326]/12"><dt className="text-[13px] text-[#9a7b4f] mb-1">주소</dt><dd className="text-[#2a3040]">서울 송파구 위례서로 252, 유원플러스송파 610호</dd></div>
+                <div className="py-3 border-t border-[#0b1326]/12"><dt className="text-[13px] text-[#9a7b4f] mb-1">영업시간</dt><dd className="text-[#2a3040]">평일 09:00 ~ 19:00 (주말·공휴일 휴무)</dd></div>
+                <div className="py-3 border-t border-[#0b1326]/12"><dt className="text-[13px] text-[#9a7b4f] mb-1">방문 상담</dt><dd className="text-[#2a3040]">방문 상담은 예약 후 가능합니다</dd></div>
+                <div className="py-3 border-y border-[#0b1326]/12"><dt className="text-[13px] text-[#9a7b4f] mb-1">시간 외 문의</dt><dd className="text-[#2a3040]">문자나 이메일(<a href="mailto:cta.dawn@gmail.com" className="text-[#0b1326] underline underline-offset-2">cta.dawn@gmail.com</a>)로 남겨 주시면 확인 후 답변드립니다.</dd></div>
               </dl>
               <div className="mt-6 flex gap-3">
-                <a href={PLACE_URL} target="_blank" rel="noopener noreferrer" className="flex-1 h-12 border border-white/30 rounded-lg flex items-center justify-center text-[14px] font-semibold text-white hover:bg-white/10 transition-colors no-underline">
+                <a href={PLACE_URL} target="_blank" rel="noopener noreferrer" className="flex-1 h-12 border border-[#0b1326]/25 rounded-lg flex items-center justify-center text-[14px] font-semibold text-[#0b1326] hover:bg-[#0b1326]/5 transition-colors no-underline">
                   네이버 플레이스 →
                 </a>
-                <a href={TALK_URL} target="_blank" rel="noopener noreferrer" className="flex-1 h-12 bg-white rounded-lg flex items-center justify-center gap-1.5 text-[14px] font-semibold text-[#0b1326] hover:bg-white/90 transition-colors no-underline">
+                <a href={TALK_URL} target="_blank" rel="noopener noreferrer" className="flex-1 h-12 bg-[#0b1326] rounded-lg flex items-center justify-center gap-1.5 text-[14px] font-semibold text-white hover:bg-[#1c2740] transition-colors no-underline">
                   <svg className="w-4 h-4 text-[#03C75A]" viewBox="0 0 20 20" fill="currentColor"><path d="M10 0C4.477 0 0 3.582 0 8c0 2.867 1.89 5.39 4.726 6.836-.152.554-.55 2.013-.63 2.326-.098.382.14.377.295.274.122-.08 1.94-1.31 2.736-1.846A11.81 11.81 0 0010 16c5.523 0 10-3.582 10-8S15.523 0 10 0z"/></svg>
                   톡톡 문의
                 </a>
@@ -164,12 +261,12 @@ export default function AboutPage() {
             </div>
           </div>
         </div>
-      </PhotoBand>
+      </section>
 
-      {/* 03 고객 리뷰 */}
+      {/* 04 고객 리뷰 */}
       <section className="max-w-[1100px] mx-auto px-6 lg:px-10 py-20 lg:py-28">
         <div className="flex flex-wrap items-end justify-between gap-4">
-          <SectionTitle no="03" title="고객 리뷰" />
+          <SectionTitle no="04" title="고객 리뷰" />
           <div className="mb-10 lg:mb-12 flex items-center gap-2 text-[14px] text-[#5b6170]">
             <StarRating size={4} />
             <span className="font-semibold text-[#0b1326]">5.0</span> · 500건+
