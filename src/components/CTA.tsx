@@ -153,12 +153,12 @@ export default function CTA() {
         </div>
 
         {/* 유료 상담 안내 */}
-        <div className="mt-8 bg-amber-50 border border-amber-100 rounded-xl p-4 flex items-start gap-2.5">
+        <div className="mt-8 bg-[#f6f0e4] border border-[#dccdb0] rounded-xl p-4 flex items-start gap-2.5">
           <svg
             xmlns="http://www.w3.org/2000/svg"
             viewBox="0 0 24 24"
             fill="currentColor"
-            className="w-5 h-5 text-amber-500 shrink-0 mt-[1px]"
+            className="w-5 h-5 text-[#9a7b4f] shrink-0 mt-[1px]"
           >
             <path
               fillRule="evenodd"
@@ -166,7 +166,7 @@ export default function CTA() {
               clipRule="evenodd"
             />
           </svg>
-          <p className="text-[13px] text-amber-800 leading-[1.6] tracking-tight">
+          <p className="text-[13px] text-[#2a3040] leading-[1.6] tracking-tight">
             상속·증여·양도세 및 기타 세무 컨설팅 상담은 유료로 진행됩니다.
             <br />
             상담은 1차 번호 남겨주시면 세무사가 문자로 먼저 연락드립니다.

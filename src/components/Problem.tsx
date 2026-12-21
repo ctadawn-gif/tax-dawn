@@ -17,7 +17,7 @@ const problems = [
       <>
         무신고 가산세 20%가 붙어
         <br />
-        <span className="text-[#b4441c]">3,600만 원을 추가로 납부</span>하게 됩니다.
+        <span className="text-[#8a5a2b]">3,600만 원을 추가로 납부</span>하게 됩니다.
       </>
     ),
     footer: '신고 기한 안에 상담만 받았어도 막을 수 있는 돈입니다.',
@@ -38,7 +38,7 @@ const problems = [
       <>
         장부 작성 시 종합소득세 약 400만 원,
         <br />
-        <span className="text-[#b4441c]">추계신고 시 약 4,800만 원 + 무기장 가산세.</span>
+        <span className="text-[#8a5a2b]">추계신고 시 약 4,800만 원 + 무기장 가산세.</span>
       </>
     ),
   },
@@ -56,7 +56,7 @@ const problems = [
     flow: ["자금조달계획서", "부동산원·구청 소명", "국세청 자금출처조사"],
     highlight: (
       <>
-        증여세 2,000만 원 + <span className="text-[#b4441c]">무신고 가산세 20%(400만 원)</span>
+        증여세 2,000만 원 + <span className="text-[#8a5a2b]">무신고 가산세 20%(400만 원)</span>
         <br />
         소명 단계가 올라갈수록 추징 금액이 커집니다.
       </>
@@ -81,8 +81,8 @@ type MobileCard = {
 const MOBILE_CARDS: MobileCard[] = [
   {
     num: "01",
-    iconBg: "bg-red-50",
-    iconColor: "text-[#b4441c]",
+    iconBg: "bg-[#f6f0e4]",
+    iconColor: "text-[#8a5a2b]",
     icon: (
       <svg xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" strokeWidth={2} stroke="currentColor" className="w-[18px] h-[18px]">
         <path strokeLinecap="round" strokeLinejoin="round" d="M12 6v6h4.5m4.5 0a9 9 0 1 1-18 0 9 9 0 0 1 18 0Z" />
@@ -147,7 +147,7 @@ export default function Problem() {
             >
               {/* 아이콘 원은 뺌 — 번호와 숫자가 주인공 */}
 
-              <h3 className="text-[18px] font-semibold text-slate-900 mb-2 leading-[1.4] tracking-tight">
+              <h3 className={`${serif.className} text-[19px] font-medium text-[#0b1326] mb-2 leading-[1.4] tracking-tight`}>
                 {card.title}
               </h3>
 
@@ -180,11 +180,11 @@ export default function Problem() {
               )}
 
               <div
-                className={`bg-[#fbf1ea] rounded-lg px-3 py-2.5 flex items-center justify-center w-full ${
+                className={`bg-[#f6f0e4] rounded-lg px-3 py-2.5 flex items-center justify-center w-full ${
                   card.footer ? "mb-2.5" : ""
                 }`}
               >
-                <span className="text-[15px] font-semibold text-[#9a3412] tracking-tight">
+                <span className="text-[15px] font-semibold text-[#0b1326] tracking-tight">
                   {card.highlightBig && (
                     <span className="text-[17px] font-semibold">{card.highlightBig}</span>
                   )}

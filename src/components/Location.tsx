@@ -113,7 +113,7 @@ export default function Location() {
           </p>
 
           <p className="text-[14px] text-slate-600 leading-[1.6] tracking-tight mb-3">영업시간 평일 09:00 ~ 19:00 (주말·공휴일 휴무)<br />시간 외 문의는 문자나 이메일(<a href="mailto:cta.dawn@gmail.com" className="underline underline-offset-2">cta.dawn@gmail.com</a>)로 남겨 주시면 확인 후 답변드립니다.</p>
-          <div className="bg-amber-50 rounded-md px-3 py-2 text-[13px] text-amber-600 font-medium tracking-tight flex items-center">
+          <div className="bg-[#f6f0e4] rounded-md px-3 py-2 text-[13px] text-[#8a6a3c] font-medium tracking-tight flex items-center">
             ※ 방문 상담은 예약 후 가능합니다
           </div>
         </article>
@@ -139,13 +139,13 @@ export default function Location() {
             href={KAKAO_MAP_SEARCH_URL}
             target="_blank"
             rel="noopener noreferrer"
-            className="no-underline flex items-center justify-center w-full h-12 bg-[#FEE500] text-[#191919] rounded-[12px] text-[15px] font-bold active:scale-[0.98] transition-all tracking-tight gap-1.5 shadow-sm"
+            className="no-underline flex items-center justify-center w-full h-12 border border-slate-200 bg-white text-slate-700 rounded-[12px] text-[15px] font-semibold active:bg-slate-100 transition-colors tracking-tight gap-1.5 shadow-sm"
           >
             <svg
               xmlns="http://www.w3.org/2000/svg"
               viewBox="0 0 24 24"
               fill="currentColor"
-              className="w-[18px] h-[18px] shrink-0"
+              className="w-[18px] h-[18px] shrink-0 text-[#9a7b4f]"
             >
               <path
                 fillRule="evenodd"
