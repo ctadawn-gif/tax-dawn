@@ -16,7 +16,7 @@ export const metadata: Metadata = {
     "자금조달계획서, 자금출처 소명, 상속·증여, 사업자 부가세·종합소득세. 세무회계 새벽이 처음부터 끝까지 함께합니다.",
   openGraph: {
     title: "세무회계 새벽",
-    description: "자금조달·상속·증여·사업자 세무. 서울 송파구 위례.",
+    description: "자금조달계획서, 자금출처 소명, 상속·증여, 사업자 부가세·종합소득세. 세무회계 새벽이 처음부터 끝까지 함께합니다.",
     type: "website",
     locale: "ko_KR",
     siteName: "세무회계 새벽",
@@ -24,7 +24,7 @@ export const metadata: Metadata = {
   twitter: {
     card: "summary_large_image",
     title: "세무회계 새벽",
-    description: "자금조달·상속·증여·사업자 세무. 서울 송파구 위례.",
+    description: "자금조달계획서, 자금출처 소명, 상속·증여, 사업자 부가세·종합소득세. 세무회계 새벽이 처음부터 끝까지 함께합니다.",
   },
   verification: {
     google: "sSGI8YNGJUTOdLmL7jIc8WkB-654YhwQnRoEI06CqaM",
