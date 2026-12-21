@@ -101,7 +101,7 @@ export default function HelpHero() {
           </div>
         )}
 
-        <a href="#calculators" className="mt-8 inline-block text-[14px] text-white/70 hover:text-white no-underline transition-colors">
+        <a href="#contact" className="mt-8 inline-block text-[14px] text-white/70 hover:text-white no-underline transition-colors">
           그냥 둘러볼게요 ↓
         </a>
       </div>

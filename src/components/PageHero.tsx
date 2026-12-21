@@ -9,12 +9,14 @@ export default function PageHero({
   eyebrow,
   title,
   desc,
+  children,
 }: {
   image: string;
   position?: string;
   eyebrow: string;
-  title: string;
+  title: React.ReactNode;
   desc?: React.ReactNode;
+  children?: React.ReactNode;
 }) {
   return (
     <section className="relative overflow-hidden bg-[#0b1326] text-white">
@@ -31,6 +33,7 @@ export default function PageHero({
         </div>
         <h1 className={`${serif.className} text-[34px] lg:text-[54px] font-medium leading-[1.2]`}>{title}</h1>
         {desc && <p className="mt-5 text-[15px] lg:text-[17px] text-white/75 leading-[1.7] max-w-[560px]">{desc}</p>}
+        {children}
       </div>
     </section>
   );

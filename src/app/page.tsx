@@ -23,20 +23,21 @@ export default function Home() {
       </header>
       <main>
         <HelpHero />
+        {/* 순서: 사람과 상담 → 후기 → 놓치기 쉬운 세금 → 계산기 → 글 → 오시는 길 */}
         <FadeInOnScroll delay={100}>
-          <Services />
-        </FadeInOnScroll>
-        <FadeInOnScroll delay={100}>
-          <Problem />
+          <CTA />
         </FadeInOnScroll>
         <FadeInOnScroll delay={100}>
           <Testimonials />
         </FadeInOnScroll>
         <FadeInOnScroll delay={100}>
-          <BlogSection />
+          <Problem />
         </FadeInOnScroll>
         <FadeInOnScroll delay={100}>
-          <CTA />
+          <Services />
+        </FadeInOnScroll>
+        <FadeInOnScroll delay={100}>
+          <BlogSection />
         </FadeInOnScroll>
         <FadeInOnScroll delay={100}>
           <Location />

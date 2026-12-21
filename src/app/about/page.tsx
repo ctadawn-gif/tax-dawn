@@ -89,6 +89,34 @@ const WORK = [
   },
 ];
 
+// 업무 사례. 실제 업무를 바탕으로 하되 의뢰인을 알아볼 수 없게 바꿔 적는다. 금액·지역·결과는 쓰지 않는다.
+const CASES = [
+  {
+    name: "고유빈",
+    items: [
+      { tag: "자금조달계획서", title: "부부 공동명의로 집을 사는데, 자금 출처가 서로 달랐습니다", body: "한 사람은 부모에게 빌린 돈이, 다른 사람은 예금과 대출이 섞여 있었습니다. 명의자별로 자금 출처를 나누어 계획서를 쓰고, 빌린 돈은 차용증과 이자 지급 계획을 함께 준비했습니다." },
+      { tag: "실거래 조사 소명", title: "잔금을 치른 뒤 소명 요청을 받았습니다", body: "한국부동산원의 소명 요청을 받은 매수인이었습니다. 계좌 이체 내역을 날짜순으로 맞추어 자금 흐름표를 만들고, 소명서와 증빙을 묶어 기한 안에 제출했습니다." },
+      { tag: "가족 간 거래", title: "부모 집을 자녀가 넘겨받는 방법을 고민했습니다", body: "매매, 증여, 부담부증여 세 가지 방식을 놓고 각각의 세금과 준비할 서류를 견주어 드렸습니다. 정한 방식에 맞추어 계약서와 대금 지급 계획을 함께 짰습니다." },
+      { tag: "증여세 신고", title: "부모가 각자 가진 해외주식을 자녀에게 주었습니다", body: "증여하는 사람별로 주식 평가 기준일과 가액을 정리하고, 증여세 신고서를 작성해 제출했습니다." },
+    ],
+  },
+  {
+    name: "김근량",
+    items: [
+      { tag: "종합소득세 기한후 신고", title: "지난해 종합소득세 신고를 놓쳤습니다", body: "카드와 계좌 자료로 수입과 경비를 다시 정리해 장부를 만들고, 기한후 신고를 진행했습니다." },
+      { tag: "부가가치세 · 폐업", title: "폐업하면서 마지막 부가세 신고가 빠졌습니다", body: "폐업 신고와 빠진 기간의 부가가치세 기한후 신고를 함께 진행했습니다." },
+      { tag: "지방자치단체 경정청구", title: "군청의 지난 부가세 신고를 다시 검토했습니다", body: "군청 원본 자료와 홈택스 신고 자료를 맞대어 보고, 다시 볼 부분을 찾아 경정청구 서류를 준비했습니다." },
+      { tag: "부동산 매매업", title: "매매업자의 예정신고를 다시 살폈습니다", body: "이미 낸 예정신고 내용을 검토해 고칠 부분을 정리하고 경정청구를 진행했습니다." },
+    ],
+  },
+];
+
+const PRINCIPLES = [
+  ["직접 맡습니다", "상담한 대표세무사가 신고까지 맡습니다."],
+  ["두 번 봅니다", "세무사 2인이 서로의 작업을 다시 검토합니다."],
+  ["쉬운 말로 설명합니다", "조문과 숫자를 근거로, 이해하실 수 있는 말로 설명합니다."],
+];
+
 const PEOPLE = [
   { name: "고유빈", img: "/ko.jpg", pos: "50% 0%", zoom: 1.3, areas: ["상속세 · 증여세", "자금조달계획서", "자금출처 소명", "양도소득세"], tel: "010-9374-4916", telHref: "tel:01093744916", expert: KO_EXPERT_URL },
   { name: "김근량", img: "/kim.jpg", pos: "50% 20%", zoom: 1, areas: ["종합소득세 · 부가가치세", "사업자 기장대행", "법인세"], tel: "010-3262-3295", telHref: "tel:01032623295", expert: KIM_EXPERT_URL },
@@ -151,14 +179,51 @@ export default function AboutPage() {
     <div className="min-h-screen bg-[#f6f2ea]">
       <PageHero
         image="/dawn/ko-4-morning.jpg"
-        eyebrow="세무회계 새벽"
-        title="소개 · 오시는 길"
+        eyebrow="세무회계 새벽 소개"
+        title={<>어두운 밤을 지나<br />밝은 아침이 오기까지</>}
         desc={<>서울 송파구 소재 세무사 사무실.<br />대표세무사 2인이 직접 상담부터 신고까지 책임집니다.</>}
-      />
+      >
+        <div className="mt-8 flex flex-wrap items-center gap-x-6 gap-y-3">
+          <Link href="/contact" className="px-6 py-3.5 bg-white text-[#0b1326] rounded-lg text-[15px] font-semibold hover:bg-white/90 transition-colors no-underline">상담 신청하기 →</Link>
+          <a href="#people" className="text-[15px] text-white/85 hover:text-white no-underline">세무사 소개 ↓</a>
+          <a href="#cases" className="text-[15px] text-white/85 hover:text-white no-underline">업무 사례 ↓</a>
+          <a href="#location" className="text-[15px] text-white/85 hover:text-white no-underline">오시는 길 ↓</a>
+        </div>
+        <dl className="mt-14 lg:mt-20 grid grid-cols-2 lg:grid-cols-4 border-t border-white/20">
+          {[["대표세무사", "2인"], ["사무실", "서울 송파구 위례"], ["영업시간", "평일 09:00 ~ 19:00"], ["방문 상담", "예약 후 가능"]].map(([k, v]) => (
+            <div key={k} className="pt-5 pb-1 pr-4">
+              <dt className="text-[13px] text-[#e6d5b3] mb-1.5">{k}</dt>
+              <dd className={`${serif.className} text-[18px] lg:text-[20px] text-white`}>{v}</dd>
+            </div>
+          ))}
+        </dl>
+      </PageHero>
 
-      {/* 01 세무사 소개 */}
-      <section className="max-w-[1100px] mx-auto px-6 lg:px-10 py-20 lg:py-28">
-        <SectionTitle no="01" title="세무사 소개" />
+      {/* 01 세무회계 새벽 */}
+      <section className="max-w-[1100px] mx-auto px-6 lg:px-10 pt-20 lg:pt-28">
+        <SectionTitle no="01" title="세무회계 새벽" />
+        <div className="grid lg:grid-cols-[1fr_1.1fr] gap-10 lg:gap-16">
+          <div>
+            <p className={`${serif.className} text-[24px] lg:text-[30px] font-medium leading-[1.5] text-[#0b1326]`}>새벽은 밤과 아침<br />사이의 시간입니다.</p>
+            <p className="mt-6 text-[16px] text-[#3a4050] leading-[1.9]">세금 문제는 혼자 밤늦게 고민하게 되는 일이 많습니다. 세무회계 새벽은 그 고민이 정리되어 아침을 맞을 때까지 곁에서 일하는 사무실이고자 합니다.</p>
+          </div>
+          <ol className="border-t border-[#0b1326]/15">
+            {PRINCIPLES.map(([t, d], i) => (
+              <li key={t} className="grid grid-cols-[48px_1fr] gap-x-2 py-6 border-b border-[#0b1326]/10">
+                <span className={`${serif.className} text-[18px] text-[#9a7b4f]`}>{String(i + 1).padStart(2, "0")}</span>
+                <div>
+                  <div className={`${serif.className} text-[20px] font-medium text-[#0b1326]`}>{t}</div>
+                  <div className="mt-1.5 text-[15px] text-[#5b6170] leading-[1.7]">{d}</div>
+                </div>
+              </li>
+            ))}
+          </ol>
+        </div>
+      </section>
+
+      {/* 02 세무사 소개 */}
+      <section id="people" className="scroll-mt-8 max-w-[1100px] mx-auto px-6 lg:px-10 py-20 lg:py-28">
+        <SectionTitle no="02" title="세무사 소개" />
         <div className="grid md:grid-cols-2 gap-10 lg:gap-14">
           {PEOPLE.map((p) => (
             <article key={p.name}>
@@ -183,7 +248,7 @@ export default function AboutPage() {
                   상담 신청하기 →
                 </Link>
                 <a href={p.telHref} className="text-[15px] font-semibold text-[#0b1326] no-underline tabular-nums">{p.tel}</a>
-                <a href={`#work-${p.name}`} className="text-[14px] font-semibold text-[#9a7b4f] no-underline hover:underline underline-offset-4">주요 업무 보기 ↓</a>
+                <a href={`#work-${p.name}`} className="text-[14px] font-semibold text-[#9a7b4f] no-underline hover:underline underline-offset-4">업무 분야 보기 ↓</a>
                 <a href={p.expert} target="_blank" rel="noopener noreferrer" className="md:hidden text-[14px] text-[#5b6170] underline underline-offset-4">엑스퍼트 프로필 보기</a>
               </div>
             </article>
@@ -194,7 +259,7 @@ export default function AboutPage() {
       {/* 02 주요 업무 */}
       <PhotoBand image="/dawn/ko-2-dawn.jpg">
         <div className="max-w-[1100px] mx-auto px-6 lg:px-10 py-20 lg:py-28">
-          <SectionTitle no="02" title="주요 업무" sub="두 세무사가 실제로 맡아 온 일을 분야별로 정리했습니다." dark />
+          <SectionTitle no="03" title="업무 분야" sub="두 세무사가 맡는 일을 분야별로 정리했습니다." dark />
           <div className="grid lg:grid-cols-2 gap-14 lg:gap-16">
             {WORK.map((w) => (
               <div key={w.name} id={`work-${w.name}`} className="scroll-mt-8">
@@ -225,10 +290,37 @@ export default function AboutPage() {
         </div>
       </PhotoBand>
 
-      {/* 03 오시는 길 */}
-      <section className="bg-white border-y border-[#0b1326]/10">
+      {/* 04 업무 사례 */}
+      <section id="cases" className="scroll-mt-8 max-w-[1100px] mx-auto px-6 lg:px-10 py-20 lg:py-28">
+        <SectionTitle no="04" title="업무 사례" sub="실제로 맡았던 일을 바탕으로 하되, 의뢰인을 알아볼 수 없도록 내용을 바꾸어 적었습니다. 결과는 사안마다 다릅니다." />
+        <div className="space-y-14">
+          {CASES.map((c) => (
+            <div key={c.name}>
+              <div className="flex items-baseline gap-3 mb-6">
+                <h3 className={`${serif.className} text-[22px] lg:text-[24px] font-medium text-[#0b1326]`}>{c.name} 세무사</h3>
+                <span className="block flex-1 h-px bg-[#0b1326]/15" />
+              </div>
+              <div className="grid md:grid-cols-2 gap-5">
+                {c.items.map((it, i) => (
+                  <article key={it.title} className="bg-white rounded-2xl border border-[#0b1326]/10 p-7 lg:p-8">
+                    <div className="flex items-center justify-between mb-4">
+                      <span className="text-[13px] text-[#9a7b4f]">{it.tag}</span>
+                      <span className={`${serif.className} text-[15px] text-[#0b1326]/30`}>{String(i + 1).padStart(2, "0")}</span>
+                    </div>
+                    <h4 className={`${serif.className} text-[19px] lg:text-[21px] font-medium leading-[1.45] text-[#0b1326]`}>{it.title}</h4>
+                    <p className="mt-3 text-[15px] text-[#5b6170] leading-[1.8]">{it.body}</p>
+                  </article>
+                ))}
+              </div>
+            </div>
+          ))}
+        </div>
+      </section>
+
+      {/* 05 오시는 길 */}
+      <section id="location" className="scroll-mt-8 bg-white border-y border-[#0b1326]/10">
         <div className="max-w-[1100px] mx-auto px-6 lg:px-10 py-20 lg:py-28">
-          <SectionTitle no="03" title="오시는 길" />
+          <SectionTitle no="05" title="오시는 길" />
           <div className="grid lg:grid-cols-[1.4fr_1fr] gap-8 lg:gap-12 items-start">
             <a href={PLACE_URL} target="_blank" rel="noopener noreferrer" className="block rounded-2xl overflow-hidden border border-[#0b1326]/15">
               <iframe
@@ -266,7 +358,7 @@ export default function AboutPage() {
       {/* 04 고객 리뷰 */}
       <section className="max-w-[1100px] mx-auto px-6 lg:px-10 py-20 lg:py-28">
         <div className="flex flex-wrap items-end justify-between gap-4">
-          <SectionTitle no="04" title="고객 리뷰" />
+          <SectionTitle no="06" title="고객 리뷰" />
           <div className="mb-10 lg:mb-12 flex items-center gap-2 text-[14px] text-[#5b6170]">
             <StarRating size={4} />
             <span className="font-semibold text-[#0b1326]">5.0</span> · 500건+
