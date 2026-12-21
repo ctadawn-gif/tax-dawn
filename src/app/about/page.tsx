@@ -112,9 +112,9 @@ const CASES = [
 ];
 
 const PRINCIPLES = [
-  ["직접 맡습니다", "상담한 대표세무사가 신고까지 맡습니다."],
-  ["두 번 봅니다", "세무사 2인이 서로의 작업을 다시 검토합니다."],
-  ["쉬운 말로 설명합니다", "조문과 숫자를 근거로, 이해하실 수 있는 말로 설명합니다."],
+  ["대표세무사가 처음부터 끝까지", "상담한 세무사가 서류를 만들고 신고까지 직접 합니다. 중간에 담당자가 바뀌지 않습니다."],
+  ["한 사람이 쓰고, 다른 한 사람이 다시 봅니다", "세무사 2인이 서로의 계산과 서류를 검토한 뒤에 제출합니다."],
+  ["되는 것과 안 되는 것을 먼저 말씀드립니다", "근거 조문과 숫자로 설명하고, 어려운 부분은 어렵다고 말씀드립니다."],
 ];
 
 const PEOPLE = [
@@ -181,7 +181,7 @@ export default function AboutPage() {
         image="/dawn/ko-4-morning.jpg"
         eyebrow="세무회계 새벽 소개"
         title={<>어두운 밤을 지나<br />밝은 아침이 오기까지</>}
-        desc={<>서울 송파구 소재 세무사 사무실.<br />대표세무사 2인이 직접 상담부터 신고까지 책임집니다.</>}
+        desc={<>세금 걱정으로 잠 못 드는 밤이 길어지지 않도록.<br />대표세무사 2인이 상담부터 신고까지 직접 맡습니다.</>}
       >
         <div className="mt-8 flex flex-wrap items-center gap-x-6 gap-y-3">
           <Link href="/contact" className="px-6 py-3.5 bg-white text-[#0b1326] rounded-lg text-[15px] font-semibold hover:bg-white/90 transition-colors no-underline">상담 신청하기 →</Link>
@@ -190,10 +190,10 @@ export default function AboutPage() {
           <a href="#location" className="text-[15px] text-white/85 hover:text-white no-underline">오시는 길 ↓</a>
         </div>
         <dl className="mt-14 lg:mt-20 grid grid-cols-2 lg:grid-cols-4 border-t border-white/20">
-          {[["대표세무사", "2인"], ["사무실", "서울 송파구 위례"], ["영업시간", "평일 09:00 ~ 19:00"], ["방문 상담", "예약 후 가능"]].map(([k, v]) => (
+          {[["상담", "대표세무사가 직접"], ["검토", "세무사 2인이 서로 확인"], ["분야", "자금조달·상속·증여·사업자"], ["사무실", "서울 송파구 위례"]].map(([k, v]) => (
             <div key={k} className="pt-5 pb-1 pr-4">
               <dt className="text-[13px] text-[#e6d5b3] mb-1.5">{k}</dt>
-              <dd className={`${serif.className} text-[18px] lg:text-[20px] text-white`}>{v}</dd>
+              <dd className={`${serif.className} text-[17px] lg:text-[18px] text-white`}>{v}</dd>
             </div>
           ))}
         </dl>
@@ -204,8 +204,8 @@ export default function AboutPage() {
         <SectionTitle no="01" title="세무회계 새벽" />
         <div className="grid lg:grid-cols-[1fr_1.1fr] gap-10 lg:gap-16">
           <div>
-            <p className={`${serif.className} text-[24px] lg:text-[30px] font-medium leading-[1.5] text-[#0b1326]`}>새벽은 밤과 아침<br />사이의 시간입니다.</p>
-            <p className="mt-6 text-[16px] text-[#3a4050] leading-[1.9]">세금 문제는 혼자 밤늦게 고민하게 되는 일이 많습니다. 세무회계 새벽은 그 고민이 정리되어 아침을 맞을 때까지 곁에서 일하는 사무실이고자 합니다.</p>
+            <p className={`${serif.className} text-[24px] lg:text-[30px] font-medium leading-[1.5] text-[#0b1326]`}>새벽은 가장 어둡지만,<br />아침이 가장 가까운 시간입니다.</p>
+            <p className="mt-6 text-[16px] text-[#3a4050] leading-[1.9]">세무서 안내문을 받은 날, 큰돈이 오가는 계약을 앞둔 밤. 세금 문제는 대개 그런 시간에 찾아옵니다. 세무회계 새벽은 그때 가장 먼저 곁에 서는 사무실이 되고자 합니다. 무엇이 문제인지 정리하고, 할 수 있는 일을 가려내고, 신고가 끝나는 날까지 함께합니다.</p>
           </div>
           <ol className="border-t border-[#0b1326]/15">
             {PRINCIPLES.map(([t, d], i) => (
@@ -227,14 +227,14 @@ export default function AboutPage() {
         <div className="grid md:grid-cols-2 gap-10 lg:gap-14">
           {PEOPLE.map((p) => (
             <article key={p.name}>
-              <div className="relative aspect-[4/5] rounded-2xl overflow-hidden bg-[#e4ddd0]">
+              <a href={`#work-${p.name}`} aria-label={`${p.name} 세무사 업무 분야 보기`} className="block relative aspect-[4/5] rounded-2xl overflow-hidden bg-[#e4ddd0]">
                 <Image src={p.img} alt={`${p.name} 세무사`} fill sizes="(min-width: 1100px) 480px, (min-width: 768px) 45vw, 90vw" className="object-cover" style={{ objectPosition: p.pos, transform: `scale(${p.zoom})`, transformOrigin: "50% 0%" }} />
                 <div className="absolute inset-x-0 bottom-0 h-1/3 bg-gradient-to-t from-[#0b1326]/70 to-transparent" />
                 <div className="absolute left-6 bottom-5 text-white">
                   <div className="text-[13px] text-[#e6d5b3] mb-1">대표세무사</div>
                   <div className={`${serif.className} text-[28px] font-medium`}>{p.name} 세무사</div>
                 </div>
-              </div>
+              </a>
               <ul className="mt-6 border-t border-[#0b1326]/15">
                 {p.areas.map((a) => (
                   <li key={a} className="flex items-center gap-3 py-3 border-b border-[#0b1326]/10 text-[15px] text-[#2a3040]">
