@@ -47,7 +47,7 @@ const organizationJsonLd = {
   priceRange: "₩₩",
   address: {
     "@type": "PostalAddress",
-    streetAddress: "위례서로 252",
+    streetAddress: "위례서로 252, 유원플러스송파 610호",
     addressLocality: "송파구",
     addressRegion: "서울특별시",
     addressCountry: "KR",

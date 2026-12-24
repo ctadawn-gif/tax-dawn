@@ -18,6 +18,22 @@ const STEPS: [string, string][] = [
   ["제출한 뒤에는 접수됐는지 확인하고, 같은 자료를 한 부 보관하세요.", "계획서 유의사항에는 제출한 계획서가 국세청 등 관계기관에 통보되어 조사 참고자료로 쓰일 수 있다고 적혀 있습니다. 나중에 같은 내용을 다시 설명해야 할 수 있으니 제출한 자료를 그대로 보관하세요."],
 ];
 
+// 자주 묻는 질문. 답은 위 준비 순서(STEPS)의 문장을 그대로 쓴다. 새 세법 사실을 여기서 따로 적지 않는다.
+const FAQ: [string, string][] = [
+  ["소명 요청 공문을 받으면 무엇부터 해야 하나요?", `${STEPS[0][0]} ${STEPS[0][1]}`],
+  ["어떤 자료를 내야 하나요?", STEPS[1][1]],
+  ["처음 낸 자금조달계획서와 실제 금액이 다르면 어떻게 하나요?", `${STEPS[3][0]} ${STEPS[3][1]}`],
+  ["가족에게 받은 돈은 어떻게 설명해야 하나요?", `${STEPS[4][0]} ${STEPS[4][1]}`],
+  ["자료를 내지 않으면 어떻게 되나요?", STEPS[5][1]],
+  ["진단에 입력한 금액은 저장되나요?", "입력하신 금액은 저장되지 않으며, 화면을 닫으면 사라집니다."],
+];
+
+const faqJsonLd = {
+  "@context": "https://schema.org",
+  "@type": "FAQPage",
+  mainEntity: FAQ.map(([q, a]) => ({ "@type": "Question", name: q, acceptedAnswer: { "@type": "Answer", text: a } })),
+};
+
 export default function FundPlanNoticePage() {
   return (
     <div className="min-h-screen bg-white">
@@ -44,6 +60,21 @@ export default function FundPlanNoticePage() {
             </li>
           ))}
         </ol>
+        <section className="mt-14">
+          <h2 className="text-[22px] md:text-[26px] font-semibold text-text-primary tracking-tight mb-4">자주 묻는 질문</h2>
+          <div className="border-t border-ui-border">
+            {FAQ.map(([q, a]) => (
+              <details key={q} className="border-b border-ui-border group">
+                <summary className="cursor-pointer list-none py-5 flex items-start justify-between gap-4 text-[17px] font-semibold text-text-primary leading-[1.5]">
+                  <span>{q}</span>
+                  <span aria-hidden className="shrink-0 text-[#9a7b4f] transition-transform group-open:rotate-45">+</span>
+                </summary>
+                <p className="pb-6 text-[16px] text-slate-700 leading-[1.75]">{a}</p>
+              </details>
+            ))}
+          </div>
+          <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(faqJsonLd) }} />
+        </section>
         <div className="flex flex-col sm:flex-row gap-3 mt-10">
           <Link href="/calculator/fund-plan/check" className="no-underline flex items-center justify-center h-[54px] px-8 rounded-xl bg-brand-blue text-white text-[17px] font-semibold hover:bg-blue-700 transition-colors">실제 지급한 금액으로 진단해 보기</Link>
           <Link href="/calculator/fund-plan" className="no-underline flex items-center justify-center h-[54px] px-8 rounded-xl border border-slate-300 text-text-primary text-[17px] font-semibold hover:border-brand-blue hover:text-brand-blue transition-colors">첫 화면으로</Link>
