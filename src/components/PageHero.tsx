@@ -21,7 +21,7 @@ export default function PageHero({
   compact?: boolean;
 }) {
   return (
-    <section className="relative overflow-hidden bg-[#0b1326] text-white no-print">
+    <section className="relative bg-[#0b1326] text-white no-print">
       <img src={image} alt="" aria-hidden className="absolute inset-0 w-full h-full object-cover" style={{ objectPosition: position }} />
       <div className="absolute inset-0 bg-gradient-to-r from-[#060b18]/85 via-[#060b18]/55 to-[#060b18]/25" />
       <div className="absolute inset-x-0 bottom-0 h-32 bg-gradient-to-t from-[#060b18]/60 to-transparent" />

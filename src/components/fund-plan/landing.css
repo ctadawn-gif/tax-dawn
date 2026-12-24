@@ -242,7 +242,7 @@
   .fl .shot-verdict strong { font-size: 21px; }
   .fl .shot-ring { grid-template-columns: 132px minmax(0, 1fr); gap: 16px; }
   .fl .h-legend { font-size: 13px; } .fl .h-legend li { padding: 6px 0; gap: 8px; }
-  .fl .feat { grid-template-columns: 1fr; gap: 28px; }
+  .fl .feat { grid-template-columns: minmax(0, 1fr); gap: 28px; }
   .fl .feat.rev .feat-copy { order: 0; }
   .fl .feat-vis { border-radius: 20px; }
 }

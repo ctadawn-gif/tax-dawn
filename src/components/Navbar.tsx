@@ -11,7 +11,7 @@ const navLinks: { label: string; href: string; external?: boolean }[] = [
   { label: "상담 안내", href: "/#contact" },
   { label: "오시는 길", href: "/#location" },
   { label: "블로그", href: "/blog" },
-  { label: "질문과 답", href: "/cases" },
+  { label: "Q&A", href: "/cases" },
 ];
 
 const noopSubscribe = () => () => {};

@@ -61,7 +61,7 @@ export default async function CasePage({ params }: Props) {
       <main className="max-w-[760px] mx-auto px-5 lg:px-10 py-10 lg:py-14">
         <nav className="mb-6 text-[13px] font-semibold">
           <Link href="/cases" className="text-text-secondary hover:text-[#9a7b4f] no-underline">
-            ← 세금 질문과 답
+            ← 세금 Q&amp;A
           </Link>
         </nav>
 

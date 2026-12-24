@@ -20,7 +20,7 @@ export default function Footer() {
             <Link href="/contact" className="text-[13px] text-white/50 hover:text-white transition-colors no-underline">상담 신청</Link>
             <Link href="/calculator/fund-plan" className="text-[13px] text-white/50 hover:text-white transition-colors no-underline">자금조달 진단</Link>
             <Link href="/resources" className="text-[13px] text-white/50 hover:text-white transition-colors no-underline">자료실</Link>
-            <Link href="/cases" className="text-[13px] text-white/50 hover:text-white transition-colors no-underline">질문과 답</Link>
+            <Link href="/cases" className="text-[13px] text-white/50 hover:text-white transition-colors no-underline">Q&amp;A</Link>
             <Link href="/updates" className="text-[13px] text-white/50 hover:text-white transition-colors no-underline">계산기 업데이트 내역</Link>
             <a href="https://blog.naver.com/tax_dawn" target="_blank" rel="noopener noreferrer" className="text-[13px] text-white/50 hover:text-white transition-colors no-underline">블로그</a>
             <a href="https://naver.me/5yP5BKUk" target="_blank" rel="noopener noreferrer" className="text-[13px] text-white/50 hover:text-white transition-colors no-underline">네이버 플레이스</a>

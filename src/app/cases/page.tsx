@@ -9,7 +9,7 @@ import { formatKoreanDate, getPublishedCases } from "@/lib/cases";
 export const revalidate = 3600;
 
 export const metadata: Metadata = {
-  title: "세금 질문과 답 — 조문으로 확인한 답",
+  title: "세금 Q&A — 조문으로 확인한 답",
   description:
     "상속세와 증여세에 관해 자주 나오는 질문을 가정한 상황으로 풀고, 근거 조문을 함께 적었습니다.",
   alternates: { canonical: "/cases" },
@@ -24,7 +24,7 @@ export default function CasesPage() {
         compact
         image="/dawn/ko-3-sunrise.jpg"
         eyebrow="조문으로 확인한 답"
-        title="세금 질문과 답"
+        title={<>세금 Q<span className="text-[#e6d5b3]">&amp;</span>A</>}
         desc="자주 나오는 질문을 가정한 상황으로 풀고, 근거 조문을 함께 적습니다."
       />
 
