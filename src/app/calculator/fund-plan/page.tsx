@@ -1,5 +1,5 @@
 import type { Metadata } from "next";
-import Landing from "@/components/fund-plan/Landing";
+import Intro from "@/components/fund-plan/Intro";
 
 export const metadata: Metadata = {
   title: "자금조달계획서 진단",
@@ -8,5 +8,5 @@ export const metadata: Metadata = {
 };
 
 export default function FundPlanPage() {
-  return <Landing />;
+  return <Intro />;
 }
