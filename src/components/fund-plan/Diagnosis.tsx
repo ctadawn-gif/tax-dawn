@@ -25,13 +25,12 @@ const ZONES: [ZoneKey, string][] = [
 
 type Def<K extends string> = { k: K; no: string; label: string; hint?: string; dated?: boolean };
 const OWN_A: Def<keyof PlanState["funds"]>[] = [
-  { k: "deposit", no: "②", label: "금융기관 예금액", hint: "본인 명의 예금과 적금 중 이 집을 사는 데 쓸 금액입니다." },
+  { k: "deposit", no: "②", label: "금융기관 예금액", hint: "본인 명의 예금과 적금 중 이 집을 사는 데 쓸 금액입니다. 펀드, 보험 해지금도 보통 여기에 적습니다." },
   { k: "stock", no: "③", label: "주식, 채권 매각대금", dated: true },
   { k: "crypto", no: "③", label: "가상화폐 매각대금", dated: true },
 ];
 const OWN_B: Def<keyof PlanState["funds"]>[] = [
-  { k: "cash", no: "⑤", label: "보유 현금" },
-  { k: "otherAsset", no: "⑤", label: "그 밖의 자산", hint: "펀드, 보험 해지금처럼 예금이 아닌 금융상품으로 마련한 돈입니다.", dated: true },
+  { k: "cash", no: "⑤", label: "현금 등 그 밖의 자금", hint: "가지고 있는 현금, 앞으로 받을 소득처럼 다른 칸에 들어가지 않는 돈을 적습니다." },
   { k: "saleHouse", no: "⑥", label: "주택, 토지를 판 돈", hint: "본인 부동산을 판 돈 중 이 집을 사는 데 쓸 금액입니다.", dated: true },
   { k: "leaseBack", no: "⑥", label: "돌려받는 임대보증금", hint: "지금 사는 집의 전세보증금처럼 돌려받아 쓸 돈입니다.", dated: true },
   { k: "saleOther", no: "⑥", label: "그 밖의 처분대금", dated: true },

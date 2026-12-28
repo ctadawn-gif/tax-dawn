@@ -207,7 +207,7 @@ function Draft({ c }: { c: Ctx }) {
     main("④ 증여, 상속", c.n4), ck(c.giftSum, "증여"), c.gifts.length > 0 && sub("증여세 신고 여부", reportedText(c.gifts)),
     ck(c.inheritSum, "상속"), c.inherits.length > 0 && sub("상속세 신고 여부", reportedText(c.inherits)),
     c.n4 > 0 && sub("자금을 준 사람", relMarks([...c.gifts, ...c.inherits])),
-    main("⑤ 현금 등 그 밖의 자금", c.n5), ck(c.f.cash, "보유 현금"), ck(c.f.otherAsset, "그 밖의 자산(종류는 직접 적음)"),
+    main("⑤ 현금 등 그 밖의 자금", c.n5), c.n5 > 0 && sub("보유 현금, 그 밖의 자산", "해당하는 곳에 직접 표시"),
     main("⑥ 부동산 처분대금 등", c.n6), ck(c.f.saleHouse, "주택, 토지"), ck(c.f.leaseBack, "임대보증금(취득주택 외)"), ck(c.f.saleOther, "기타(종류는 직접 적음)"),
     { k: "sum", l: "⑦ 소계", v: won(c.own) },
     { k: "head", l: "차입금 등" },
