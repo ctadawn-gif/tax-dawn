@@ -1,5 +1,5 @@
 import type { Metadata } from "next";
-import Link from "next/link";
+import PageHero from "@/components/PageHero";
 import CalculatorShareBar from "@/components/CalculatorShareBar";
 import RelatedPosts from "@/components/blog/RelatedPosts";
 import Diagnosis from "@/components/fund-plan/Diagnosis";
@@ -14,31 +14,15 @@ export const metadata: Metadata = {
 export default async function FundPlanCheckPage({ searchParams }: { searchParams: Promise<{ example?: string }> }) {
   const example = (await searchParams).example === "1"; // 가상 예시 보기. 손님이 넣은 값은 주소에 싣지 않는다.
   return (
-    <div className="min-h-screen bg-white">
-      <header className="md:hidden sticky top-0 z-50 flex items-center justify-between h-[48px] px-5 bg-white border-b border-slate-100">
-        <Link href="/" className="no-underline text-[14px] font-medium text-slate-800 tracking-tight">세무회계 새벽</Link>
-        <Link href="/contact" className="no-underline px-3 py-1.5 rounded-lg bg-brand-blue text-white text-[12px] font-bold tracking-tight">상담하기 →</Link>
-      </header>
-      <nav className="hidden md:flex justify-between items-center px-6 lg:px-20 py-5 max-w-[1440px] mx-auto bg-white">
-        {/* eslint-disable-next-line @next/next/no-img-element */}
-        <Link href="/" className="no-underline"><img src="/logo.png" alt="세무회계 새벽" className="h-10 md:h-12 w-auto" /></Link>
-        <Link href="/contact" className="px-4 py-2.5 rounded-lg text-sm font-semibold bg-brand-blue text-white hover:bg-blue-700 transition-colors no-underline">상담 문의</Link>
-      </nav>
+    <div className="min-h-screen bg-[#f6f2ea]">
+      <PageHero compact image="/dawn/ko-2-dawn.jpg" eyebrow="입력하신 금액은 저장되지 않습니다" title="자금조달계획서 진단"
+        desc="큰 금액만 입력해 보세요. 합계가 매수가와 맞는지, 어디를 확인해야 하는지 알려 드립니다." />
 
-      <main className="px-4 md:px-6 pt-8 md:pt-12 pb-24 md:pb-32">
+      <main className="px-4 md:px-6 pt-10 md:pt-14 pb-24 md:pb-32">
         <div className="max-w-[1200px] mx-auto">
-          <div className="no-print text-center mb-8 md:mb-12">
-            <h1 className="text-[28px] md:text-5xl font-semibold text-text-primary tracking-tight leading-tight mb-4">자금조달계획서 진단</h1>
-            <p className="text-[16px] md:text-lg text-slate-600 leading-relaxed">
-              큰 금액만 입력해 보세요. <br className="hidden md:block" />
-              합계가 매수가와 맞는지, 어디를 확인해야 하는지 알려 드립니다.
-            </p>
-            <p className="mt-3 text-[15px] text-slate-600">입력하신 금액은 저장되지 않습니다.</p>
-          </div>
-
           <Diagnosis key={String(example)} example={example} />
 
-          <section className="no-print bg-slate-50 rounded-xl p-5 md:p-6 border border-ui-border mt-10 mb-8">
+          <section className="no-print bg-[#fbf9f4] rounded-lg p-5 md:p-6 border border-ui-border mt-10 mb-8">
             <h2 className="text-[16px] font-semibold text-text-primary mb-3">꼭 읽어 주세요</h2>
             <ul className="space-y-2 text-[15px] text-slate-700 leading-relaxed pl-5 list-disc">
               <li>이 진단은 법령 기준에 따른 일반적인 안내입니다. 실제 사정에 따라 결론이 달라질 수 있습니다.</li>

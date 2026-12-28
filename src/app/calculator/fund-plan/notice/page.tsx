@@ -1,6 +1,8 @@
 import type { Metadata } from "next";
 import Link from "next/link";
 import PenaltyLookup from "@/components/fund-plan/PenaltyLookup";
+import PageHero from "@/components/PageHero";
+import { serif } from "@/lib/fonts";
 
 export const metadata: Metadata = {
   title: "자금조달 소명 요청을 받았을 때 준비하는 순서",
@@ -36,22 +38,14 @@ const faqJsonLd = {
 
 export default function FundPlanNoticePage() {
   return (
-    <div className="min-h-screen bg-white">
-      <header className="sticky md:static top-0 z-50 flex items-center justify-between h-[48px] md:h-auto px-5 lg:px-20 md:py-5 max-w-[1440px] mx-auto bg-white border-b border-slate-100 md:border-0">
-        <Link href="/" className="no-underline text-[14px] font-medium text-slate-800 tracking-tight">
-          <span className="md:hidden">세무회계 새벽</span>
-          {/* eslint-disable-next-line @next/next/no-img-element */}
-          <img src="/logo.png" alt="세무회계 새벽" className="hidden md:block h-12 w-auto" />
-        </Link>
-        <Link href="/contact" className="no-underline px-3 md:px-4 py-1.5 md:py-2.5 rounded-lg bg-brand-blue text-white text-[12px] md:text-sm font-bold md:font-semibold">상담 문의</Link>
-      </header>
-      <main className="max-w-[760px] mx-auto px-5 pt-8 md:pt-14 pb-24">
-        <h1 className="text-[26px] md:text-[38px] font-semibold text-text-primary tracking-tight leading-[1.3] mb-4">소명 요청을 받았을 때 준비하는 순서</h1>
+    <div className="min-h-screen bg-[#f6f2ea]">
+      <PageHero compact image="/dawn/ko-1-night.jpg" eyebrow="자금조달 소명 요청" title="소명 요청을 받았을 때 준비하는 순서" />
+      <main className="max-w-[760px] mx-auto px-5 pt-10 md:pt-14 pb-24">
         <p className="text-[16px] text-slate-600 leading-[1.75] mb-10">신고관청은 신고 내용이 사실인지 확인하기 위해 거래계약서, 거래대금 지급을 증명할 자료 등을 요구할 수 있습니다(부동산 거래신고 등에 관한 법률 제6조 제1항). 아래는 일반적인 안내이며, 제출할 자료와 기한은 받으신 공문을 기준으로 확인하세요.</p>
         <ol className="list-none m-0 p-0 border-t border-ui-border">
           {STEPS.map(([title, body], i) => (
             <li key={title} className="flex gap-4 py-6 border-b border-ui-border">
-              <span className="shrink-0 w-7 text-[20px] font-semibold text-brand-blue tabular-nums leading-[1.45]">{i + 1}</span>
+              <span className={`${serif.className} shrink-0 w-7 text-[22px] text-[#9a7b4f] tabular-nums leading-[1.35]`}>{i + 1}</span>
               <div className="min-w-0 flex-1">
                 <h2 className="text-[18px] md:text-[20px] font-semibold text-text-primary leading-[1.45] mb-2">{title}</h2>
                 <p className="text-[16px] text-slate-700 leading-[1.75]">{body}</p>
@@ -61,7 +55,7 @@ export default function FundPlanNoticePage() {
           ))}
         </ol>
         <section className="mt-14">
-          <h2 className="text-[22px] md:text-[26px] font-semibold text-text-primary tracking-tight mb-4">자주 묻는 질문</h2>
+          <h2 className={`${serif.className} text-[24px] md:text-[28px] font-medium text-[#0b1326] mb-5`}>자주 묻는 질문</h2>
           <div className="border-t border-ui-border">
             {FAQ.map(([q, a]) => (
               <details key={q} className="border-b border-ui-border group">
@@ -76,8 +70,8 @@ export default function FundPlanNoticePage() {
           <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(faqJsonLd) }} />
         </section>
         <div className="flex flex-col sm:flex-row gap-3 mt-10">
-          <Link href="/calculator/fund-plan/check" className="no-underline flex items-center justify-center h-[54px] px-8 rounded-xl bg-brand-blue text-white text-[17px] font-semibold hover:bg-blue-700 transition-colors">실제 지급한 금액으로 진단해 보기</Link>
-          <Link href="/calculator/fund-plan" className="no-underline flex items-center justify-center h-[54px] px-8 rounded-xl border border-slate-300 text-text-primary text-[17px] font-semibold hover:border-brand-blue hover:text-brand-blue transition-colors">첫 화면으로</Link>
+          <Link href="/calculator/fund-plan/check" className="no-underline flex items-center justify-center h-[54px] px-8 rounded-md bg-brand-blue text-white text-[17px] font-semibold hover:bg-[#1c2740] transition-colors">실제 지급한 금액으로 진단해 보기</Link>
+          <Link href="/calculator/fund-plan" className="no-underline flex items-center justify-center h-[54px] px-8 rounded-md border border-slate-300 text-text-primary text-[17px] font-semibold hover:border-brand-blue hover:text-brand-blue transition-colors">첫 화면으로</Link>
         </div>
       </main>
     </div>

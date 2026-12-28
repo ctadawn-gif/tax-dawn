@@ -1,15 +1,17 @@
 import type { ReactNode } from "react";
 import { won, type Ctx, type Signal } from "@/lib/fundPlan/criteria";
 import { verdict } from "@/lib/fundPlan/plan";
+import { serif } from "@/lib/fonts";
 
-const COLOR = { own: "#008068", gift: "#57b88a", bank: "#2f50c8", lease: "#4a9fe0", priv: "#8a5fd0" } as const;
-const HATCH = "repeating-linear-gradient(45deg, #fee2e2 0 4px, #dc2626 4px 6px)";
-const toneText = { "": "text-slate-700", ok: "text-emerald-700", bad: "text-red-700" } as const;
+// 내 돈은 남색 계열, 빌리는 돈은 금색 계열로 나눈다
+const COLOR = { own: "#0b1326", gift: "#56627f", bank: "#8a6a3c", lease: "#b89a6a", priv: "#d9c59c" } as const;
+const HATCH = "repeating-linear-gradient(45deg, #f3e4de 0 4px, #a8432f 4px 6px)";
+const toneText = { "": "text-slate-700", ok: "text-[#2f6b4f]", bad: "text-[#a8432f]" } as const;
 
 export function Verdict({ c, big = false }: { c: Ctx; big?: boolean }) {
   const v = verdict(c);
-  const size = v.tone && big ? "text-[27px] md:text-[38px] tracking-tight leading-tight" : v.tone ? "text-[21px] leading-snug" : "text-[16px] leading-relaxed";
-  return <p className={`font-semibold tabular-nums ${size} ${toneText[v.tone]}`}>{v.text}</p>;
+  const size = v.tone && big ? `${serif.className} text-[27px] md:text-[38px] tracking-tight leading-tight` : v.tone ? "text-[21px] leading-snug" : "text-[16px] leading-relaxed";
+  return <p className={`${v.tone && big ? "font-medium" : "font-semibold"} tabular-nums ${size} ${toneText[v.tone]}`}>{v.text}</p>;
 }
 
 /** 자금 합계가 매수가를 얼마나 채우는지 보여 주는 막대와 항목별 금액 */
@@ -21,7 +23,7 @@ export function FundBar({ c }: { c: Ctx }) {
   return (
     <div>
       <div className="relative" role="img" aria-label={`매수가 ${won(c.B)}, 자금 합계 ${won(c.total)}`}>
-        <div className="flex gap-[2px] h-7 rounded-md overflow-hidden bg-slate-100">
+        <div className="flex gap-[2px] h-6 rounded-[3px] overflow-hidden bg-[#ebe4d6]">
           {c.items.map((it) => (
             <span key={it.key} title={`${it.label} ${won(it.amount)}`} style={{ width: `${(it.amount / max) * 100}%`, background: COLOR[it.cls] }} />
           ))}
@@ -41,7 +43,7 @@ export function FundBar({ c }: { c: Ctx }) {
 function Row({ mark, label, value }: { mark: string; label: string; value: string }) {
   return (
     <li className="flex items-center gap-2.5 py-1.5 text-[15px]">
-      <span className="w-3 h-3 rounded-[3px] shrink-0" style={{ background: mark }} />
+      <span className="w-3 h-3 rounded-[2px] shrink-0" style={{ background: mark }} />
       <span className="text-slate-700 min-w-0">{label}</span>
       <span className="ml-auto font-semibold text-text-primary tabular-nums whitespace-nowrap">{value}</span>
     </li>

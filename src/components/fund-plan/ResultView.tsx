@@ -5,17 +5,18 @@ import ConsultButton from "@/components/ConsultButton";
 import { CHECKED_ON, dt, type Level, type Result } from "@/lib/fundPlan/criteria";
 import { consultLines } from "@/lib/fundPlan/plan";
 import { FundBar, SumTable, Verdict } from "./Summary";
+import { serif } from "@/lib/fonts";
 
 /*
   결과 화면. 합계가 맞는지와 "확인할 점"의 제목까지만 보여 준다.
   항목별 준비 방법, 첨부서류, 계획서 초안은 상담에서 통장과 서류를 보며 정리한다.
 */
-const card = "bg-white rounded-2xl border border-ui-border p-5 md:p-8";
-const h3 = "text-[20px] md:text-[22px] font-semibold text-text-primary tracking-tight mb-4";
+const card = "bg-white rounded-lg border border-ui-border p-5 md:p-10";
+const h3 = `${serif.className} text-[22px] md:text-[26px] font-medium text-[#0b1326] mb-5`;
 const LEVELS: [Level, string, string][] = [
-  ["check", "먼저 확인할 것", "bg-red-50 text-red-700"],
-  ["look", "살펴볼 것", "bg-amber-50 text-amber-800"],
-  ["info", "안내", "bg-slate-100 text-slate-700"],
+  ["check", "먼저 확인할 것", "text-[#a8432f]"],
+  ["look", "살펴볼 것", "text-[#8a6a3c]"],
+  ["info", "안내", "text-slate-600"],
 ];
 
 export default function ResultView({ res, sample }: { res: Result; sample: boolean }) {
@@ -25,10 +26,10 @@ export default function ResultView({ res, sample }: { res: Result; sample: boole
 
   return (
     <div id="result-section" className="space-y-5">
-      {sample && <p className="rounded-xl bg-amber-50 text-amber-900 px-5 py-3.5 text-[15px] font-medium">이해를 돕기 위한 가상 예시이며, 실제 사례가 아닙니다.</p>}
+      {sample && <p className="border-l-2 border-[#9a7b4f] bg-[#f6f0e4] text-[#5b4a2c] px-5 py-3.5 text-[15px]">이해를 돕기 위한 가상 예시이며, 실제 사례가 아닙니다.</p>}
 
       <section className={card}>
-        <h2 className="text-[16px] font-medium text-slate-600 mb-1">합계와 매수가</h2>
+        <h2 className="text-[13px] tracking-[0.18em] text-[#8a6a3c] mb-3">합계와 매수가</h2>
         <Verdict c={c} big />
         <div className="grid lg:grid-cols-2 gap-8 lg:gap-12 mt-6">
           <FundBar c={c} />
@@ -42,9 +43,9 @@ export default function ResultView({ res, sample }: { res: Result; sample: boole
           <>
             <ul className="list-none m-0 p-0 border-t border-ui-border">
               {LEVELS.flatMap(([lv, name, color]) => res.signals.filter((x) => x.level === lv).map((x) => (
-                <li key={x.id} className="flex items-start gap-3 py-4 border-b border-ui-border">
-                  <span className={`shrink-0 mt-[1px] rounded-md px-2 py-0.5 text-[13px] font-semibold ${color}`}>{name}</span>
-                  <span className="flex-1 min-w-0 text-[16px] font-semibold text-text-primary leading-[1.5]">{x.title}</span>
+                <li key={x.id} className="grid md:grid-cols-[120px_minmax(0,1fr)] gap-1 md:gap-4 py-4 border-b border-ui-border">
+                  <span className={`text-[14px] font-semibold leading-[1.7] ${color}`}>{name}</span>
+                  <span className="min-w-0 text-[16px] md:text-[17px] font-medium text-text-primary leading-[1.6]">{x.title}</span>
                 </li>
               )))}
             </ul>
@@ -55,8 +56,8 @@ export default function ResultView({ res, sample }: { res: Result; sample: boole
         )}
       </section>
 
-      <section className="no-print rounded-2xl bg-[#0b1326] text-white p-6 md:p-10">
-        <h3 className="text-[22px] md:text-[26px] font-semibold tracking-tight mb-3">세무사와 함께 정리해 보시겠어요?</h3>
+      <section className="no-print rounded-lg bg-[#0b1326] text-white p-6 md:p-12">
+        <h3 className={`${serif.className} text-[24px] md:text-[30px] font-medium leading-[1.3] mb-4`}>세무사와 함께 정리해 보시겠어요?</h3>
         <p className="text-[16px] text-white/80 leading-relaxed max-w-[640px]">이 결과는 입력하신 큰 금액만으로 본 것입니다. 상담에서는 통장과 서류를 확인하고, 계획서에 적을 내용과 준비할 자료를 개별 사정에 맞게 다시 검토합니다.</p>
         {lines.length > 0 && (
           <label className="flex items-start gap-3 mt-6 text-[15px] text-white/90 leading-relaxed cursor-pointer max-w-[640px]">
@@ -65,7 +66,7 @@ export default function ResultView({ res, sample }: { res: Result; sample: boole
           </label>
         )}
         <ConsultButton source="자금조달계획서 진단" topic="기타 (자금조달계획서 등)" lines={attach ? lines : []}
-          className="mt-6 inline-flex items-center justify-center w-full sm:w-auto h-[54px] px-10 rounded-xl bg-[#e6d5b3] text-[#0b1326] text-[17px] font-semibold hover:bg-white transition-colors no-underline">
+          className="mt-6 inline-flex items-center justify-center w-full sm:w-auto h-[54px] px-10 rounded-md bg-[#e6d5b3] text-[#0b1326] text-[17px] font-semibold hover:bg-white transition-colors no-underline">
           상담 신청하기
         </ConsultButton>
       </section>

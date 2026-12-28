@@ -10,6 +10,7 @@ import { blankPlan, samplePlan, shareOf } from "@/lib/fundPlan/plan";
 import { Choice, Group, MoneyField, No, PercentField, SelectField, TextField } from "./fields";
 import { FundBar, SumTable, Verdict } from "./Summary";
 import ResultView from "./ResultView";
+import { serif } from "@/lib/fonts";
 
 /*
   자금조달계획서 진단 화면. 판정은 lib/fundPlan/criteria.js 가 한다.
@@ -46,7 +47,7 @@ const item = "rounded-xl border border-ui-border p-4 md:p-5 space-y-4";
 const addBtn = "w-full sm:w-auto px-5 h-[48px] rounded-xl border border-slate-300 bg-white text-[15px] font-semibold text-text-primary hover:border-brand-blue hover:text-brand-blue transition-colors cursor-pointer";
 const linkBtn = "py-2 text-[15px] text-slate-600 underline underline-offset-4 hover:text-brand-blue cursor-pointer";
 const note = "text-[15px] text-slate-600 leading-relaxed";
-const panel = "bg-white rounded-2xl border border-ui-border p-5 md:p-6";
+const panel = "bg-white rounded-lg border border-ui-border p-5 md:p-6";
 
 export default function Diagnosis({ example = false }: { example?: boolean }) {
   const [s, setS] = useState<PlanState>(example ? samplePlan : blankPlan);
@@ -103,8 +104,8 @@ export default function Diagnosis({ example = false }: { example?: boolean }) {
       <div className={step === LAST ? "" : "grid grid-cols-1 lg:grid-cols-[minmax(0,1fr)_360px] gap-5 lg:gap-8 items-start"}>
         <div className="min-w-0">
           {step < LAST ? (
-            <div className="bg-white rounded-2xl border border-ui-border p-5 md:p-8">
-              <h2 className="text-[22px] md:text-[26px] font-semibold text-text-primary tracking-tight mb-2">{step === 1 ? "어떤 집을 사시나요?" : "집 살 돈은 어떻게 마련하시나요?"}</h2>
+            <div className="bg-white rounded-lg border border-ui-border p-5 md:p-10">
+              <h2 className={`${serif.className} text-[24px] md:text-[30px] font-medium text-[#0b1326] leading-[1.3] mb-3`}>{step === 1 ? "어떤 집을 사시나요?" : "집 살 돈은 어떻게 마련하시나요?"}</h2>
 
               {step === 1 && (
                 <>
@@ -153,7 +154,7 @@ export default function Diagnosis({ example = false }: { example?: boolean }) {
               {step === 2 && (
                 <>
                   <p className={note}>가진 돈 전부가 아니라 이 집의 매매대금으로 쓸 금액만 입력하세요. 해당하는 칸만 채우면 됩니다.</p>
-                  <h3 className="mt-8 mb-5 pb-2 border-b border-ui-border text-[17px] font-semibold text-text-primary">내 돈</h3>
+                  <h3 className={`${serif.className} mt-9 mb-5 pb-2 border-b border-[#0b1326] text-[18px] font-medium text-[#0b1326]`}>내 돈</h3>
                   <div className="space-y-7">
                     {fundFields(OWN_A, s.funds, setFund)}
                     <Group legend={<><No>④</No>증여, 상속</>} note="이번에 집을 사려고 증여나 상속으로 받는 돈이 있으면 한 건씩 입력하세요.">
@@ -175,7 +176,7 @@ export default function Diagnosis({ example = false }: { example?: boolean }) {
                     </Group>
                     {fundFields(OWN_B, s.funds, setFund)}
                   </div>
-                  <h3 className="mt-10 mb-5 pb-2 border-b border-ui-border text-[17px] font-semibold text-text-primary">빌리는 돈</h3>
+                  <h3 className={`${serif.className} mt-12 mb-5 pb-2 border-b border-[#0b1326] text-[18px] font-medium text-[#0b1326]`}>빌리는 돈</h3>
                   <div className="space-y-7">
                     {fundFields(LOANS, s.loans, (k, v) => edit((p) => ({ loans: { ...p.loans, [k]: v } })))}
                     <Group legend={<><No>⑪</No>가족, 지인에게 빌리는 돈</>} note="부모, 형제자매, 지인 등 개인에게 빌리는 돈이 있으면 한 건씩 입력하세요.">
@@ -205,8 +206,8 @@ export default function Diagnosis({ example = false }: { example?: boolean }) {
 
           <div className="no-print mt-5">
             <div className="flex gap-3">
-              {step > 1 && <button type="button" onClick={() => go(step - 1)} className="flex-1 sm:flex-none sm:px-10 h-[54px] rounded-xl border border-slate-300 bg-white text-[17px] font-semibold text-text-primary hover:border-brand-blue hover:text-brand-blue transition-colors cursor-pointer">{step === LAST ? "금액 고치기" : "이전"}</button>}
-              {step < LAST && <button type="button" onClick={() => go(step + 1)} className="flex-[2] sm:flex-none sm:px-14 h-[54px] rounded-xl bg-brand-blue text-white text-[17px] font-semibold hover:bg-blue-700 transition-colors cursor-pointer">{step === LAST - 1 ? "결과 보기" : "다음"}</button>}
+              {step > 1 && <button type="button" onClick={() => go(step - 1)} className="flex-1 sm:flex-none sm:px-10 h-[54px] rounded-md border border-slate-300 bg-white text-[17px] font-semibold text-text-primary hover:border-brand-blue hover:text-brand-blue transition-colors cursor-pointer">{step === LAST ? "금액 고치기" : "이전"}</button>}
+              {step < LAST && <button type="button" onClick={() => go(step + 1)} className="flex-[2] sm:flex-none sm:px-14 h-[54px] rounded-md bg-brand-blue text-white text-[17px] font-semibold hover:bg-[#1c2740] transition-colors cursor-pointer">{step === LAST - 1 ? "결과 보기" : "다음"}</button>}
             </div>
             <div className="flex flex-wrap gap-x-6 mt-3">
               {step < LAST && !c.price && <button type="button" className={linkBtn} onClick={() => load(samplePlan(), true, LAST)}>예시 결과 먼저 보기</button>}
@@ -219,7 +220,7 @@ export default function Diagnosis({ example = false }: { example?: boolean }) {
         {step < LAST && (
           <aside className="no-print lg:sticky lg:top-6 min-w-0">
             <div className={panel}>
-              <h3 className="text-[16px] font-semibold text-text-primary mb-2">합계 확인</h3>
+              <h3 className="text-[13px] tracking-[0.18em] text-[#8a6a3c] mb-3">합계 확인</h3>
               <div aria-live="polite" className="mb-4"><Verdict c={c} /></div>
               <FundBar c={c} />
               <div className="mt-3 pt-2 border-t border-ui-border"><SumTable c={c} /></div>
