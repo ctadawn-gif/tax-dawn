@@ -334,6 +334,7 @@
 .fl .tg { position: absolute; left: 0; top: 0; margin: 0; white-space: nowrap; font-size: 13px; font-weight: 500; line-height: 1.35; color: rgba(255,255,255,.86); text-align: center; text-shadow: 0 1px 10px rgba(5,12,14,.55); }
 .fl .tg b { display: block; font-size: 19px; font-weight: 700; letter-spacing: -.03em; color: #fff; font-variant-numeric: tabular-nums; } .fl .tg small { font-size: .7em; margin-left: 2px; }
 .fl .st-ring { transform: translate(-50%, -50%); opacity: 1; z-index: 2; pointer-events: none; } .fl .stage.gl .st-ring svg { opacity: 0; }
+.fl .stage:not(.ready) .st-ring { opacity: 0 !important; }
 .fl .st-num { gap: .35em; color: rgba(242,244,241,.66); } .fl .st-num > span { font-size: max(12.5px, 1em); } .fl .st-num b { font-size: 2.35em; font-weight: 700; }
 .fl .st-copy { align-items: flex-start; text-align: left; right: auto; width: 56%; padding: 72px 0 40px clamp(28px, 6.2vw, 112px); z-index: 4; }
 .fl .st-copy h1 { font-size: clamp(40px, 5.2vw, 84px); font-weight: 700; line-height: 1.16; letter-spacing: -.05em; text-shadow: none; } .fl .st-copy em { color: var(--marker); }

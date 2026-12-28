@@ -172,6 +172,8 @@ export function mountStage(root, T) {
   }
   if (!still) raf = requestAnimationFrame(loop);
   draw();
+  /* 준비가 끝난 뒤에만 동그라미를 보여 준다. 그 전에는 완성된 그림이 잠깐 비치지 않게 숨겨 둔다 */
+  stage.classList.add('ready');
   /* 다른 페이지로 넘어갈 때 그리기를 멈추고 그림 장치를 돌려준다 */
   return function () {
     off.abort(); cancelAnimationFrame(raf);
