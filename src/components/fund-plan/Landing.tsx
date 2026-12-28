@@ -31,7 +31,7 @@ export default function Landing() {
             </div>
             <div className="st-copy">
               <h1><span className="ln"><span>자금조달계획서,</span></span><span className="ln"><span>내기 전에 <em>금액부터</em></span></span><span className="ln"><span>맞춰 보세요.</span></span></h1>
-              <p className="st-lead">계획서를 내기 전에 한 번 맞춰 보세요. 금액이 맞는지, 빠진 서류는 없는지 확인할 수 있습니다.</p>
+              <p className="st-lead">계획서를 내기 전에 한 번 맞춰 보세요. 금액이 맞는지, 미리 살펴볼 곳은 없는지 확인할 수 있습니다.</p>
               <div className="st-act">
                 <Link className="st-btn" href="/calculator/fund-plan/check">진단 시작하기</Link>
                 <Link className="st-btn line" href="/calculator/fund-plan/notice">소명 요청을 받으셨나요?</Link>
