@@ -1,5 +1,5 @@
 import Link from "next/link";
-import { CHECKED_ON, SIGNALS, dt } from "@/lib/fundPlan/criteria";
+import { CHECKED_ON, dt } from "@/lib/fundPlan/criteria";
 import StageMotion from "./StageMotion";
 import "./landing.css";
 
@@ -55,20 +55,19 @@ export default function Landing() {
           <div className="wrap">
             <h2 className="big-h">결과를 한 화면에서<span>확인하세요.</span></h2>
             <aside className="shot" aria-label="결과 화면 미리보기(가상 예시)">
-              <div className="shot-bar"><b>5단계. 결과</b><span>가상 예시입니다</span></div>
+              <div className="shot-bar"><b>결과</b><span>가상 예시입니다</span></div>
               <div className="shot-body">
                 <div className="shot-main">
-                  <div className="shot-verdict"><span>합계와 매수가</span><strong>30,000,000원 모자랍니다.</strong>
-                    <dl><div><dt>먼저 확인할 것</dt><dd className="c1">4</dd></div><div><dt>살펴볼 것</dt><dd className="c2">3</dd></div><div><dt>안내</dt><dd className="c3">2</dd></div></dl></div>
+                  <div className="shot-verdict"><span>합계와 매수가</span><strong>30,000,000원 모자랍니다.</strong></div>
                   <div className="shot-ring"><svg className="h-ring" viewBox="0 0 220 220" role="img" aria-label="가상 예시: 매수가 780,000,000원 중 750,000,000원이 채워지고 30,000,000원이 모자란 원형 그림"><defs><pattern id="hatchA" width="6" height="6" patternUnits="userSpaceOnUse" patternTransform="rotate(45)"><rect width="6" height="6" style={{ fill: "var(--gap-a)" }}/><line x1="0" y1="0" x2="0" y2="6" style={{ stroke: "var(--gap-b)" }} strokeWidth="2"/></pattern></defs><g transform="rotate(-90 110 110)" fill="none" strokeWidth="26"><circle cx="110" cy="110" r="78" style={{ stroke: "var(--track)" }}/><circle cx="110" cy="110" r="78" pathLength="780" style={{ stroke: "var(--c-own)" }} strokeDasharray="148 780"/><circle cx="110" cy="110" r="78" pathLength="780" style={{ stroke: "var(--c-gift)" }} strokeDasharray="98 780" strokeDashoffset="-150"/><circle cx="110" cy="110" r="78" pathLength="780" style={{ stroke: "var(--c-bank)" }} strokeDasharray="298 780" strokeDashoffset="-250"/><circle cx="110" cy="110" r="78" pathLength="780" style={{ stroke: "var(--c-priv)" }} strokeDasharray="198 780" strokeDashoffset="-550"/><circle cx="110" cy="110" r="78" pathLength="780" stroke="url(#hatchA)" strokeDasharray="30 780" strokeDashoffset="-750"/></g><text x="110" y="104" textAnchor="middle" className="rs">모자람</text><text x="110" y="128" textAnchor="middle" className="rc">30,000,000원</text></svg><ul className="h-legend"><li><i style={{ background: "var(--c-own)" }}></i>예금<b>150,000,000원</b></li><li><i style={{ background: "var(--c-gift)" }}></i>증여, 상속<b>100,000,000원</b></li><li><i style={{ background: "var(--c-bank)" }}></i>금융기관 대출<b>300,000,000원</b></li><li><i style={{ background: "var(--c-priv)" }}></i>그 밖의 차입금<b>200,000,000원</b></li></ul></div>
                 </div>
                 <div className="shot-side">
-                  <p className="shot-h">확인할 점 <b>9가지</b></p>
+                  <p className="shot-h">확인할 점 <b>6가지</b></p>
                   <ul className="shot-sigs">
                     <li><span className="badge b-check">확인 필요</span>자금 합계가 매수가보다 30,000,000원 모자랍니다.</li>
                     <li><span className="badge b-check">확인 필요</span>증여받은 돈 중 100,000,000원은 아직 증여세 신고를 하지 않았습니다.</li>
                     <li><span className="badge b-check">확인 필요</span>가족 등 개인에게 빌리는 200,000,000원에 차용증이 없습니다.</li>
-                    <li><span className="badge b-info">안내</span>계획서를 언제까지 내야 하는지 알려 드립니다.</li>
+                    <li><span className="badge b-info">안내</span>입력하신 내용대로라면 자금조달계획서를 내야 합니다.</li>
                   </ul>
                 </div>
               </div>
@@ -76,8 +75,7 @@ export default function Landing() {
           </div>
         <div className="wrap">
           <dl className="facts">
-            <div><dt>확인 항목</dt><dd><b>{SIGNALS.length}</b>가지</dd></div>
-            <div><dt>입력 단계</dt><dd><b>5</b>단계</dd></div>
+            <div><dt>입력 화면</dt><dd><b>2</b>개</dd></div>
             <div><dt>외부로 전송되는 금액 정보</dt><dd><b>0</b>건</dd></div>
             <div><dt>법령을 마지막으로 확인한 날</dt><dd><b className="date">{dt(CHECKED_ON)}</b></dd></div>
           </dl>
@@ -87,64 +85,23 @@ export default function Landing() {
         <div className="wrap feat rev">
           <div className="feat-copy">
             <p className="feat-no"><span className="cn">1</span>확인할 점</p>
-            <h2>무엇을 준비할지,<span>근거 조문까지 보여 드립니다.</span></h2>
-            <p>증여받은 돈, 가족에게 빌린 돈, 돈이 오간 날짜에서 확인할 점을 찾아 드립니다. 항목을 누르면 이유와 준비할 서류, 근거 조문을 볼 수 있습니다.</p>
+            <h2>어디를 먼저 봐야 하는지<span>짚어 드립니다.</span></h2>
+            <p>증여받은 돈, 가족에게 빌린 돈처럼 계획서를 내기 전에 살펴볼 곳을 찾아 드립니다. 어떻게 준비할지는 상담에서 통장과 서류를 보고 함께 정리합니다.</p>
           </div>
           <div className="feat-vis v-sig">
-            <div className="sig-mock">
-              <p className="sm-t"><span className="badge b-check">확인 필요</span>가족 등 개인에게 빌리는 200,000,000원에 차용증이 없습니다.</p>
-              <p className="sm-b">자기 힘으로 재산을 샀다고 보기 어려우면 그 돈을 증여받은 것으로 추정하는 규정이 있습니다. 돈의 출처를 충분히 소명하면 이 규정은 적용되지 않습니다.</p>
-              <p className="sm-h">준비할 것</p>
-              <p className="sm-b">빌려준 사람 계좌에서 내 계좌로 입금된 내역을 준비하세요.</p>
-              <p className="sm-h">근거</p>
-              <p className="sm-law">상속세 및 증여세법 제45조 제1항, 제3항 (재산 취득자금의 증여 추정과 소명)</p>
-            </div>
+            <div className="sig-mock closed"><p className="sm-t"><span className="badge b-check">확인 필요</span>가족 등 개인에게 빌리는 200,000,000원에 차용증이 없습니다.</p></div>
             <div className="sig-mock closed"><p className="sm-t"><span className="badge b-check">확인 필요</span>증여받은 돈 중 100,000,000원은 아직 증여세 신고를 하지 않았습니다.</p></div>
             <p className="vis-cap">가상 예시의 결과 화면입니다</p>
           </div>
         </div>
 
-        <div className="wrap feat">
-          <div className="feat-copy">
-            <p className="feat-no"><span className="cn">2</span>초안</p>
-            <h2>계획서 양식에 맞춰<span>초안을 만들어 드립니다.</span></h2>
-            <p>입력하신 금액을 실제 계획서와 같은 번호로 정리해 드립니다. 옮겨 적기 전에 합계가 맞는지, 빠뜨린 칸은 없는지 확인하세요.</p>
-          </div>
-          <div className="feat-vis v-sheet">
-            <div className="sheet-wrap">
-              <div className="sheet back" aria-hidden="true"></div>
-              <aside className="sheet" aria-label="결과 화면 미리보기(가상 예시)">
-                <div className="sheet-head"><b>주택취득자금 조달 및 입주계획서</b><span>검토용 초안</span></div>
-                <table className="sheet-tbl">
-                  <tbody>
-                    <tr><th className="sec" rowSpan={2} scope="rowgroup">자기<br />자금</th><td><span className="cn">2</span>금융기관 예금액</td><td className="amt">150,000,000원</td></tr>
-                    <tr><td><span className="cn">4</span>증여, 상속</td><td className="amt">100,000,000원</td></tr>
-                    <tr><th className="sec" rowSpan={2} scope="rowgroup">차입금<br />등</th><td><span className="cn">8</span>금융기관 대출액</td><td className="amt">300,000,000원</td></tr>
-                    <tr><td><span className="cn">11</span>그 밖의 차입금</td><td className="amt">200,000,000원</td></tr>
-                    <tr className="total"><td colSpan={2}><span className="cn">13</span>합계</td><td className="amt"><span className="ring">750,000,000원</span></td></tr>
-                  </tbody>
-                </table>
-                <p className="redline">매수가 780,000,000원보다 <b>30,000,000원 모자랍니다.</b></p>
-                <ul className="peek-sigs">
-                  <li><span className="badge b-check">확인 필요</span>증여세를 신고하지 않은 증여가 있습니다.</li>
-                  <li><span className="badge b-check">확인 필요</span>가족에게 빌리는 돈에 차용증이 없습니다.</li>
-                  <li><span className="badge b-info">안내</span>계획서를 언제까지 내야 하는지 알려 드립니다.</li>
-                </ul>
-                <span className="stamp" aria-hidden="true">가상<br />예시</span>
-              </aside>
-            </div>
-          </div>
-        </div>
-
         <div className="band-dark">
           <div className="wrap">
-            <h2>다섯 단계만 입력하면 됩니다.</h2>
-            <ol className="flow5">
-              <li><span className="cn">1</span><h3>지역과 매수가</h3><p>부동산 종류, 명의, 매수가, 지역을 입력합니다.</p></li>
-              <li><span className="cn">2</span><h3>자기자금</h3><p>예금, 주식, 증여와 상속, 현금, 부동산 판 돈을 입력합니다.</p></li>
-              <li><span className="cn">3</span><h3>차입금</h3><p>금융기관 대출, 임대보증금, 가족 등에게 빌린 돈을 입력합니다.</p></li>
-              <li><span className="cn">4</span><h3>소득과 입주</h3><p>돈을 어떻게 모았는지, 매도인에게 어떻게 지급할지, 누가 입주할지 입력합니다.</p></li>
-              <li><span className="cn">5</span><h3>결과</h3><p>합계, 확인할 점, 첨부서류, 계획서 초안을 한 번에 확인합니다.</p></li>
+            <h2>두 가지만 입력하면 됩니다.</h2>
+            <ol className="flow5 flow3">
+              <li><span className="cn">1</span><h3>살 집</h3><p>매수가와 지역, 명의를 입력합니다.</p></li>
+              <li><span className="cn">2</span><h3>마련한 돈</h3><p>예금, 증여와 상속, 대출, 가족에게 빌리는 돈처럼 큰 항목만 입력합니다.</p></li>
+              <li><span className="cn">3</span><h3>결과</h3><p>합계가 매수가와 맞는지, 어디를 확인해야 하는지 보여 드립니다.</p></li>
             </ol>
           </div>
         </div>

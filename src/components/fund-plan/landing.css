@@ -107,7 +107,7 @@
 .fl .sheet .peek-sigs { border-top: 1px dashed var(--sheet-line); margin-top: 16px; padding-top: 12px; }
 .fl .badge.b-check { background: var(--check-bg); color: var(--check); } .fl .badge.b-info { background: var(--info-bg); color: var(--info); }
 .fl .stamp { position: absolute; left: -22px; bottom: 72px; width: 76px; height: 76px; border-radius: 50%; border: 2px solid var(--stamp); outline: 1px solid var(--stamp); outline-offset: 3px; color: var(--stamp); font-weight: 800; font-size: 16px; line-height: 1.2; display: flex; align-items: center; justify-content: center; text-align: center; transform: rotate(-14deg); background: rgba(255, 253, 247, .9); opacity: .92; letter-spacing: .04em; }
-.fl .facts { display: grid; grid-template-columns: repeat(3, auto) 1fr; gap: 0; margin: 8px 0 12px; background: var(--card); border: 1px solid var(--line); border-radius: var(--radius-lg); }
+.fl .facts { display: grid; grid-template-columns: repeat(2, auto) 1fr; gap: 0; margin: 8px 0 12px; background: var(--card); border: 1px solid var(--line); border-radius: var(--radius-lg); }
 .fl .facts div { padding: 20px 32px; border-right: 1px solid var(--line); }
 .fl .facts div:last-child { border-right: 0; }
 .fl .facts dt { font-size: 13.5px; color: var(--ink-2); margin-bottom: 4px; }
@@ -414,3 +414,5 @@
 }
 /* 원래 화면의 단추(button)를 이동 링크로 바꾼 것 */
 .fl a.st-btn, .fl a.btn { display: inline-flex; align-items: center; justify-content: center; text-align: center; text-decoration: none; }
+@media (min-width: 881px) { .fl .flow3 { grid-template-columns: repeat(3, 1fr); } }
+.fl .facts div:last-child { grid-column: auto; } @media (max-width: 880px) { .fl .facts { grid-template-columns: 1fr 1fr; } .fl .facts div:last-child { grid-column: 1 / -1; border-right: 0; } .fl .facts div:nth-last-child(-n+2) { border-bottom: 1px solid var(--line); } .fl .facts div:last-child { border-bottom: 0; } }

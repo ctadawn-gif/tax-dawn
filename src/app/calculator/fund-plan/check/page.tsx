@@ -3,7 +3,7 @@ import Link from "next/link";
 import CalculatorShareBar from "@/components/CalculatorShareBar";
 import RelatedPosts from "@/components/blog/RelatedPosts";
 import Diagnosis from "@/components/fund-plan/Diagnosis";
-import { CHECKED_ON, SIGNALS, dt } from "@/lib/fundPlan/criteria";
+import { CHECKED_ON, dt } from "@/lib/fundPlan/criteria";
 
 export const metadata: Metadata = {
   title: "자금조달계획서 진단하기",
@@ -30,10 +30,10 @@ export default async function FundPlanCheckPage({ searchParams }: { searchParams
           <div className="no-print text-center mb-8 md:mb-12">
             <h1 className="text-[28px] md:text-5xl font-semibold text-text-primary tracking-tight leading-tight mb-4">자금조달계획서 진단</h1>
             <p className="text-[16px] md:text-lg text-slate-600 leading-relaxed">
-              집 살 돈을 계획서 순서대로 입력해 보세요. <br className="hidden md:block" />
-              합계가 매수가와 맞는지, 무엇을 준비해야 하는지 알려 드립니다.
+              큰 금액만 입력해 보세요. <br className="hidden md:block" />
+              합계가 매수가와 맞는지, 어디를 확인해야 하는지 알려 드립니다.
             </p>
-            <p className="mt-3 text-[15px] text-slate-600">모두 {SIGNALS.length}가지 항목을 확인하며, 입력하신 금액은 저장되지 않습니다.</p>
+            <p className="mt-3 text-[15px] text-slate-600">입력하신 금액은 저장되지 않습니다.</p>
           </div>
 
           <Diagnosis key={String(example)} example={example} />

@@ -504,7 +504,7 @@ var SIGNALS = [
   {
     id: 'G02', group: '증여와 상속', level: 'look',
     when: function (c) { var a = c.gifts.filter(function (g) { return g.calcable && g.taxBase >= N.taxFloor; }); return a.length ? a : false; },
-    title: function (c, a) { return '증여받은 금액이 공제 한도를 넘습니다. 아래 조건으로 계산한 증여세는 ' + won(a.reduce(function (s, g) { return s + g.payable; }, 0)) + '입니다.'; },
+    title: function () { return '증여받은 금액이 증여재산 공제 한도를 넘습니다.'; },
     body: function (c, a) {
       return a.map(function (g) {
         var t = g.relLabel + '에게 받는 ' + won(g.amount) + '에서 공제 ' + won(g.ded) + (g.marriageOk ? '(혼인·출산 공제 1억원 포함)' : '') + '을 빼면 과세표준은 ' + won(g.taxBase) + ', 산출세액은 ' + won(g.tax) + '입니다.';

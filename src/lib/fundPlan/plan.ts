@@ -14,16 +14,10 @@ export function samplePlan(): PlanState {
     ...blankPlan(),
     price: 780000000,
     zone: { unknown: true },
-    dates: { contract: "2026-11-02", mid: "2026-11-30", balance: "2026-12-28", depositAmt: 78000000, midAmt: 234000000, balanceAmt: 468000000 },
     funds: { deposit: 150000000 },
-    gifts: [{ kind: "gift", rel: "parent", amount: 100000000, reported: "n", prior10: "", marriage: false, inDate: "2026-12-10", stage: "mid" }],
+    gifts: [{ kind: "gift", rel: "parent", amount: 100000000, reported: "n", prior10: "", marriage: false, inDate: "", stage: "" }],
     loans: { mortgage: 300000000 },
-    fundDates: { mortgage: { inDate: "2026-12-28", stage: "balance" } },
-    privLoans: [{ rel: "parent", amount: 200000000, rate: "", note: "n", inDate: "2026-12-21", stage: "balance" }],
-    income: { earned: 120000000, past: "" },
-    pay: { transfer: 780000000 },
-    moveIn: "self",
-    extra: { source: "undecided" },
+    privLoans: [{ rel: "parent", amount: 200000000, rate: "", note: "n", inDate: "", stage: "" }],
   };
 }
 
