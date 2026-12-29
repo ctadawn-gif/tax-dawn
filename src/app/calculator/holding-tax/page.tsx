@@ -84,7 +84,7 @@ export default function HoldingTaxCalculator() {
 
 
 
-      <section className="relative pt-10 pb-32 px-5 md:px-6 overflow-hidden">
+      <section className="relative pt-6 md:pt-10 pb-32 px-4 md:px-6 overflow-hidden">
         <div className="max-w-[1000px] w-full mx-auto relative z-10">
 
           {/* 정부안 고지 */}
@@ -174,7 +174,7 @@ export default function HoldingTaxCalculator() {
                     </div>
                     <label className="flex items-center justify-between cursor-pointer">
                       <div className="flex flex-col"><span className="text-[15px] font-bold text-text-primary">조정대상지역 주택 보유</span><span className="text-[12px] text-text-secondary">‘28년 공정시장가액비율 80% 강화 그룹</span></div>
-                      <button onClick={() => setIsAdjusted(!isAdjusted)} className={`relative inline-block w-11 h-6 rounded-full transition-colors ${isAdjusted ? "bg-brand-blue" : "bg-slate-300"}`}><div className={`absolute w-5 h-5 rounded-full bg-white top-[2px] shadow transition-all ${isAdjusted ? "left-[22px]" : "left-[2px]"}`} /></button>
+                      <button onClick={() => setIsAdjusted(!isAdjusted)} className={`relative inline-block w-11 h-6 rounded-full before:absolute before:-inset-3 transition-colors ${isAdjusted ? "bg-brand-blue" : "bg-slate-300"}`}><div className={`absolute w-5 h-5 rounded-full bg-white top-[2px] shadow transition-all ${isAdjusted ? "left-[22px]" : "left-[2px]"}`} /></button>
                     </label>
                   </>
                 ) : (
@@ -209,7 +209,7 @@ export default function HoldingTaxCalculator() {
                 {/* 도시지역분 */}
                 <label className="flex items-center justify-between cursor-pointer">
                   <div className="flex flex-col"><span className="text-[15px] font-bold text-text-primary">도시지역(도시계획구역) 내 주택</span><span className="text-[12px] text-text-secondary">재산세 도시지역분(과표의 0.14%) 부과 — 아파트 등 대부분 해당</span></div>
-                  <button onClick={() => setUrban(!urban)} className={`relative inline-block w-11 h-6 rounded-full transition-colors ${urban ? "bg-brand-blue" : "bg-slate-300"}`}><div className={`absolute w-5 h-5 rounded-full bg-white top-[2px] shadow transition-all ${urban ? "left-[22px]" : "left-[2px]"}`} /></button>
+                  <button onClick={() => setUrban(!urban)} className={`relative inline-block w-11 h-6 rounded-full before:absolute before:-inset-3 transition-colors ${urban ? "bg-brand-blue" : "bg-slate-300"}`}><div className={`absolute w-5 h-5 rounded-full bg-white top-[2px] shadow transition-all ${urban ? "left-[22px]" : "left-[2px]"}`} /></button>
                 </label>
 
                 {/* 직전연도 본세 합계 (세부담상한) */}
@@ -285,8 +285,8 @@ export default function HoldingTaxCalculator() {
                   </div>
                 </div>
                 <div className="bg-gradient-to-br from-brand-navy to-[#0f172a] px-6 py-5 flex items-center justify-between text-white">
-                  <span className="text-blue-200 text-[14px] font-bold">{MODE_LABEL[detailMode]} 보유세 합계</span>
-                  <div className="flex items-baseline gap-1.5"><span className="text-[28px] lg:text-[32px] font-semibold tracking-tight">{fmtWon(detail.holdingTaxTotal)}</span><span className="text-blue-100 font-bold">원</span></div>
+                  <span className="text-blue-200 text-[14px] font-bold" data-mresult-label>{MODE_LABEL[detailMode]} 보유세 합계</span>
+                  <div data-mresult-value className="flex items-baseline gap-1.5"><span className="text-[28px] lg:text-[32px] font-semibold tracking-tight">{fmtWon(detail.holdingTaxTotal)}</span><span className="text-blue-100 font-bold">원</span></div>
                 </div>
               </div>
             </div>
@@ -409,10 +409,15 @@ export default function HoldingTaxCalculator() {
             </ul>
           </div>
 
+          <CalculatorShareBar placement="bottom"
+            title="보유세 계산기 (재산세+종부세)"
+            description="2026 세제개편안 반영 — 현행·'27·'28년 보유세를 한 번에 비교해보세요."
+            slug="holding-tax"
+          />
           <RelatedPosts k="holding-tax" />
 
           {/* CTA */}
-          <div className="bg-white rounded-2xl p-8 border border-ui-border shadow-sm text-center">
+          <div className="bg-white rounded-2xl p-5 md:p-8 border border-ui-border shadow-sm text-center">
             <p className="text-[15px] text-text-secondary mb-6">종부세·보유세 절세, 공동명의·세액공제 판단이 궁금하시면 편하게 연락주세요.</p>
             <div className="flex flex-col sm:flex-row gap-3 justify-center max-w-[480px] mx-auto">
               <ConsultButton source="보유세 계산기" topic="취득세·보유세" lines={consultLines} className="flex-1 px-6 py-3.5 bg-brand-blue text-white rounded-xl text-[14px] font-bold hover:bg-blue-700 transition-colors text-center no-underline">상담 신청하기</ConsultButton>

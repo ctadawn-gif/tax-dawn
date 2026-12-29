@@ -77,7 +77,7 @@ export default function VatCalculator() {
 
 
 
-      <section className="relative pt-12 pb-32 px-6 overflow-hidden">
+      <section className="relative pt-6 md:pt-12 pb-32 px-4 md:px-6 overflow-hidden">
         <div className="max-w-[1000px] w-full mx-auto relative z-10">
 
           <CalculatorShareBar
@@ -100,7 +100,7 @@ export default function VatCalculator() {
           {/* ========== 일반과세자 ========== */}
           {taxpayerType === "general" && (
             <>
-              <div className="no-print bg-white rounded-2xl p-8 border border-ui-border mb-12">
+              <div className="no-print bg-white rounded-2xl p-5 md:p-8 border border-ui-border mb-12">
                 <div className="flex items-center gap-3 mb-8">
                   <h3 className="text-xl font-bold text-text-primary">매출/매입 정보 입력</h3>
                 </div>
@@ -133,7 +133,7 @@ export default function VatCalculator() {
                         <span className="text-[15px] font-bold text-text-primary">개인사업자 여부</span>
                         <span className="text-[12px] text-text-secondary">신용카드 매출전표 발행세액공제 (1.3%) 적용</span>
                       </div>
-                      <button onClick={() => setIsIndividual(!isIndividual)} className={`relative inline-block w-11 h-6 rounded-full cursor-pointer transition-colors duration-200 ${isIndividual ? "bg-brand-blue" : "bg-slate-300"}`}>
+                      <button onClick={() => setIsIndividual(!isIndividual)} className={`relative inline-block w-11 h-6 rounded-full before:absolute before:-inset-3 cursor-pointer transition-colors duration-200 ${isIndividual ? "bg-brand-blue" : "bg-slate-300"}`}>
                         <div className={`absolute w-5 h-5 rounded-full bg-white top-[2px] shadow transition-all duration-200 ${isIndividual ? "left-[22px]" : "left-[2px]"}`} />
                       </button>
                     </label>
@@ -207,8 +207,8 @@ export default function VatCalculator() {
                     </div>
 
                     <div className="bg-gradient-to-br from-brand-navy to-[#0f172a] rounded-2xl p-6 text-white relative overflow-hidden flex flex-col justify-between">
-                      <div className="relative z-10 mb-2"><span className="text-blue-200 text-sm font-bold">최종 납부세액</span></div>
-                      <div className="flex items-baseline gap-1.5 relative z-10">
+                      <div className="relative z-10 mb-2"><span className="text-blue-200 text-sm font-bold" data-mresult-label>최종 납부세액</span></div>
+                      <div data-mresult-value className="flex items-baseline gap-1.5 relative z-10">
                         <span className="text-3xl lg:text-4xl font-semibold tracking-tight">{fmtW(result.vatPayable)}</span>
                         <span className="text-base text-blue-100 font-bold">원</span>
                       </div>
@@ -222,7 +222,7 @@ export default function VatCalculator() {
           {/* ========== 간이과세자 ========== */}
           {taxpayerType === "simplified" && (
             <>
-              <div className="no-print bg-white rounded-2xl p-8 border border-ui-border mb-12">
+              <div className="no-print bg-white rounded-2xl p-5 md:p-8 border border-ui-border mb-12">
                 <div className="flex items-center gap-3 mb-8">
                   <h3 className="text-xl font-bold text-text-primary">업종 및 매출/매입 정보</h3>
                 </div>
@@ -268,11 +268,11 @@ export default function VatCalculator() {
                     <div>
                       <label className="block text-[14px] font-bold text-text-secondary mb-2">해당 과세기간 사업 개월 수 <span className="text-xs font-normal text-slate-400">(납부면제 월할 계산용)</span></label>
                       <div className="flex items-center gap-3">
-                        <button onClick={() => setSMonths(Math.max(1, sMonths - 1))} className="w-8 h-8 rounded-lg bg-white border border-ui-border flex items-center justify-center text-text-secondary hover:text-brand-blue hover:border-brand-blue transition-colors shadow-sm">
+                        <button onClick={() => setSMonths(Math.max(1, sMonths - 1))} className="w-10 h-10 md:w-8 md:h-8 rounded-lg bg-white border border-ui-border flex items-center justify-center text-text-secondary hover:text-brand-blue hover:border-brand-blue transition-colors shadow-sm">
                           <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2"><line x1="5" y1="12" x2="19" y2="12" /></svg>
                         </button>
                         <span className="font-bold text-text-primary w-6 text-center text-lg">{sMonths}</span>
-                        <button onClick={() => setSMonths(Math.min(12, sMonths + 1))} className="w-8 h-8 rounded-lg bg-white border border-ui-border flex items-center justify-center text-text-secondary hover:text-brand-blue hover:border-brand-blue transition-colors shadow-sm">
+                        <button onClick={() => setSMonths(Math.min(12, sMonths + 1))} className="w-10 h-10 md:w-8 md:h-8 rounded-lg bg-white border border-ui-border flex items-center justify-center text-text-secondary hover:text-brand-blue hover:border-brand-blue transition-colors shadow-sm">
                           <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2"><line x1="12" y1="5" x2="12" y2="19" /><line x1="5" y1="12" x2="19" y2="12" /></svg>
                         </button>
                         <span className="text-[13px] text-text-secondary">개월</span>
@@ -338,8 +338,8 @@ export default function VatCalculator() {
                     </div>
 
                     <div className={`rounded-2xl p-6 text-white relative overflow-hidden flex flex-col justify-between ${result.isExempt ? "bg-gradient-to-br from-brand-blue to-blue-700" : "bg-gradient-to-br from-brand-navy to-[#0f172a]"} lg:col-span-1`}>
-                      <div className="relative z-10 mb-2"><span className="text-blue-200 text-sm font-bold">최종 납부세액</span></div>
-                      <div className="flex items-baseline gap-1.5 relative z-10">
+                      <div className="relative z-10 mb-2"><span className="text-blue-200 text-sm font-bold" data-mresult-label>최종 납부세액</span></div>
+                      <div data-mresult-value className="flex items-baseline gap-1.5 relative z-10">
                         <span className="text-3xl lg:text-4xl font-semibold tracking-tight">{fmtW(result.simplifiedPayable)}</span>
                         <span className="text-base text-blue-100 font-bold">원</span>
                       </div>
@@ -366,10 +366,15 @@ export default function VatCalculator() {
             </ul>
           </div>
 
+          <CalculatorShareBar placement="bottom"
+            title="부가가치세 계산기"
+            description="일반·간이과세자 모두 지원. 매출·매입만 넣으면 납부세액과 신용카드 공제까지 자동 계산."
+            slug="vat"
+          />
           <RelatedPosts k="vat" />
 
           {/* CTA */}
-          <div className="bg-white rounded-2xl p-8 border border-ui-border shadow-sm text-center">
+          <div className="bg-white rounded-2xl p-5 md:p-8 border border-ui-border shadow-sm text-center">
             <p className="text-[15px] text-text-secondary mb-6">부가세 신고·기장대리가 필요하시면 편하게 연락주세요.</p>
             <div className="flex flex-col sm:flex-row gap-3 justify-center max-w-[480px] mx-auto">
               <ConsultButton source="부가가치세 계산기" topic="부가가치세" lines={consultLines} className="flex-1 px-6 py-3.5 bg-brand-blue text-white rounded-xl text-[14px] font-bold hover:bg-blue-700 transition-colors text-center no-underline">상담 신청하기</ConsultButton>

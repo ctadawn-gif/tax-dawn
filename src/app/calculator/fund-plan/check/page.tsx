@@ -34,7 +34,7 @@ export default async function FundPlanCheckPage({ searchParams }: { searchParams
             </ul>
           </section>
 
-          <CalculatorShareBar title="자금조달계획서 진단" description="집 살 돈을 입력하고 매수가와 맞는지 확인해 보세요." slug="fund-plan" />
+          <CalculatorShareBar placement="always" title="자금조달계획서 진단" description="집 살 돈을 입력하고 매수가와 맞는지 확인해 보세요." slug="fund-plan" />
           <RelatedPosts k="fund-plan" />
         </div>
       </main>

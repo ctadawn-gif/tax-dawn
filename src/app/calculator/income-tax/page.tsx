@@ -62,11 +62,11 @@ function Counter({
         {sub && <span className="text-xs font-normal text-slate-400 block mt-0.5">{sub}</span>}
       </label>
       <div className="flex items-center gap-3">
-        <button onClick={() => onChange(Math.max(0, value - 1))} className="w-8 h-8 rounded-lg bg-white border border-ui-border flex items-center justify-center text-text-secondary hover:text-brand-blue hover:border-brand-blue transition-colors shadow-sm">
+        <button onClick={() => onChange(Math.max(0, value - 1))} className="w-10 h-10 md:w-8 md:h-8 rounded-lg bg-white border border-ui-border flex items-center justify-center text-text-secondary hover:text-brand-blue hover:border-brand-blue transition-colors shadow-sm">
           <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2"><line x1="5" y1="12" x2="19" y2="12" /></svg>
         </button>
         <span className="font-bold text-text-primary w-4 text-center">{value}</span>
-        <button onClick={() => onChange(value + 1)} className="w-8 h-8 rounded-lg bg-white border border-ui-border flex items-center justify-center text-text-secondary hover:text-brand-blue hover:border-brand-blue transition-colors shadow-sm">
+        <button onClick={() => onChange(value + 1)} className="w-10 h-10 md:w-8 md:h-8 rounded-lg bg-white border border-ui-border flex items-center justify-center text-text-secondary hover:text-brand-blue hover:border-brand-blue transition-colors shadow-sm">
           <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2"><line x1="12" y1="5" x2="12" y2="19" /><line x1="5" y1="12" x2="19" y2="12" /></svg>
         </button>
       </div>
@@ -138,7 +138,7 @@ function IndustrySearch({
             onChange={(e) => { setQuery(e.target.value); setOpen(true); setShowAll(false); }}
             onFocus={() => setOpen(true)}
             placeholder="예: 940909, 프로그래머, 커피숍..."
-            className="w-full pl-4 pr-4 py-3.5 bg-ui-surface border border-ui-border rounded-xl focus:bg-white focus:outline-none focus:border-brand-blue focus:ring-1 focus:ring-brand-blue transition-all text-[15px] text-text-primary"
+            className="w-full pl-4 pr-4 py-3.5 bg-ui-surface border border-ui-border rounded-xl focus:bg-white focus:outline-none focus:border-brand-blue focus:ring-1 focus:ring-brand-blue transition-all text-[16px] md:text-[15px] text-text-primary"
           />
           {!query.trim() && open && (
             <button
@@ -261,7 +261,7 @@ export default function IncomeTaxCalculator() {
 
 
 
-      <section className="relative pt-12 pb-32 px-6 overflow-hidden">
+      <section className="relative pt-6 md:pt-12 pb-32 px-4 md:px-6 overflow-hidden">
         <div className="max-w-[1200px] w-full mx-auto relative z-10">
 
           <CalculatorShareBar
@@ -271,7 +271,7 @@ export default function IncomeTaxCalculator() {
           />
 
           {/* 소득 유형 선택 */}
-          <div className="no-print bg-white rounded-2xl p-4 md:px-8 md:py-5 border border-ui-border shadow-sm flex justify-center items-center mb-12">
+          <div className="no-print bg-white rounded-2xl p-4 md:px-8 md:py-5 border border-ui-border shadow-sm flex justify-center items-center mb-5 md:mb-12">
             <div className="flex bg-slate-100 p-1 rounded-lg w-full md:w-[600px]">
               {incomeTypes.map((t) => (
                 <button key={t.k} onClick={() => setIncomeType(t.k)} className={`flex-1 px-4 py-2.5 rounded-md text-[15px] transition-all ${incomeType === t.k ? "bg-white shadow-sm font-bold text-brand-blue" : "font-medium text-text-secondary hover:text-text-primary"}`}>
@@ -285,7 +285,7 @@ export default function IncomeTaxCalculator() {
           <div className="no-print grid grid-cols-1 lg:grid-cols-2 gap-6 mb-8">
             {/* 사업/프리랜서 소득 */}
             {showBusiness && (
-              <div className="bg-white rounded-2xl p-8 border border-ui-border flex flex-col">
+              <div className="bg-white rounded-2xl p-5 md:p-8 border border-ui-border flex flex-col">
                 <div className="flex items-center gap-3 mb-8">
                   <h3 className="text-xl font-bold text-text-primary">사업/프리랜서 소득</h3>
                 </div>
@@ -294,7 +294,7 @@ export default function IncomeTaxCalculator() {
                   <div>
                     <label className="block text-[14px] font-bold text-text-secondary mb-2">총수입금액 <span className="text-xs font-normal text-slate-400">(연간, 원 단위)</span></label>
                     <div className="relative">
-                      <input type="text" inputMode="numeric" value={formatNumberInput(businessRevenue)} onChange={(e) => setBusinessRevenue(parseNumberInput(e.target.value))} placeholder="예: 50,000,000" className="w-full pl-4 pr-12 py-3.5 bg-ui-surface border border-ui-border rounded-xl focus:bg-white focus:outline-none focus:border-brand-blue focus:ring-1 focus:ring-brand-blue transition-all text-right font-bold text-text-primary text-[15px]" />
+                      <input type="text" inputMode="numeric" value={formatNumberInput(businessRevenue)} onChange={(e) => setBusinessRevenue(parseNumberInput(e.target.value))} placeholder="예: 50,000,000" className="w-full pl-4 pr-12 py-3.5 bg-ui-surface border border-ui-border rounded-xl focus:bg-white focus:outline-none focus:border-brand-blue focus:ring-1 focus:ring-brand-blue transition-all text-right font-bold text-text-primary text-[16px] md:text-[15px]" />
                       <span className="absolute right-4 top-3.5 text-text-secondary text-sm font-medium">원</span>
                     </div>
                     {n(businessRevenue) > 0 && (
@@ -319,7 +319,7 @@ export default function IncomeTaxCalculator() {
                     <div>
                       <label className="block text-[14px] font-bold text-text-secondary mb-2">경비율 직접 입력 <span className="text-xs font-normal text-slate-400">(업종 미선택 시)</span></label>
                       <div className="relative">
-                        <input type="number" inputMode="numeric" value={manualExpenseRate} onChange={(e) => setManualExpenseRate(e.target.value === "" ? "" : Number(e.target.value))} placeholder="64.1" className="w-full pl-4 pr-12 py-3.5 bg-ui-surface border border-ui-border rounded-xl focus:bg-white focus:outline-none focus:border-brand-blue focus:ring-1 focus:ring-brand-blue transition-all text-right font-bold text-text-primary text-[15px]" />
+                        <input type="number" inputMode="numeric" value={manualExpenseRate} onChange={(e) => setManualExpenseRate(e.target.value === "" ? "" : Number(e.target.value))} placeholder="64.1" className="w-full pl-4 pr-12 py-3.5 bg-ui-surface border border-ui-border rounded-xl focus:bg-white focus:outline-none focus:border-brand-blue focus:ring-1 focus:ring-brand-blue transition-all text-right font-bold text-text-primary text-[16px] md:text-[15px]" />
                         <span className="absolute right-4 top-3.5 text-text-secondary text-sm font-medium">%</span>
                       </div>
                     </div>
@@ -340,7 +340,7 @@ export default function IncomeTaxCalculator() {
                     <div>
                       <label className="block text-[14px] font-bold text-text-secondary mb-2">필요경비 <span className="text-xs font-normal text-slate-400">(직접 입력, 원 단위)</span></label>
                       <div className="relative">
-                        <input type="text" inputMode="numeric" value={formatNumberInput(bookExpense)} onChange={(e) => setBookExpense(parseNumberInput(e.target.value))} placeholder="예: 30,000,000" className="w-full pl-4 pr-12 py-3.5 bg-ui-surface border border-ui-border rounded-xl focus:bg-white focus:outline-none focus:border-brand-blue focus:ring-1 focus:ring-brand-blue transition-all text-right font-bold text-text-primary text-[15px]" />
+                        <input type="text" inputMode="numeric" value={formatNumberInput(bookExpense)} onChange={(e) => setBookExpense(parseNumberInput(e.target.value))} placeholder="예: 30,000,000" className="w-full pl-4 pr-12 py-3.5 bg-ui-surface border border-ui-border rounded-xl focus:bg-white focus:outline-none focus:border-brand-blue focus:ring-1 focus:ring-brand-blue transition-all text-right font-bold text-text-primary text-[16px] md:text-[15px]" />
                         <span className="absolute right-4 top-3.5 text-text-secondary text-sm font-medium">원</span>
                       </div>
                       {n(bookExpense) > 0 && (
@@ -351,7 +351,7 @@ export default function IncomeTaxCalculator() {
 
                   <div className="flex items-center justify-between p-4 bg-ui-surface rounded-xl">
                     <span className="text-[14px] font-bold text-text-secondary">3.3% 원천징수 대상</span>
-                    <button onClick={() => setHasWithholding(!hasWithholding)} className={`relative inline-block w-12 h-6 rounded-full cursor-pointer transition-colors duration-200 ${hasWithholding ? "bg-brand-blue" : "bg-slate-200"}`}>
+                    <button onClick={() => setHasWithholding(!hasWithholding)} className={`relative inline-block w-12 h-6 rounded-full before:absolute before:-inset-3 cursor-pointer transition-colors duration-200 ${hasWithholding ? "bg-brand-blue" : "bg-slate-200"}`}>
                       <div className={`absolute w-5 h-5 rounded-full bg-white top-[2px] shadow transition-all duration-200 ${hasWithholding ? "left-[26px]" : "left-[2px]"}`} />
                     </button>
                   </div>
@@ -365,7 +365,7 @@ export default function IncomeTaxCalculator() {
                       </div>
                       <label className="block text-[14px] font-bold text-text-secondary mb-2">총급여액 <span className="text-xs font-normal text-slate-400">(연간, 원 단위)</span></label>
                       <div className="relative">
-                        <input type="text" inputMode="numeric" value={formatNumberInput(salaryRevenue)} onChange={(e) => setSalaryRevenue(parseNumberInput(e.target.value))} placeholder="예: 50,000,000" className="w-full pl-4 pr-12 py-3.5 bg-ui-surface border border-ui-border rounded-xl focus:bg-white focus:outline-none focus:border-brand-blue focus:ring-1 focus:ring-brand-blue transition-all text-right font-bold text-text-primary text-[15px]" />
+                        <input type="text" inputMode="numeric" value={formatNumberInput(salaryRevenue)} onChange={(e) => setSalaryRevenue(parseNumberInput(e.target.value))} placeholder="예: 50,000,000" className="w-full pl-4 pr-12 py-3.5 bg-ui-surface border border-ui-border rounded-xl focus:bg-white focus:outline-none focus:border-brand-blue focus:ring-1 focus:ring-brand-blue transition-all text-right font-bold text-text-primary text-[16px] md:text-[15px]" />
                         <span className="absolute right-4 top-3.5 text-text-secondary text-sm font-medium">원</span>
                       </div>
                       {n(salaryRevenue) > 0 && (
@@ -379,14 +379,14 @@ export default function IncomeTaxCalculator() {
 
             {/* 근로소득 (단독일 때만) */}
             {incomeType === "salary" && (
-              <div className="bg-white rounded-2xl p-8 border border-ui-border flex flex-col">
+              <div className="bg-white rounded-2xl p-5 md:p-8 border border-ui-border flex flex-col">
                 <div className="flex items-center gap-3 mb-8">
                   <h3 className="text-xl font-bold text-text-primary">근로소득</h3>
                 </div>
                 <div>
                   <label className="block text-[14px] font-bold text-text-secondary mb-2">총급여액 <span className="text-xs font-normal text-slate-400">(연간, 원 단위)</span></label>
                   <div className="relative">
-                    <input type="text" inputMode="numeric" value={formatNumberInput(salaryRevenue)} onChange={(e) => setSalaryRevenue(parseNumberInput(e.target.value))} placeholder="예: 50,000,000" className="w-full pl-4 pr-12 py-3.5 bg-ui-surface border border-ui-border rounded-xl focus:bg-white focus:outline-none focus:border-brand-blue focus:ring-1 focus:ring-brand-blue transition-all text-right font-bold text-text-primary text-[15px]" />
+                    <input type="text" inputMode="numeric" value={formatNumberInput(salaryRevenue)} onChange={(e) => setSalaryRevenue(parseNumberInput(e.target.value))} placeholder="예: 50,000,000" className="w-full pl-4 pr-12 py-3.5 bg-ui-surface border border-ui-border rounded-xl focus:bg-white focus:outline-none focus:border-brand-blue focus:ring-1 focus:ring-brand-blue transition-all text-right font-bold text-text-primary text-[16px] md:text-[15px]" />
                     <span className="absolute right-4 top-3.5 text-text-secondary text-sm font-medium">원</span>
                   </div>
                   {n(salaryRevenue) > 0 && (
@@ -397,7 +397,7 @@ export default function IncomeTaxCalculator() {
             )}
 
             {/* 인적공제 */}
-            <div className="bg-white rounded-2xl p-8 border border-ui-border flex flex-col">
+            <div className="bg-white rounded-2xl p-5 md:p-8 border border-ui-border flex flex-col">
               <div className="flex items-center gap-3 mb-8">
                 <h3 className="text-xl font-bold text-text-primary">공제 항목</h3>
               </div>
@@ -406,7 +406,7 @@ export default function IncomeTaxCalculator() {
                 <div className="p-4 bg-ui-surface rounded-xl">
                   <div className="flex items-center justify-between">
                     <span className="text-[14px] font-bold text-text-secondary">배우자 공제</span>
-                    <button onClick={() => setHasSpouse(!hasSpouse)} className={`relative inline-block w-12 h-6 rounded-full cursor-pointer transition-colors duration-200 ${hasSpouse ? "bg-brand-blue" : "bg-slate-200"}`}>
+                    <button onClick={() => setHasSpouse(!hasSpouse)} className={`relative inline-block w-12 h-6 rounded-full before:absolute before:-inset-3 cursor-pointer transition-colors duration-200 ${hasSpouse ? "bg-brand-blue" : "bg-slate-200"}`}>
                       <div className={`absolute w-5 h-5 rounded-full bg-white top-[2px] shadow transition-all duration-200 ${hasSpouse ? "left-[26px]" : "left-[2px]"}`} />
                     </button>
                   </div>
@@ -419,7 +419,7 @@ export default function IncomeTaxCalculator() {
                 <div className="pt-2">
                   <label className="block text-[14px] font-bold text-text-secondary mb-2">국민연금·건강보험료 <span className="text-xs font-normal text-slate-400">(연간, 원 단위)</span></label>
                   <div className="relative">
-                    <input type="text" inputMode="numeric" value={formatNumberInput(socialInsurance)} onChange={(e) => setSocialInsurance(parseNumberInput(e.target.value))} placeholder="예: 3,000,000" className="w-full pl-4 pr-12 py-3.5 bg-ui-surface border border-ui-border rounded-xl focus:bg-white focus:outline-none focus:border-brand-blue focus:ring-1 focus:ring-brand-blue transition-all text-right font-bold text-text-primary text-[15px]" />
+                    <input type="text" inputMode="numeric" value={formatNumberInput(socialInsurance)} onChange={(e) => setSocialInsurance(parseNumberInput(e.target.value))} placeholder="예: 3,000,000" className="w-full pl-4 pr-12 py-3.5 bg-ui-surface border border-ui-border rounded-xl focus:bg-white focus:outline-none focus:border-brand-blue focus:ring-1 focus:ring-brand-blue transition-all text-right font-bold text-text-primary text-[16px] md:text-[15px]" />
                     <span className="absolute right-4 top-3.5 text-text-secondary text-sm font-medium">원</span>
                   </div>
                   {n(socialInsurance) > 0 && (
@@ -431,7 +431,7 @@ export default function IncomeTaxCalculator() {
                   <div className="pt-2">
                     <label className="block text-[14px] font-bold text-text-secondary mb-2">기납부세액 <span className="text-xs font-normal text-slate-400">(원 단위)</span></label>
                     <div className="relative">
-                      <input type="text" inputMode="numeric" value={formatNumberInput(prepaidTax)} onChange={(e) => setPrepaidTax(parseNumberInput(e.target.value))} placeholder="예: 1,000,000" className="w-full pl-4 pr-12 py-3.5 bg-ui-surface border border-ui-border rounded-xl focus:bg-white focus:outline-none focus:border-brand-blue focus:ring-1 focus:ring-brand-blue transition-all text-right font-bold text-text-primary text-[15px]" />
+                      <input type="text" inputMode="numeric" value={formatNumberInput(prepaidTax)} onChange={(e) => setPrepaidTax(parseNumberInput(e.target.value))} placeholder="예: 1,000,000" className="w-full pl-4 pr-12 py-3.5 bg-ui-surface border border-ui-border rounded-xl focus:bg-white focus:outline-none focus:border-brand-blue focus:ring-1 focus:ring-brand-blue transition-all text-right font-bold text-text-primary text-[16px] md:text-[15px]" />
                       <span className="absolute right-4 top-3.5 text-text-secondary text-sm font-medium">원</span>
                     </div>
                     {n(prepaidTax) > 0 && (
@@ -550,8 +550,8 @@ export default function IncomeTaxCalculator() {
                 </div>
                 <div className="lg:col-span-2 bg-gradient-to-br from-brand-navy to-[#0f172a] rounded-2xl p-6 md:p-8 text-white relative overflow-hidden print-flatten-bg">
                   <div className="relative z-10">
-                    <span className="text-blue-200 text-[15px] font-bold mb-2 block">총 납부세액 (소득세 + 지방소득세)</span>
-                    <div className="text-3xl md:text-4xl font-semibold tracking-tight break-keep">{formatKoreanMoney(result.totalTax * TO_MAN)}</div>
+                    <span className="text-blue-200 text-[15px] font-bold mb-2 block" data-mresult-label>총 납부세액 (소득세 + 지방소득세)</span>
+                    <div data-mresult-value className="text-3xl md:text-4xl font-semibold tracking-tight break-keep">{formatKoreanMoney(result.totalTax * TO_MAN)}</div>
                     <div className="text-[13px] text-blue-200 mt-1.5">{fmt(result.totalTax * TO_MAN)} 원</div>
                   </div>
                 </div>
@@ -653,10 +653,15 @@ export default function IncomeTaxCalculator() {
             </ul>
           </div>
 
+          <CalculatorShareBar placement="bottom"
+            title="종합소득세 계산기"
+            description="프리랜서·개인사업자 종합소득세, 업종별 경비율까지 자동 반영해 3분이면 확인."
+            slug="income-tax"
+          />
           <RelatedPosts k="income-tax" />
 
           {/* CTA */}
-          <div className="bg-white rounded-2xl p-8 border border-ui-border shadow-sm text-center">
+          <div className="bg-white rounded-2xl p-5 md:p-8 border border-ui-border shadow-sm text-center">
             <p className="text-[15px] text-text-secondary mb-6">계산기로 간단하게 확인해보셨다면, 정확한 절세 방법은 세무사와 상담하세요.</p>
             <div className="flex flex-col sm:flex-row gap-3 justify-center max-w-[480px] mx-auto">
               <ConsultButton source="종합소득세 계산기" topic="종합소득세" href="/income-tax#inquiry-form" lines={consultLines} className="flex-1 px-6 py-3.5 bg-brand-blue text-white rounded-xl text-[14px] font-bold hover:bg-blue-700 transition-colors text-center no-underline">상담 신청하기</ConsultButton>

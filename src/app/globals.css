@@ -179,3 +179,9 @@ body {
   .dawn-veil { display: none; }
   .dawn-line { animation: none; opacity: 1; }
 }
+
+/* 휴대폰에서 계산기 결과 줄이 화면 아래에 떠 있는 동안, 떠 있는 단추를 그 위로 올린다. */
+@media (max-width: 767px) {
+  html[data-mbar] .float-talk { bottom: 5.5rem; }
+  html[data-mbar] .float-top { bottom: 10rem; }
+}

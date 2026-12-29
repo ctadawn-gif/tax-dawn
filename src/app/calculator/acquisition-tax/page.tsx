@@ -87,7 +87,7 @@ export default function AcquisitionTaxCalculator() {
 
 
 
-      <section className="relative pt-12 pb-32 px-6 overflow-hidden">
+      <section className="relative pt-6 md:pt-12 pb-32 px-4 md:px-6 overflow-hidden">
         <div className="max-w-[1000px] w-full mx-auto relative z-10">
 
           <CalculatorShareBar
@@ -98,7 +98,7 @@ export default function AcquisitionTaxCalculator() {
 
           {/* 입력 */}
           <div className="no-print max-w-[700px] mx-auto mb-12">
-            <div className="bg-white rounded-2xl p-8 border border-ui-border">
+            <div className="bg-white rounded-2xl p-5 md:p-8 border border-ui-border">
               <div className="flex items-center gap-3 mb-8">
                 <h3 className="text-xl font-bold text-text-primary">취득 정보 입력</h3>
               </div>
@@ -163,7 +163,7 @@ export default function AcquisitionTaxCalculator() {
                           <span className="text-[15px] font-bold text-text-primary">조정대상지역 여부</span>
                           <span className="text-[12px] text-text-secondary">취득하는 주택이 조정대상지역에 있는 경우</span>
                         </div>
-                        <button onClick={() => setIsAdjusted(!isAdjusted)} className={`relative inline-block w-11 h-6 rounded-full cursor-pointer transition-colors duration-200 ${isAdjusted ? "bg-brand-blue" : "bg-slate-300"}`}>
+                        <button onClick={() => setIsAdjusted(!isAdjusted)} className={`relative inline-block w-11 h-6 rounded-full before:absolute before:-inset-3 cursor-pointer transition-colors duration-200 ${isAdjusted ? "bg-brand-blue" : "bg-slate-300"}`}>
                           <div className={`absolute w-5 h-5 rounded-full bg-white top-[2px] shadow transition-all duration-200 ${isAdjusted ? "left-[22px]" : "left-[2px]"}`} />
                         </button>
                       </label>
@@ -176,7 +176,7 @@ export default function AcquisitionTaxCalculator() {
                           <span className="text-[15px] font-bold text-text-primary">전용면적 85㎡ 초과</span>
                           <span className="text-[12px] text-text-secondary">농어촌특별세 부과 대상</span>
                         </div>
-                        <button onClick={() => setAreaOver85(!areaOver85)} className={`relative inline-block w-11 h-6 rounded-full cursor-pointer transition-colors duration-200 ${areaOver85 ? "bg-brand-blue" : "bg-slate-300"}`}>
+                        <button onClick={() => setAreaOver85(!areaOver85)} className={`relative inline-block w-11 h-6 rounded-full before:absolute before:-inset-3 cursor-pointer transition-colors duration-200 ${areaOver85 ? "bg-brand-blue" : "bg-slate-300"}`}>
                           <div className={`absolute w-5 h-5 rounded-full bg-white top-[2px] shadow transition-all duration-200 ${areaOver85 ? "left-[22px]" : "left-[2px]"}`} />
                         </button>
                       </label>
@@ -190,7 +190,7 @@ export default function AcquisitionTaxCalculator() {
                             <span className="text-[15px] font-bold text-text-primary">생애최초 주택 구입</span>
                             <span className="text-[12px] text-text-secondary">취득가액 12억원 이하, 최대 200만원 감면</span>
                           </div>
-                          <button onClick={() => setIsFirstHome(!isFirstHome)} className={`relative inline-block w-11 h-6 rounded-full cursor-pointer transition-colors duration-200 ${isFirstHome ? "bg-brand-blue" : "bg-slate-300"}`}>
+                          <button onClick={() => setIsFirstHome(!isFirstHome)} className={`relative inline-block w-11 h-6 rounded-full before:absolute before:-inset-3 cursor-pointer transition-colors duration-200 ${isFirstHome ? "bg-brand-blue" : "bg-slate-300"}`}>
                             <div className={`absolute w-5 h-5 rounded-full bg-white top-[2px] shadow transition-all duration-200 ${isFirstHome ? "left-[22px]" : "left-[2px]"}`} />
                           </button>
                         </label>
@@ -209,7 +209,7 @@ export default function AcquisitionTaxCalculator() {
                           <span className="text-[15px] font-bold text-text-primary">전용면적 85㎡ 초과</span>
                           <span className="text-[12px] text-text-secondary">농어촌특별세 0.2% (중과 시 1.0%)</span>
                         </div>
-                        <button onClick={() => setAreaOver85(!areaOver85)} className={`relative inline-block w-11 h-6 rounded-full cursor-pointer transition-colors duration-200 shrink-0 ml-3 ${areaOver85 ? "bg-brand-blue" : "bg-slate-300"}`}>
+                        <button onClick={() => setAreaOver85(!areaOver85)} className={`relative inline-block w-11 h-6 rounded-full before:absolute before:-inset-3 cursor-pointer transition-colors duration-200 shrink-0 ml-3 ${areaOver85 ? "bg-brand-blue" : "bg-slate-300"}`}>
                           <div className={`absolute w-5 h-5 rounded-full bg-white top-[2px] shadow transition-all duration-200 ${areaOver85 ? "left-[22px]" : "left-[2px]"}`} />
                         </button>
                       </label>
@@ -221,7 +221,7 @@ export default function AcquisitionTaxCalculator() {
                           <span className="text-[15px] font-bold text-text-primary">조정대상지역 주택</span>
                           <span className="text-[12px] text-text-secondary">증여 중과 판단 (지방세법 §13의2②)</span>
                         </div>
-                        <button onClick={() => setIsAdjusted(!isAdjusted)} className={`relative inline-block w-11 h-6 rounded-full cursor-pointer transition-colors duration-200 shrink-0 ml-3 ${isAdjusted ? "bg-brand-blue" : "bg-slate-300"}`}>
+                        <button onClick={() => setIsAdjusted(!isAdjusted)} className={`relative inline-block w-11 h-6 rounded-full before:absolute before:-inset-3 cursor-pointer transition-colors duration-200 shrink-0 ml-3 ${isAdjusted ? "bg-brand-blue" : "bg-slate-300"}`}>
                           <div className={`absolute w-5 h-5 rounded-full bg-white top-[2px] shadow transition-all duration-200 ${isAdjusted ? "left-[22px]" : "left-[2px]"}`} />
                         </button>
                       </label>
@@ -233,7 +233,7 @@ export default function AcquisitionTaxCalculator() {
                           <span className="text-[15px] font-bold text-text-primary">공시가격(시가표준액) 3억 원 이상</span>
                           <span className="text-[12px] text-text-secondary">조정대상지역 + 3억 이상이면 12% 중과</span>
                         </div>
-                        <button onClick={() => setStandardPriceOver3(!standardPriceOver3)} className={`relative inline-block w-11 h-6 rounded-full cursor-pointer transition-colors duration-200 shrink-0 ml-3 ${standardPriceOver3 ? "bg-brand-blue" : "bg-slate-300"}`}>
+                        <button onClick={() => setStandardPriceOver3(!standardPriceOver3)} className={`relative inline-block w-11 h-6 rounded-full before:absolute before:-inset-3 cursor-pointer transition-colors duration-200 shrink-0 ml-3 ${standardPriceOver3 ? "bg-brand-blue" : "bg-slate-300"}`}>
                           <div className={`absolute w-5 h-5 rounded-full bg-white top-[2px] shadow transition-all duration-200 ${standardPriceOver3 ? "left-[22px]" : "left-[2px]"}`} />
                         </button>
                       </label>
@@ -245,7 +245,7 @@ export default function AcquisitionTaxCalculator() {
                           <span className="text-[15px] font-bold text-text-primary">1세대 1주택자가 배우자·자녀 등에게 증여</span>
                           <span className="text-[12px] text-text-secondary">중과 제외 → 3.5% (§13의2② 단서)</span>
                         </div>
-                        <button onClick={() => setDonorSingleHome(!donorSingleHome)} className={`relative inline-block w-11 h-6 rounded-full cursor-pointer transition-colors duration-200 shrink-0 ml-3 ${donorSingleHome ? "bg-brand-blue" : "bg-slate-300"}`}>
+                        <button onClick={() => setDonorSingleHome(!donorSingleHome)} className={`relative inline-block w-11 h-6 rounded-full before:absolute before:-inset-3 cursor-pointer transition-colors duration-200 shrink-0 ml-3 ${donorSingleHome ? "bg-brand-blue" : "bg-slate-300"}`}>
                           <div className={`absolute w-5 h-5 rounded-full bg-white top-[2px] shadow transition-all duration-200 ${donorSingleHome ? "left-[22px]" : "left-[2px]"}`} />
                         </button>
                       </label>
@@ -330,9 +330,9 @@ export default function AcquisitionTaxCalculator() {
 
                 <div className="bg-gradient-to-br from-brand-navy to-[#0f172a] rounded-2xl p-6 text-white relative overflow-hidden flex flex-col justify-between">
                   <div className="relative z-10 mb-2">
-                    <span className="text-blue-200 text-sm font-bold">총 납부 예상액</span>
+                    <span className="text-blue-200 text-sm font-bold" data-mresult-label>총 납부 예상액</span>
                   </div>
-                  <div className="flex flex-wrap items-baseline gap-x-1.5 relative z-10">
+                  <div data-mresult-value className="flex flex-wrap items-baseline gap-x-1.5 relative z-10">
                     <span className="text-3xl font-semibold tracking-tight">{fmtWon(result.totalTax)}</span>
                     <span className="text-base text-blue-100 font-bold">원</span>
                   </div>
@@ -373,10 +373,15 @@ export default function AcquisitionTaxCalculator() {
             </ul>
           </div>
 
+          <CalculatorShareBar placement="bottom"
+            title="취득세 계산기"
+            description="주택·토지·상가 취득세, 다주택 중과와 생애최초 감면까지 한 번에 계산."
+            slug="acquisition-tax"
+          />
           <RelatedPosts k="acquisition-tax" />
 
           {/* CTA */}
-          <div className="bg-white rounded-2xl p-8 border border-ui-border shadow-sm text-center">
+          <div className="bg-white rounded-2xl p-5 md:p-8 border border-ui-border shadow-sm text-center">
             <p className="text-[15px] text-text-secondary mb-6">취득세 관련 궁금한 점이 있으시면 편하게 연락주세요.</p>
             <div className="flex flex-col sm:flex-row gap-3 justify-center max-w-[480px] mx-auto">
               <ConsultButton source="취득세 계산기" topic="취득세·보유세" lines={consultLines} className="flex-1 px-6 py-3.5 bg-brand-blue text-white rounded-xl text-[14px] font-bold hover:bg-blue-700 transition-colors text-center no-underline">상담 신청하기</ConsultButton>

@@ -26,11 +26,11 @@ function Counter({ label, sub, value, onChange }: { label: string; sub?: string;
         {sub && <span className="text-xs font-normal text-slate-400 block mt-0.5">{sub}</span>}
       </label>
       <div className="flex items-center gap-3">
-        <button onClick={() => onChange(Math.max(0, value - 1))} className="w-8 h-8 rounded-lg bg-white border border-ui-border flex items-center justify-center text-text-secondary hover:text-brand-blue hover:border-brand-blue transition-colors shadow-sm">
+        <button onClick={() => onChange(Math.max(0, value - 1))} className="w-10 h-10 md:w-8 md:h-8 rounded-lg bg-white border border-ui-border flex items-center justify-center text-text-secondary hover:text-brand-blue hover:border-brand-blue transition-colors shadow-sm">
           <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2"><line x1="5" y1="12" x2="19" y2="12" /></svg>
         </button>
         <span className="font-bold text-text-primary w-4 text-center">{value}</span>
-        <button onClick={() => onChange(value + 1)} className="w-8 h-8 rounded-lg bg-white border border-ui-border flex items-center justify-center text-text-secondary hover:text-brand-blue hover:border-brand-blue transition-colors shadow-sm">
+        <button onClick={() => onChange(value + 1)} className="w-10 h-10 md:w-8 md:h-8 rounded-lg bg-white border border-ui-border flex items-center justify-center text-text-secondary hover:text-brand-blue hover:border-brand-blue transition-colors shadow-sm">
           <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2"><line x1="12" y1="5" x2="12" y2="19" /><line x1="5" y1="12" x2="19" y2="12" /></svg>
         </button>
       </div>
@@ -267,7 +267,7 @@ export default function InheritGiftCalculator() {
 
 
 
-      <section className="relative pt-12 pb-32 px-6 overflow-hidden">
+      <section className="relative pt-6 md:pt-12 pb-32 px-4 md:px-6 overflow-hidden">
         <div className="max-w-[1200px] w-full mx-auto relative z-10">
 
           <CalculatorShareBar
@@ -277,7 +277,7 @@ export default function InheritGiftCalculator() {
           />
 
           {/* 탭 */}
-          <div className="no-print bg-white rounded-2xl p-4 md:px-8 md:py-5 border border-ui-border shadow-sm flex justify-center items-center mb-12">
+          <div className="no-print bg-white rounded-2xl p-4 md:px-8 md:py-5 border border-ui-border shadow-sm flex justify-center items-center mb-5 md:mb-12">
             <div className="flex bg-slate-100 p-1 rounded-lg w-full md:w-[400px]">
               {(["inheritance", "gift"] as Tab[]).map((t) => (
                 <button key={t} onClick={() => setTab(t)} className={`flex-1 px-4 py-2.5 rounded-md text-[15px] transition-all ${tab === t ? "bg-white shadow-sm font-bold text-brand-blue" : "font-medium text-text-secondary hover:text-text-primary"}`}>
@@ -292,7 +292,7 @@ export default function InheritGiftCalculator() {
             <>
               <div className="no-print grid grid-cols-1 lg:grid-cols-2 gap-6 mb-8">
                 {/* 상속재산 카드 */}
-                <div className="bg-white rounded-2xl p-8 border border-ui-border flex flex-col">
+                <div className="bg-white rounded-2xl p-5 md:p-8 border border-ui-border flex flex-col">
                   <div className="flex items-center gap-3 mb-8">
                     <h3 className="text-xl font-bold text-text-primary">상속재산</h3>
                   </div>
@@ -329,7 +329,7 @@ export default function InheritGiftCalculator() {
                     </div>
                     <div className="flex items-center justify-between p-4 bg-ui-surface rounded-xl">
                       <span className="text-[14px] font-bold text-text-secondary">배우자 유무</span>
-                      <button onClick={() => setInhSpouse(!inhSpouse)} className={`relative inline-block w-12 h-6 rounded-full cursor-pointer transition-colors duration-200 ${inhSpouse ? "bg-brand-blue" : "bg-slate-200"}`}>
+                      <button onClick={() => setInhSpouse(!inhSpouse)} className={`relative inline-block w-12 h-6 rounded-full before:absolute before:-inset-3 cursor-pointer transition-colors duration-200 ${inhSpouse ? "bg-brand-blue" : "bg-slate-200"}`}>
                         <div className={`absolute w-5 h-5 rounded-full bg-white top-[2px] shadow transition-all duration-200 ${inhSpouse ? "left-[26px]" : "left-[2px]"}`} />
                       </button>
                     </div>
@@ -368,7 +368,7 @@ export default function InheritGiftCalculator() {
                 </div>
 
                 {/* 추가 공제 카드 */}
-                <div className="bg-white rounded-2xl p-8 border border-ui-border flex flex-col">
+                <div className="bg-white rounded-2xl p-5 md:p-8 border border-ui-border flex flex-col">
                   <div className="flex items-center gap-3 mb-8">
                     <h3 className="text-xl font-bold text-text-primary">추가 공제</h3>
                   </div>
@@ -395,7 +395,7 @@ export default function InheritGiftCalculator() {
                         <span className="text-[14px] font-bold text-text-secondary">세대생략 상속</span>
                         <span className="text-[12px] text-slate-400 mt-0.5">자녀를 건너뛰고 손자녀에게 상속 (30% 할증)</span>
                       </div>
-                      <button onClick={() => setInhGenSkip(!inhGenSkip)} className={`relative inline-block w-12 h-6 rounded-full cursor-pointer transition-colors duration-200 shrink-0 ml-4 ${inhGenSkip ? "bg-brand-blue" : "bg-slate-200"}`}>
+                      <button onClick={() => setInhGenSkip(!inhGenSkip)} className={`relative inline-block w-12 h-6 rounded-full before:absolute before:-inset-3 cursor-pointer transition-colors duration-200 shrink-0 ml-4 ${inhGenSkip ? "bg-brand-blue" : "bg-slate-200"}`}>
                         <div className={`absolute w-5 h-5 rounded-full bg-white top-[2px] shadow transition-all duration-200 ${inhGenSkip ? "left-[26px]" : "left-[2px]"}`} />
                       </button>
                     </div>
@@ -445,8 +445,8 @@ export default function InheritGiftCalculator() {
                     </div>
                     <div className="lg:col-span-2 bg-gradient-to-br from-brand-navy to-[#0f172a] rounded-2xl p-6 md:p-8 text-white relative overflow-hidden">
                       <div className="relative z-10">
-                        <span className="text-blue-200 text-[15px] font-bold mb-2 block">최종 납부세액</span>
-                        <div className="flex items-baseline gap-2"><span className="text-4xl md:text-5xl font-semibold tracking-tight">{fmt(inhResult.finalTax)}</span><span className="text-xl text-blue-100 font-medium">만원</span></div>
+                        <span className="text-blue-200 text-[15px] font-bold mb-2 block" data-mresult-label>최종 납부세액</span>
+                        <div data-mresult-value className="flex items-baseline gap-2"><span className="text-4xl md:text-5xl font-semibold tracking-tight">{fmt(inhResult.finalTax)}</span><span className="text-xl text-blue-100 font-medium">만원</span></div>
                       </div>
                     </div>
                   </div>
@@ -534,7 +534,7 @@ export default function InheritGiftCalculator() {
                           <span className="text-[14px] font-bold text-text-secondary">세대생략 증여 (할증과세)</span>
                           <span className="text-[12px] text-slate-400 mt-0.5">조부모가 손자녀에게 <Ph>직접 증여하는 경우</Ph></span>
                         </div>
-                        <button onClick={() => setGiftGenSkip(!giftGenSkip)} className={`relative inline-block w-12 h-6 rounded-full cursor-pointer transition-colors duration-200 shrink-0 ml-4 ${giftGenSkip ? "bg-brand-blue" : "bg-slate-200"}`}>
+                        <button onClick={() => setGiftGenSkip(!giftGenSkip)} className={`relative inline-block w-12 h-6 rounded-full before:absolute before:-inset-3 cursor-pointer transition-colors duration-200 shrink-0 ml-4 ${giftGenSkip ? "bg-brand-blue" : "bg-slate-200"}`}>
                           <div className={`absolute w-5 h-5 rounded-full bg-white top-[2px] shadow transition-all duration-200 ${giftGenSkip ? "left-[26px]" : "left-[2px]"}`} />
                         </button>
                       </div>
@@ -620,8 +620,8 @@ export default function InheritGiftCalculator() {
                     <ResultCard label="신고세액공제 (3%)" value={`- ${wonKo(giftResult.reportDiscount * 10000)}`} minus />
                     <div className="md:col-span-3 lg:col-span-2 bg-gradient-to-br from-brand-navy to-[#0f172a] rounded-2xl p-6 md:p-8 text-white relative overflow-hidden">
                       <div className="relative z-10">
-                        <span className="text-blue-200 text-[15px] font-bold mb-2 block">최종 납부세액</span>
-                        <div className="text-4xl md:text-5xl font-semibold tracking-tight">{wonKo(giftResult.finalTaxWon)}</div>
+                        <span className="text-blue-200 text-[15px] font-bold mb-2 block" data-mresult-label>최종 납부세액</span>
+                        <div data-mresult-value className="text-4xl md:text-5xl font-semibold tracking-tight">{wonKo(giftResult.finalTaxWon)}</div>
                         <div className="mt-1 text-[13px] text-blue-200 tabular-nums">{giftResult.finalTaxWon.toLocaleString("ko-KR")}원</div>
                       </div>
                     </div>
@@ -833,10 +833,15 @@ export default function InheritGiftCalculator() {
             </ul>
           </div>
 
+          <CalculatorShareBar placement="bottom"
+            title="상속세 · 증여세 계산기"
+            description="배우자·자녀 공제와 세대생략 할증까지 반영해 예상 세액을 바로 확인."
+            slug="inherit-gift"
+          />
           <RelatedPosts k="inherit-gift" />
 
           {/* CTA */}
-          <div className="bg-white rounded-2xl p-8 border border-ui-border shadow-sm text-center">
+          <div className="bg-white rounded-2xl p-5 md:p-8 border border-ui-border shadow-sm text-center">
             <p className="text-[15px] text-text-secondary mb-6">계산기로 간단하게 확인해보셨다면, 정확한 절세 방법은 세무사와 상담하세요.</p>
             <div className="flex flex-col sm:flex-row gap-3 justify-center max-w-[480px] mx-auto">
               <ConsultButton source={tab === "inheritance" ? "상속세 계산기" : "증여세 계산기"} topic={tab === "inheritance" ? "상속세" : "증여세"} lines={consultLines} className="flex-1 px-6 py-3.5 bg-brand-blue text-white rounded-xl text-[14px] font-bold hover:bg-blue-700 transition-colors text-center no-underline">상담 신청하기</ConsultButton>

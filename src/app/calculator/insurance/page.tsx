@@ -89,7 +89,7 @@ export default function InsuranceCalculator() {
 
 
 
-      <section className="relative pt-12 pb-32 px-6 overflow-hidden">
+      <section className="relative pt-6 md:pt-12 pb-32 px-4 md:px-6 overflow-hidden">
         <div className="max-w-[1000px] w-full mx-auto relative z-10">
 
           <CalculatorShareBar
@@ -101,7 +101,7 @@ export default function InsuranceCalculator() {
           {/* 입력 */}
           <div className="no-print grid grid-cols-1 lg:grid-cols-2 gap-6 mb-12">
             {/* 급여 정보 */}
-            <div className="bg-white rounded-2xl p-8 border border-ui-border">
+            <div className="bg-white rounded-2xl p-5 md:p-8 border border-ui-border">
               <div className="flex items-center gap-3 mb-8">
                 <h3 className="text-xl font-bold text-text-primary">급여 정보</h3>
               </div>
@@ -119,11 +119,11 @@ export default function InsuranceCalculator() {
                 <div className="pt-3 border-t border-ui-border">
                   <label className="block text-[14px] font-bold text-text-secondary mb-2">공제대상가족 수 <span className="text-xs font-normal text-slate-400">(본인+배우자+부양가족, 본인 포함)</span></label>
                   <div className="flex items-center gap-3">
-                    <button onClick={() => setDependents(Math.max(1, dependents - 1))} className="w-8 h-8 rounded-lg bg-white border border-ui-border flex items-center justify-center text-text-secondary hover:text-brand-blue hover:border-brand-blue transition-colors shadow-sm">
+                    <button onClick={() => setDependents(Math.max(1, dependents - 1))} className="w-10 h-10 md:w-8 md:h-8 rounded-lg bg-white border border-ui-border flex items-center justify-center text-text-secondary hover:text-brand-blue hover:border-brand-blue transition-colors shadow-sm">
                       <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2"><line x1="5" y1="12" x2="19" y2="12" /></svg>
                     </button>
                     <span className="font-bold text-text-primary w-6 text-center text-lg">{dependents}</span>
-                    <button onClick={() => setDependents(dependents + 1)} className="w-8 h-8 rounded-lg bg-white border border-ui-border flex items-center justify-center text-text-secondary hover:text-brand-blue hover:border-brand-blue transition-colors shadow-sm">
+                    <button onClick={() => setDependents(dependents + 1)} className="w-10 h-10 md:w-8 md:h-8 rounded-lg bg-white border border-ui-border flex items-center justify-center text-text-secondary hover:text-brand-blue hover:border-brand-blue transition-colors shadow-sm">
                       <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2"><line x1="12" y1="5" x2="12" y2="19" /><line x1="5" y1="12" x2="19" y2="12" /></svg>
                     </button>
                     <span className="text-[12px] text-text-secondary">명</span>
@@ -134,11 +134,11 @@ export default function InsuranceCalculator() {
                 <div className="pt-3 border-t border-ui-border">
                   <label className="block text-[14px] font-bold text-text-secondary mb-2">8세~20세 자녀 수 <span className="text-xs font-normal text-slate-400">(자녀세액공제, 위 가족 중 해당 인원)</span></label>
                   <div className="flex items-center gap-3">
-                    <button onClick={() => setChildrenCount(Math.max(0, childrenCount - 1))} className="w-8 h-8 rounded-lg bg-white border border-ui-border flex items-center justify-center text-text-secondary hover:text-brand-blue hover:border-brand-blue transition-colors shadow-sm">
+                    <button onClick={() => setChildrenCount(Math.max(0, childrenCount - 1))} className="w-10 h-10 md:w-8 md:h-8 rounded-lg bg-white border border-ui-border flex items-center justify-center text-text-secondary hover:text-brand-blue hover:border-brand-blue transition-colors shadow-sm">
                       <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2"><line x1="5" y1="12" x2="19" y2="12" /></svg>
                     </button>
                     <span className="font-bold text-text-primary w-6 text-center text-lg">{childrenCount}</span>
-                    <button onClick={() => setChildrenCount(Math.min(dependents - 1, childrenCount + 1))} className="w-8 h-8 rounded-lg bg-white border border-ui-border flex items-center justify-center text-text-secondary hover:text-brand-blue hover:border-brand-blue transition-colors shadow-sm">
+                    <button onClick={() => setChildrenCount(Math.min(dependents - 1, childrenCount + 1))} className="w-10 h-10 md:w-8 md:h-8 rounded-lg bg-white border border-ui-border flex items-center justify-center text-text-secondary hover:text-brand-blue hover:border-brand-blue transition-colors shadow-sm">
                       <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2"><line x1="12" y1="5" x2="12" y2="19" /><line x1="5" y1="12" x2="19" y2="12" /></svg>
                     </button>
                     <span className="text-[12px] text-text-secondary">명</span>
@@ -195,7 +195,7 @@ export default function InsuranceCalculator() {
             </div>
 
             {/* 사업장 정보 */}
-            <div className="bg-white rounded-2xl p-8 border border-ui-border">
+            <div className="bg-white rounded-2xl p-5 md:p-8 border border-ui-border">
               <div className="flex items-center gap-3 mb-8">
                 <h3 className="text-xl font-bold text-text-primary">사업장 정보</h3>
               </div>
@@ -337,8 +337,8 @@ export default function InsuranceCalculator() {
                     </div>
                     <div className="w-px h-12 bg-white/20 hidden md:block" />
                     <div className="text-center md:text-right">
-                      <span className="text-green-300 text-[13px] font-bold block mb-1">예상 실수령액</span>
-                      <div className="flex items-baseline gap-2">
+                      <span className="text-green-300 text-[13px] font-bold block mb-1" data-mresult-label>예상 실수령액</span>
+                      <div data-mresult-value className="flex items-baseline gap-2">
                         <span className="text-3xl md:text-4xl font-semibold tracking-tight text-green-300">{fmt(result.netPay)}</span>
                         <span className="text-lg text-green-200 font-bold">원</span>
                       </div>
@@ -366,10 +366,15 @@ export default function InsuranceCalculator() {
             </ul>
           </div>
 
+          <CalculatorShareBar placement="bottom"
+            title="4대보험료 계산기"
+            description="월 급여만 입력하면 국민연금·건강보험·고용·산재보험 근로자·사업주 부담분을 자동 계산."
+            slug="insurance"
+          />
           <RelatedPosts k="insurance" />
 
           {/* CTA */}
-          <div className="bg-white rounded-2xl p-8 border border-ui-border shadow-sm text-center">
+          <div className="bg-white rounded-2xl p-5 md:p-8 border border-ui-border shadow-sm text-center">
             <p className="text-[15px] text-text-secondary mb-6">4대보험 관련 궁금한 점이 있으시면 편하게 연락주세요.</p>
             <div className="flex flex-col sm:flex-row gap-3 justify-center max-w-[480px] mx-auto">
               <ConsultButton source="4대보험료 계산기" topic="기장대행" lines={consultLines} className="flex-1 px-6 py-3.5 bg-brand-blue text-white rounded-xl text-[14px] font-bold hover:bg-blue-700 transition-colors text-center no-underline">상담 신청하기</ConsultButton>

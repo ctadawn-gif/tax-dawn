@@ -111,7 +111,7 @@ function ResultCard({
 }) {
   if (!res)
     return (
-      <div className="bg-white rounded-2xl p-8 border border-ui-border flex flex-col opacity-50">
+      <div className="bg-white rounded-2xl p-5 md:p-8 border border-ui-border flex flex-col opacity-50">
         <div className="flex items-center gap-3 mb-6">
           <h3 className="text-xl font-bold text-text-primary">{title}</h3>
         </div>
@@ -124,7 +124,7 @@ function ResultCard({
   const saved = cmpD1 != null ? cmpD1 - res.d1 : 0;
 
   return (
-    <div className="bg-white rounded-2xl p-8 border border-ui-border flex flex-col">
+    <div className="bg-white rounded-2xl p-5 md:p-8 border border-ui-border flex flex-col">
       <div className="flex items-center gap-3 mb-6">
         <h3 className="text-xl font-bold text-text-primary">{title}</h3>
       </div>
@@ -246,7 +246,7 @@ export default function VehicleCalculator() {
 
 
 
-      <div className="max-w-[1200px] w-full mx-auto px-6 pt-12 pb-20 relative z-10">
+      <div className="max-w-[1200px] w-full mx-auto px-4 md:px-6 pt-6 md:pt-12 pb-20 relative z-10">
 
         <CalculatorShareBar
           title="업무용승용차 비용 계산기"
@@ -280,7 +280,7 @@ export default function VehicleCalculator() {
               <span className="text-[15px] font-semibold text-text-primary">운행일지 작성</span>
               <button
                 onClick={() => setLog(!log)}
-                className={`relative inline-block w-12 h-6 rounded-full cursor-pointer transition-colors duration-200 ${log ? "bg-brand-blue" : "bg-slate-200"}`}
+                className={`relative inline-block w-12 h-6 rounded-full before:absolute before:-inset-3 cursor-pointer transition-colors duration-200 ${log ? "bg-brand-blue" : "bg-slate-200"}`}
               >
                 <div
                   className={`absolute w-5 h-5 rounded-full bg-white top-[2px] shadow transition-all duration-200 ${log ? "left-[26px]" : "left-[2px]"}`}
@@ -308,7 +308,7 @@ export default function VehicleCalculator() {
 
         {/* 입력 카드 3열 */}
         <div className="no-print grid grid-cols-1 md:grid-cols-3 gap-6 mb-8">
-          <div className="bg-white rounded-2xl p-8 border border-ui-border">
+          <div className="bg-white rounded-2xl p-5 md:p-8 border border-ui-border">
             <div className="flex items-center gap-3 mb-8">
               <h3 className="text-xl font-bold text-text-primary">차량 매입</h3>
             </div>
@@ -318,7 +318,7 @@ export default function VehicleCalculator() {
             </div>
           </div>
 
-          <div className="bg-white rounded-2xl p-8 border border-ui-border">
+          <div className="bg-white rounded-2xl p-5 md:p-8 border border-ui-border">
             <div className="flex items-center gap-3 mb-8">
               <h3 className="text-xl font-bold text-text-primary">리스</h3>
             </div>
@@ -328,7 +328,7 @@ export default function VehicleCalculator() {
             </div>
           </div>
 
-          <div className="bg-white rounded-2xl p-8 border border-ui-border">
+          <div className="bg-white rounded-2xl p-5 md:p-8 border border-ui-border">
             <div className="flex items-center gap-3 mb-8">
               <h3 className="text-xl font-bold text-text-primary">렌트</h3>
             </div>
@@ -385,10 +385,15 @@ export default function VehicleCalculator() {
           </ul>
         </div>
 
-        <RelatedPosts k="vehicle" />
+        <CalculatorShareBar placement="bottom"
+          title="업무용승용차 비용 계산기"
+          description="매입·리스·렌트를 한눈에 비교. 운행일지 작성 여부에 따른 경비 인정 한도까지 확인."
+          slug="vehicle"
+        />
+          <RelatedPosts k="vehicle" />
 
         {/* CTA */}
-        <div className="bg-white rounded-2xl p-8 border border-ui-border shadow-sm text-center mb-8">
+        <div className="bg-white rounded-2xl p-5 md:p-8 border border-ui-border shadow-sm text-center mb-8">
           <p className="text-[15px] text-text-secondary mb-6">
             계산기로 간단하게 확인해보셨다면, 정확한 비용 처리는 세무사와 상담하세요.
           </p>
