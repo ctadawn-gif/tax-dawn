@@ -26,6 +26,7 @@ export default function sitemap(): MetadataRoute.Sitemap {
     { path: "/loan-agreement", changeFrequency: "monthly", priority: 0.6 },
     { path: "/calculator/fund-plan/notice", changeFrequency: "monthly", priority: 0.6 },
     { path: "/calculator/inherit-gift", changeFrequency: "monthly", priority: 0.5 },
+    { path: "/calculator/annuity-gift", changeFrequency: "monthly", priority: 0.5 },
     { path: "/calculator/income-tax", changeFrequency: "weekly", priority: 0.5 },
     { path: "/calculator/vat", changeFrequency: "monthly", priority: 0.5 },
     { path: "/calculator/acquisition-tax", changeFrequency: "monthly", priority: 0.5 },

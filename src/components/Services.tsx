@@ -67,7 +67,16 @@ const services = [
     shortDesc: "재산세+종부세, 개편안 연도 비교",
     href: "/calculator/holding-tax",
   },
-  // 세금 계산기가 아니라 서류 진단이라 번호와 "7종"에 넣지 않는다
+  {
+    label: "08",
+    title: "유기정기금 증여 계산기",
+    description:
+      "자녀·조카에게 매달 같은 금액을 주기로 약속했을 때의 증여재산 평가액과 예상 증여세를 계산하고, 평가명세서와 증여계약서를 바로 만듭니다.",
+    result: "평가명세서·증여계약서 인쇄",
+    shortDesc: "매달 주는 돈의 평가액과 증여세",
+    href: "/calculator/annuity-gift",
+  },
+  // 세금 계산기가 아니라 서류 진단이라 번호와 "8종"에 넣지 않는다
   {
     label: "집을 살 때",
     title: "자금조달계획서 진단",
@@ -99,7 +108,7 @@ export default function Services() {
       {/* ── Mobile ─────────────────────────── */}
       <section className="md:hidden bg-[#fbf9f4] px-5 py-14 w-full">
         <div className="mb-8">
-          <p className="text-[13px] font-medium text-text-secondary mb-3 flex items-center gap-2"><DawnMark className="text-slate-400" />무료 세금 계산기 7종</p>
+          <p className="text-[13px] font-medium text-text-secondary mb-3 flex items-center gap-2"><DawnMark className="text-slate-400" />무료 세금 계산기 8종</p>
           <h2 className={`${serif.className} text-[24px] font-medium text-slate-900 leading-[1.35] tracking-tight`}>
             검색 10번 하는 시간에,
             <br />
@@ -139,7 +148,7 @@ export default function Services() {
         <div className="max-w-[1200px] mx-auto grid grid-cols-12 gap-10 lg:gap-16">
           <div className="col-span-12 lg:col-span-4">
             <div className="lg:sticky lg:top-28">
-              <p className="text-[14px] font-medium text-text-secondary mb-4 flex items-center gap-2"><DawnMark className="text-slate-400" />무료 세금 계산기 7종</p>
+              <p className="text-[14px] font-medium text-text-secondary mb-4 flex items-center gap-2"><DawnMark className="text-slate-400" />무료 세금 계산기 8종</p>
               <h2 className={`${serif.className} text-[32px] lg:text-[34px] font-medium text-text-primary tracking-tight leading-[1.25]`}>
                 검색 10번 하는 시간에,
                 <br />

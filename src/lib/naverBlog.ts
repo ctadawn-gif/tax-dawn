@@ -84,6 +84,7 @@ export async function getBlogPosts(): Promise<BlogPost[]> {
 export const RELATED_KEYWORDS: Record<string, string[]> = {
   "income-tax": ["종합소득세", "종소세", "사업자", "절세", "경비", "프리랜서", "3.3%"],
   "inherit-gift": ["상속", "증여"],
+  "annuity-gift": ["증여", "정기금", "자녀"],
   vat: ["부가가치세", "부가세", "간이과세", "폐업"],
   "acquisition-tax": ["취득세", "자금조달", "자금출처", "아파트"],
   "holding-tax": ["보유세", "종부세", "종합부동산세", "재산세", "세제개편"],

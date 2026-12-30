@@ -22,6 +22,11 @@ const CARDS: Record<string, KakaoShareContent> = {
     lines: [{ text: "상속세 · 증여세" }, { text: "간편 계산기", accent: true }],
     tags: ["배우자·자녀 공제", "세대생략 할증"],
   },
+  "annuity-gift": {
+    badge: "매달 주는 돈의 증여 평가",
+    lines: [{ text: "유기정기금" }, { text: "증여 계산기", accent: true }],
+    tags: ["평가명세서", "증여계약서"],
+  },
   vat: {
     badge: "일반·간이과세 모두 지원",
     lines: [{ text: "부가가치세" }, { text: "계산기", accent: true }],
@@ -56,7 +61,7 @@ const CARDS: Record<string, KakaoShareContent> = {
 
 const FALLBACK: KakaoShareContent = {
   badge: "세무회계 새벽",
-  lines: [{ text: "무료 세금 계산기" }, { text: "7종", accent: true }],
+  lines: [{ text: "무료 세금 계산기" }, { text: "8종", accent: true }],
   tags: ["로그인 없이 3분", "세무사가 직접 제작"],
 };
 
