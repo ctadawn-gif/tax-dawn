@@ -1,15 +1,15 @@
 "use client";
 
-import { useMemo, useState } from "react";
+import { useMemo, useRef, useState, useSyncExternalStore } from "react";
 import ConsultButton from "@/components/ConsultButton";
 import PageHero from "@/components/PageHero";
 import CalculatorShareBar from "@/components/CalculatorShareBar";
 import RelatedPosts from "@/components/blog/RelatedPosts";
 import { formatNumberInput, parseNumberInput } from "@/lib/formatInput";
+import { docToPdf, savePdf, copyText, isInAppBrowser } from "@/lib/docToPdf";
 import {
   calculateAnnuityGift,
   maxMonthlyWithin,
-  parseDate,
   addMonths,
   filingDeadline,
   type Giver,
@@ -31,19 +31,96 @@ const labelCls = "block text-[14px] font-bold text-text-secondary mb-2";
 
 type Doc = "result" | "statement" | "contract";
 
+// 연·월·일 세 칸 날짜 입력
+type Ymd = { y: string; m: string; d: string };
+const emptyYmd: Ymd = { y: "", m: "", d: "" };
+const ymdFilled = (v: Ymd) => v.y.length === 4 && v.m !== "" && v.d !== "";
+const lastDayOf = (y: number, m: number) => new Date(y, m, 0).getDate();
+/** 실제로 있는 날짜일 때만 Date, 아니면 null */
+function ymdToDate(v: Ymd): Date | null {
+  if (!ymdFilled(v)) return null;
+  const y = Number(v.y);
+  const m = Number(v.m);
+  const d = Number(v.d);
+  if (y < 1900 || m < 1 || m > 12 || d < 1 || d > lastDayOf(y, m)) return null;
+  return new Date(y, m - 1, d);
+}
+const ymdText = (v: Ymd) => {
+  const d = ymdToDate(v);
+  return d ? ymd(d) : "";
+};
+
+function YmdInput({ id, value, onChange }: { id: string; value: Ymd; onChange: (v: Ymd) => void }) {
+  const mRef = useRef<HTMLInputElement>(null);
+  const dRef = useRef<HTMLInputElement>(null);
+  const yRef = useRef<HTMLInputElement>(null);
+  const digits = (s: string, len: number) => s.replace(/\D/g, "").slice(0, len);
+
+  const onYear = (raw: string) => {
+    const y = digits(raw, 4);
+    onChange({ ...value, y });
+    if (y.length === 4) mRef.current?.focus();
+  };
+  const onMonth = (raw: string) => {
+    const m = digits(raw, 2);
+    if (m === "00" || Number(m) > 12) return; // 없는 달은 받지 않는다
+    onChange({ ...value, m });
+    if (m.length === 2 || (m.length === 1 && Number(m) >= 2)) dRef.current?.focus();
+  };
+  const onDay = (raw: string) => {
+    const d = digits(raw, 2);
+    const max = value.y.length === 4 && value.m !== "" && Number(value.m) >= 1 ? lastDayOf(Number(value.y), Number(value.m)) : 31;
+    if (d === "00" || Number(d) > max) return; // 그 달에 없는 날은 받지 않는다
+    onChange({ ...value, d });
+  };
+  const back = (e: React.KeyboardEvent<HTMLInputElement>, prev: React.RefObject<HTMLInputElement | null>) => {
+    if (e.key === "Backspace" && e.currentTarget.value === "") prev.current?.focus();
+  };
+
+  const invalid = ymdFilled(value) && !ymdToDate(value);
+  const box = `${inputCls} font-semibold text-right !px-2 !pr-8`;
+  const unit = "absolute right-3 top-4 text-text-secondary font-bold text-[14px] pointer-events-none";
+  return (
+    <div>
+      <div className="flex gap-2">
+        <div className="relative flex-[1.35]">
+          <input id={id} ref={yRef} type="text" inputMode="numeric" autoComplete="off" maxLength={4} placeholder="2026" aria-label="연도" value={value.y} onChange={(e) => onYear(e.target.value)} className={box} />
+          <span className={unit}>년</span>
+        </div>
+        <div className="relative flex-1">
+          <input id={`${id}-m`} ref={mRef} type="text" inputMode="numeric" autoComplete="off" maxLength={2} placeholder="1" aria-label="월" value={value.m} onChange={(e) => onMonth(e.target.value)} onKeyDown={(e) => back(e, yRef)} className={box} />
+          <span className={unit}>월</span>
+        </div>
+        <div className="relative flex-1">
+          <input id={`${id}-d`} ref={dRef} type="text" inputMode="numeric" autoComplete="off" maxLength={2} placeholder="1" aria-label="일" value={value.d} onChange={(e) => onDay(e.target.value)} onKeyDown={(e) => back(e, mRef)} className={box} />
+          <span className={unit}>일</span>
+        </div>
+      </div>
+      {invalid && <p className="text-[13px] font-bold text-red-600 mt-2">없는 날짜입니다. 다시 확인해 주세요.</p>}
+    </div>
+  );
+}
+
 export default function AnnuityGiftCalculator() {
   const [monthly, setMonthly] = useState<number | string>(189000);
   const [years, setYears] = useState(10);
   const [giver, setGiver] = useState<Giver>("parent");
   const [isMinor, setIsMinor] = useState(true);
   const [prior, setPrior] = useState<number | string>("");
-  const [startDate, setStartDate] = useState("");
+  const [startYmd, setStartYmd] = useState<Ymd>(emptyYmd);
 
   // 서류에 들어갈 내용 (이 브라우저 안에서만 쓰이고 어디에도 보내지 않는다)
   const [giverName, setGiverName] = useState("");
   const [receiverName, setReceiverName] = useState("");
   const [relation, setRelation] = useState("");
   const [account, setAccount] = useState("");
+  const [giverBirth, setGiverBirth] = useState<Ymd>(emptyYmd);
+  const [giverAddr, setGiverAddr] = useState("");
+  const [receiverBirth, setReceiverBirth] = useState<Ymd>(emptyYmd);
+  const [receiverAddr, setReceiverAddr] = useState("");
+  const [agentName, setAgentName] = useState("");
+  const [agentBirth, setAgentBirth] = useState<Ymd>(emptyYmd);
+  const [agentAddr, setAgentAddr] = useState("");
   const [printDoc, setPrintDoc] = useState<Doc>("result");
   // 휴대폰에서는 서류 두 장을 접어 두고, 누르면 펼친다 (인쇄할 때는 접혀 있어도 나온다)
   const [openDoc, setOpenDoc] = useState<{ statement: boolean; contract: boolean }>({ statement: false, contract: false });
@@ -58,7 +135,7 @@ export default function AnnuityGiftCalculator() {
   // 세금이 나오지 않는 가장 큰 월 금액: 과세표준이 50만원 미만(499,999원 이하)이 되는 평가액까지
   const suggested = useMemo(() => maxMonthlyWithin(r.deductionLeft + 499_999, years), [r.deductionLeft, years]);
 
-  const start = parseDate(startDate);
+  const start = ymdToDate(startYmd);
   const last = start ? addMonths(start, years * 12 - 1) : null;
   const deadline = start ? filingDeadline(start) : null;
 
@@ -67,6 +144,34 @@ export default function AnnuityGiftCalculator() {
     setTimeout(() => window.print(), 80);
   };
   const hideUnless = (doc: Doc) => (printDoc === doc ? "" : "no-print");
+
+  // PDF 받기: 인쇄 창 없이 이 화면에서 바로 PDF 를 만든다 (휴대폰·앱 안 브라우저용)
+  const statementRef = useRef<HTMLDivElement>(null);
+  const contractRef = useRef<HTMLDivElement>(null);
+  const inApp = useSyncExternalStore(() => () => {}, isInAppBrowser, () => false);
+  const [pdfBusy, setPdfBusy] = useState<Doc | null>(null);
+  const [pdfNote, setPdfNote] = useState<"" | "done" | "failed">("");
+  const [copied, setCopied] = useState<"" | "ok" | "fail">("");
+
+  const getPdf = async (doc: "statement" | "contract") => {
+    const el = doc === "statement" ? statementRef.current : contractRef.current;
+    if (!el || pdfBusy) return;
+    setPdfBusy(doc);
+    setPdfNote("");
+    try {
+      // 휴대폰에서는 서류가 접혀 있으면 칸 너비를 잴 수 없다. 먼저 펼치고 화면에 그려진 뒤에 만든다.
+      setOpenDoc((o) => ({ ...o, [doc]: true }));
+      await new Promise<void>((resolve) => requestAnimationFrame(() => requestAnimationFrame(() => resolve())));
+      const blob = await docToPdf(el);
+      const result = await savePdf(blob, doc === "statement" ? "유기정기금_평가명세서.pdf" : "현금증여계약서.pdf");
+      if (result !== "cancelled") setPdfNote("done");
+    } catch {
+      setPdfNote("failed");
+    } finally {
+      setPdfBusy(null);
+    }
+  };
+  const copyUrl = async () => setCopied((await copyText(window.location.href)) ? "ok" : "fail");
   const docCls = (doc: "statement" | "contract") =>
     `${hideUnless(doc)} ${openDoc[doc] ? "" : printDoc === doc ? "max-md:hidden print:block!" : "max-md:hidden"}`;
   const docToggle = (doc: "statement" | "contract", name: string) => (
@@ -176,8 +281,8 @@ export default function AnnuityGiftCalculator() {
                 </div>
                 <div>
                   <label className={labelCls} htmlFor="start">첫 이체일 (증여일)</label>
-                  <input id="start" type="date" value={startDate} onChange={(e) => setStartDate(e.target.value)} className={`${inputCls} font-semibold`} />
-                  <p className="text-[13px] text-text-secondary mt-2.5">넣으면 신고기한과 마지막 이체일이 나옵니다.</p>
+                  <YmdInput id="start" value={startYmd} onChange={setStartYmd} />
+                  <p className="text-[13px] text-text-secondary mt-2.5">숫자만 치면 다음 칸으로 넘어갑니다. 넣으면 신고기한과 마지막 이체일이 나옵니다.</p>
                 </div>
               </div>
             </div>
@@ -247,24 +352,71 @@ export default function AnnuityGiftCalculator() {
           {/* ── 서류에 들어갈 내용 ── */}
           <div className="no-print bg-white rounded-2xl p-5 md:p-8 border border-ui-border mb-8">
             <h2 className="text-xl font-bold text-text-primary mb-2">서류 만들기</h2>
-            <p className="text-[14px] text-text-secondary leading-relaxed mb-6">아래에 적으면 평가명세서와 증여계약서에 바로 들어갑니다. 적은 내용은 이 화면에서만 쓰이고 어디에도 저장되거나 전송되지 않습니다. 주민등록번호와 주소는 인쇄한 뒤 손으로 적습니다. 이름과 계좌를 입력하고 싶지 않으면 비워 둔 채로 인쇄해 손으로 적고 서명하셔도 됩니다.</p>
-            <div className="grid grid-cols-1 md:grid-cols-2 gap-5">
-              <div><label className={labelCls} htmlFor="gn">주는 사람 이름</label><input id="gn" value={giverName} onChange={(e) => setGiverName(e.target.value)} className={inputCls} /></div>
-              <div><label className={labelCls} htmlFor="rn">받는 사람 이름</label><input id="rn" value={receiverName} onChange={(e) => setReceiverName(e.target.value)} className={inputCls} /></div>
-              <div><label className={labelCls} htmlFor="rel">관계</label><input id="rel" value={relation} onChange={(e) => setRelation(e.target.value)} placeholder="예: 자, 손, 조카" className={inputCls} /></div>
-              <div><label className={labelCls} htmlFor="acc">받는 사람 계좌</label><input id="acc" value={account} onChange={(e) => setAccount(e.target.value)} placeholder="예: ○○은행 000-000-000000" className={inputCls} /></div>
+            <p className="text-[14px] text-text-secondary leading-relaxed mb-6">아래에 적으면 평가명세서와 증여계약서에 바로 들어갑니다. 적은 내용은 이 화면에서만 쓰이고 어디에도 저장되거나 전송되지 않습니다. 주민등록번호는 받지 않습니다. 입력하고 싶지 않은 칸은 비워 둔 채로 뽑아 손으로 적고 서명하셔도 됩니다.</p>
+            <div className="space-y-8">
+              <div>
+                <h3 className="text-[15px] font-bold text-text-primary mb-3">주는 사람</h3>
+                <div className="grid grid-cols-1 md:grid-cols-2 gap-5">
+                  <div><label className={labelCls} htmlFor="gn">이름</label><input id="gn" value={giverName} onChange={(e) => setGiverName(e.target.value)} className={inputCls} /></div>
+                  <div><label className={labelCls} htmlFor="gb">생년월일</label><YmdInput id="gb" value={giverBirth} onChange={setGiverBirth} /></div>
+                  <div className="md:col-span-2"><label className={labelCls} htmlFor="ga">주소</label><input id="ga" value={giverAddr} onChange={(e) => setGiverAddr(e.target.value)} className={inputCls} /></div>
+                </div>
+              </div>
+              <div>
+                <h3 className="text-[15px] font-bold text-text-primary mb-3">받는 사람</h3>
+                <div className="grid grid-cols-1 md:grid-cols-2 gap-5">
+                  <div><label className={labelCls} htmlFor="rn">이름</label><input id="rn" value={receiverName} onChange={(e) => setReceiverName(e.target.value)} className={inputCls} /></div>
+                  <div><label className={labelCls} htmlFor="rb">생년월일</label><YmdInput id="rb" value={receiverBirth} onChange={setReceiverBirth} /></div>
+                  <div className="md:col-span-2"><label className={labelCls} htmlFor="ra">주소</label><input id="ra" value={receiverAddr} onChange={(e) => setReceiverAddr(e.target.value)} className={inputCls} /></div>
+                  <div><label className={labelCls} htmlFor="rel">주는 사람과의 관계</label><input id="rel" value={relation} onChange={(e) => setRelation(e.target.value)} placeholder="예: 자, 손, 조카" className={inputCls} /></div>
+                  <div><label className={labelCls} htmlFor="acc">받는 계좌</label><input id="acc" value={account} onChange={(e) => setAccount(e.target.value)} placeholder="예: ○○은행 000-000-000000" className={inputCls} /></div>
+                </div>
+              </div>
+              {isMinor && (
+                <div>
+                  <h3 className="text-[15px] font-bold text-text-primary mb-3">받는 사람의 법정대리인</h3>
+                  <div className="grid grid-cols-1 md:grid-cols-2 gap-5">
+                    <div><label className={labelCls} htmlFor="an">이름</label><input id="an" value={agentName} onChange={(e) => setAgentName(e.target.value)} className={inputCls} /></div>
+                    <div><label className={labelCls} htmlFor="ab">생년월일</label><YmdInput id="ab" value={agentBirth} onChange={setAgentBirth} /></div>
+                    <div className="md:col-span-2"><label className={labelCls} htmlFor="aa">주소</label><input id="aa" value={agentAddr} onChange={(e) => setAgentAddr(e.target.value)} className={inputCls} /></div>
+                  </div>
+                </div>
+              )}
+              <p className="text-[13px] text-text-secondary leading-relaxed">생년월일과 주소는 이 화면에서 서류를 만드는 데만 쓰이고 저장되거나 전송되지 않습니다.</p>
             </div>
-            <div className="flex flex-col sm:flex-row gap-3 mt-7">
-              <button type="button" onClick={() => print("statement")} className="flex-1 px-6 py-3.5 bg-brand-blue text-white rounded-xl text-[15px] font-bold hover:bg-blue-700 transition-colors">평가명세서 인쇄 / PDF 저장</button>
-              <button type="button" onClick={() => print("contract")} className="flex-1 px-6 py-3.5 bg-white text-text-primary border-2 border-ui-border rounded-xl text-[15px] font-bold hover:border-brand-blue hover:text-brand-blue transition-colors">증여계약서 인쇄 / PDF 저장</button>
+            <div className="grid grid-cols-1 sm:grid-cols-2 gap-3 mt-7">
+              <div>
+                <button type="button" onClick={() => getPdf("statement")} disabled={pdfBusy !== null} className="w-full px-6 py-3.5 bg-brand-blue text-white rounded-xl text-[15px] font-bold hover:bg-blue-700 transition-colors disabled:opacity-60">{pdfBusy === "statement" ? "만드는 중..." : "평가명세서 PDF 받기"}</button>
+                <button type="button" onClick={() => print("statement")} className="hidden md:block w-full mt-2 text-[13px] font-bold text-text-secondary hover:text-brand-blue underline underline-offset-2">평가명세서 인쇄하기</button>
+              </div>
+              <div>
+                <button type="button" onClick={() => getPdf("contract")} disabled={pdfBusy !== null} className="w-full px-6 py-3.5 bg-white text-text-primary border-2 border-ui-border rounded-xl text-[15px] font-bold hover:border-brand-blue hover:text-brand-blue transition-colors disabled:opacity-60">{pdfBusy === "contract" ? "만드는 중..." : "증여계약서 PDF 받기"}</button>
+                <button type="button" onClick={() => print("contract")} className="hidden md:block w-full mt-2 text-[13px] font-bold text-text-secondary hover:text-brand-blue underline underline-offset-2">증여계약서 인쇄하기</button>
+              </div>
             </div>
-            <p className="md:hidden text-[13px] text-text-secondary mt-3">인쇄와 PDF 저장은 PC에서 하시면 깔끔하게 나옵니다.</p>
+            <p className="text-[13px] text-text-secondary mt-3 leading-relaxed">PDF는 이 화면 안에서 만들어지고, 적은 내용은 어디에도 전송되지 않습니다.</p>
+            {pdfNote === "done" && (
+              <p className="text-[14px] font-bold text-brand-blue mt-3" role="status">PDF를 만들었습니다. 저장 창이나 내려받은 파일을 확인해 주세요.</p>
+            )}
+            {pdfNote === "failed" && (
+              <p className="text-[14px] font-bold text-red-600 mt-3" role="alert">이 브라우저에서는 PDF를 만들지 못했습니다. 크롬이나 사파리로 열어 다시 눌러 주세요.</p>
+            )}
+            {(inApp || pdfNote !== "") && (
+              <div className="mt-4 rounded-xl bg-slate-50 border border-slate-200 p-4">
+                <p className="text-[14px] text-text-primary leading-relaxed">
+                  {inApp ? "지금은 앱 안에서 열린 화면입니다. " : ""}파일이 저장되지 않으면 크롬이나 사파리로 열어 주세요. 아래 버튼으로 주소를 복사해 붙여 넣으면 됩니다. 다시 열면 입력한 내용은 새로 적어야 합니다.
+                </p>
+                <button type="button" onClick={copyUrl} className="mt-3 px-4 py-2.5 rounded-lg border border-ui-border bg-white text-[14px] font-bold text-text-primary hover:border-brand-blue hover:text-brand-blue transition-colors">주소 복사</button>
+                {copied === "ok" && <span className="ml-3 text-[13px] font-bold text-brand-blue" role="status">복사했습니다.</span>}
+                {copied === "fail" && <span className="ml-3 text-[13px] font-bold text-red-600" role="alert">복사가 막혀 있습니다. 주소창의 주소를 길게 눌러 복사해 주세요.</span>}
+              </div>
+            )}
           </div>
 
           {/* ── 평가명세서 ── */}
           {docToggle("statement", "평가명세서")}
           <div className={`${docCls("statement")} print-a4-frame bg-white rounded-2xl border border-ui-border overflow-hidden mb-8`}>
-            <div className="print-a4 p-6 md:p-10 text-[14px] text-slate-900 leading-relaxed" {...(years > 14 ? { "data-dense": true } : {})}>
+            <div ref={statementRef} className="print-a4 p-6 md:p-10 text-[14px] text-slate-900 leading-relaxed" {...(years > 14 ? { "data-dense": true } : {})}>
               <h2 className="text-center text-[22px] font-bold tracking-wide mb-6">유기정기금 증여재산가액 평가명세서</h2>
               <table className="w-full border-collapse mb-5">
                 <tbody>
@@ -273,6 +425,12 @@ export default function AnnuityGiftCalculator() {
                     <td className="border border-slate-400 px-2 md:px-3 py-2 w-[32%]">{giverName}</td>
                     <th className="border border-slate-400 bg-slate-50 px-2 md:px-3 py-2 text-left w-[18%]">수증자</th>
                     <td className="border border-slate-400 px-2 md:px-3 py-2">{receiverName}{relation ? ` (${relation})` : ""}</td>
+                  </tr>
+                  <tr>
+                    <th className="border border-slate-400 bg-slate-50 px-2 md:px-3 py-2 text-left">증여자 생년월일</th>
+                    <td className="border border-slate-400 px-2 md:px-3 py-2">{ymdText(giverBirth)}</td>
+                    <th className="border border-slate-400 bg-slate-50 px-2 md:px-3 py-2 text-left">수증자 생년월일</th>
+                    <td className="border border-slate-400 px-2 md:px-3 py-2">{ymdText(receiverBirth)}</td>
                   </tr>
                   <tr>
                     <th className="border border-slate-400 bg-slate-50 px-2 md:px-3 py-2 text-left">평가기준일</th>
@@ -346,7 +504,7 @@ export default function AnnuityGiftCalculator() {
           {/* ── 증여계약서 ── */}
           {docToggle("contract", "증여계약서")}
           <div className={`${docCls("contract")} print-a4-frame bg-white rounded-2xl border border-ui-border overflow-hidden mb-8`}>
-            <div className="print-a4 p-6 md:p-10 text-[14px] text-slate-900 leading-relaxed" data-dense>
+            <div ref={contractRef} className="print-a4 p-6 md:p-10 text-[14px] text-slate-900 leading-relaxed" data-dense>
               <h2 className="text-center text-[24px] font-bold tracking-[0.3em] mb-7">현금증여계약서</h2>
               <p className="mb-4">증여자 {giverName || "________"}(이하 &quot;갑&quot;)과 수증자 {receiverName || "________"}(이하 &quot;을&quot;)은 아래와 같이 증여계약을 맺는다.</p>
 
@@ -388,14 +546,14 @@ export default function AnnuityGiftCalculator() {
               <table className="w-full border-collapse">
                 <tbody>
                   {[
-                    ["증여자 (갑)", giverName],
-                    ["수증자 (을)", receiverName],
-                  ].map(([role, name]) => (
+                    ["증여자 (갑)", giverName, ymdText(giverBirth), giverAddr],
+                    ["수증자 (을)", receiverName, ymdText(receiverBirth), receiverAddr],
+                  ].map(([role, name, birth, addr]) => (
                     <tr key={role}>
                       <th className="border border-slate-400 bg-slate-50 px-2 md:px-3 py-2 text-left w-[18%] align-top">{role}</th>
                       <td className="border border-slate-400 px-2 md:px-3 py-2">
-                        <p className="mb-2">주소:</p>
-                        <p className="mb-2">주민등록번호:</p>
+                        <p className="mb-2">주소: {addr}</p>
+                        <p className="mb-2">생년월일: {birth}</p>
                         <p>성명: {name} <span className="float-right">(서명 또는 인)</span></p>
                       </td>
                     </tr>
@@ -404,13 +562,28 @@ export default function AnnuityGiftCalculator() {
                     <tr>
                       <th className="border border-slate-400 bg-slate-50 px-2 md:px-3 py-2 text-left align-top">을의 법정대리인</th>
                       <td className="border border-slate-400 px-2 md:px-3 py-2">
-                        <p>성명: <span className="float-right">(서명 또는 인)</span></p>
+                        <p className="mb-2">주소: {agentAddr}</p>
+                        <p className="mb-2">생년월일: {ymdText(agentBirth)}</p>
+                        <p>성명: {agentName} <span className="float-right">(서명 또는 인)</span></p>
                       </td>
                     </tr>
                   )}
                 </tbody>
               </table>
             </div>
+          </div>
+
+          {/* ── 신고한 뒤 모아 둘 서류 ── */}
+          <div className="no-print bg-white rounded-2xl p-5 md:p-8 border border-ui-border mb-8">
+            <h2 className="text-xl font-bold text-text-primary mb-2">신고한 뒤 모아 둘 서류</h2>
+            <p className="text-[14px] text-text-secondary leading-relaxed mb-4">법으로 정해진 목록은 아니지만, 약속한 대로 주었다는 것을 나중에 보여 줄 수 있도록 함께 보관해 두는 자료입니다.</p>
+            <ul className="space-y-2 text-[15px] text-text-primary leading-relaxed pl-5 list-disc">
+              <li>증여세 신고서와 접수증</li>
+              <li>유기정기금 평가명세서</li>
+              <li>현금증여계약서</li>
+              <li>매달 이체한 내역 (주는 사람 계좌의 출금 내역, 받는 사람 계좌의 입금 내역)</li>
+              <li>가족관계증명서</li>
+            </ul>
           </div>
 
           {/* ── 참고 ── */}
