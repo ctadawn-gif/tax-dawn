@@ -45,6 +45,8 @@ export default function AnnuityGiftCalculator() {
   const [relation, setRelation] = useState("");
   const [account, setAccount] = useState("");
   const [printDoc, setPrintDoc] = useState<Doc>("result");
+  // 휴대폰에서는 서류 두 장을 접어 두고, 누르면 펼친다 (인쇄할 때는 접혀 있어도 나온다)
+  const [openDoc, setOpenDoc] = useState<{ statement: boolean; contract: boolean }>({ statement: false, contract: false });
 
   const n = (v: number | string) => (v === "" ? 0 : Number(v));
 
@@ -65,6 +67,14 @@ export default function AnnuityGiftCalculator() {
     setTimeout(() => window.print(), 80);
   };
   const hideUnless = (doc: Doc) => (printDoc === doc ? "" : "no-print");
+  const docCls = (doc: "statement" | "contract") =>
+    `${hideUnless(doc)} ${openDoc[doc] ? "" : printDoc === doc ? "max-md:hidden print:block!" : "max-md:hidden"}`;
+  const docToggle = (doc: "statement" | "contract", name: string) => (
+    <button type="button" onClick={() => setOpenDoc((o) => ({ ...o, [doc]: !o[doc] }))} aria-expanded={openDoc[doc]} className="no-print md:hidden w-full flex items-center justify-between gap-3 bg-white rounded-2xl border border-ui-border px-5 py-4 mb-3 text-left">
+      <span className="text-[15px] font-bold text-text-primary">{name} 미리 보기</span>
+      <span className="text-[13px] font-bold text-text-secondary shrink-0">{openDoc[doc] ? "접기" : "펼치기"}</span>
+    </button>
+  );
 
   const giverLabel = givers.find((g) => g.k === giver)?.l ?? "";
   const consultLines =
@@ -92,14 +102,14 @@ export default function AnnuityGiftCalculator() {
           <div className="no-print bg-white rounded-2xl p-5 md:p-8 border border-ui-border mb-8">
             <h2 className="text-xl font-bold text-text-primary mb-7">증여 조건</h2>
 
-            <div className="space-y-8">
+            <div className="space-y-6 md:space-y-8">
               <div>
                 <span className={labelCls}>주는 사람</span>
                 <div className="grid grid-cols-3 gap-2.5">
                   {givers.map((g) => (
                     <button key={g.k} type="button" onClick={() => setGiver(g.k)} className={`py-3.5 px-2 rounded-xl border text-center transition-all ${giver === g.k ? "border-brand-blue bg-blue-50" : "border-ui-border bg-white"}`}>
                       <span className={`block text-[15px] font-bold ${giver === g.k ? "text-brand-blue" : "text-text-primary"}`}>{g.l}</span>
-                      <span className="block text-[12px] text-text-secondary mt-0.5">{g.sub}</span>
+                      <span className="block text-[11px] md:text-[12px] text-text-secondary mt-0.5 tracking-tight">{g.sub}</span>
                     </button>
                   ))}
                 </div>
@@ -197,7 +207,7 @@ export default function AnnuityGiftCalculator() {
                   ...(r.filingCredit > 0 ? [["신고세액공제 (3%)", `- ${won(r.filingCredit)}원`]] : []),
                 ].map(([k, v]) => (
                   <div key={k} className="flex justify-between gap-4 py-3.5">
-                    <dt className="text-text-secondary font-medium">{k}</dt>
+                    <dt className="text-text-secondary font-medium shrink-0">{k}</dt>
                     <dd className="text-text-primary font-semibold text-right">{v}</dd>
                   </div>
                 ))}
@@ -237,7 +247,7 @@ export default function AnnuityGiftCalculator() {
           {/* ── 서류에 들어갈 내용 ── */}
           <div className="no-print bg-white rounded-2xl p-5 md:p-8 border border-ui-border mb-8">
             <h2 className="text-xl font-bold text-text-primary mb-2">서류 만들기</h2>
-            <p className="text-[14px] text-text-secondary leading-relaxed mb-6">아래에 적으면 평가명세서와 증여계약서에 바로 들어갑니다. 적은 내용은 이 화면에서만 쓰이고 어디에도 저장되거나 전송되지 않습니다. 주민등록번호와 주소는 인쇄한 뒤 손으로 적습니다.</p>
+            <p className="text-[14px] text-text-secondary leading-relaxed mb-6">아래에 적으면 평가명세서와 증여계약서에 바로 들어갑니다. 적은 내용은 이 화면에서만 쓰이고 어디에도 저장되거나 전송되지 않습니다. 주민등록번호와 주소는 인쇄한 뒤 손으로 적습니다. 이름과 계좌를 입력하고 싶지 않으면 비워 둔 채로 인쇄해 손으로 적고 서명하셔도 됩니다.</p>
             <div className="grid grid-cols-1 md:grid-cols-2 gap-5">
               <div><label className={labelCls} htmlFor="gn">주는 사람 이름</label><input id="gn" value={giverName} onChange={(e) => setGiverName(e.target.value)} className={inputCls} /></div>
               <div><label className={labelCls} htmlFor="rn">받는 사람 이름</label><input id="rn" value={receiverName} onChange={(e) => setReceiverName(e.target.value)} className={inputCls} /></div>
@@ -252,7 +262,8 @@ export default function AnnuityGiftCalculator() {
           </div>
 
           {/* ── 평가명세서 ── */}
-          <div className={`${hideUnless("statement")} print-a4-frame bg-white rounded-2xl border border-ui-border overflow-hidden mb-8`}>
+          {docToggle("statement", "평가명세서")}
+          <div className={`${docCls("statement")} print-a4-frame bg-white rounded-2xl border border-ui-border overflow-hidden mb-8`}>
             <div className="print-a4 p-6 md:p-10 text-[14px] text-slate-900 leading-relaxed" {...(years > 14 ? { "data-dense": true } : {})}>
               <h2 className="text-center text-[22px] font-bold tracking-wide mb-6">유기정기금 증여재산가액 평가명세서</h2>
               <table className="w-full border-collapse mb-5">
@@ -333,7 +344,8 @@ export default function AnnuityGiftCalculator() {
           </div>
 
           {/* ── 증여계약서 ── */}
-          <div className={`${hideUnless("contract")} print-a4-frame bg-white rounded-2xl border border-ui-border overflow-hidden mb-8`}>
+          {docToggle("contract", "증여계약서")}
+          <div className={`${docCls("contract")} print-a4-frame bg-white rounded-2xl border border-ui-border overflow-hidden mb-8`}>
             <div className="print-a4 p-6 md:p-10 text-[14px] text-slate-900 leading-relaxed" data-dense>
               <h2 className="text-center text-[24px] font-bold tracking-[0.3em] mb-7">현금증여계약서</h2>
               <p className="mb-4">증여자 {giverName || "________"}(이하 &quot;갑&quot;)과 수증자 {receiverName || "________"}(이하 &quot;을&quot;)은 아래와 같이 증여계약을 맺는다.</p>
@@ -422,7 +434,7 @@ export default function AnnuityGiftCalculator() {
           <RelatedPosts k="annuity-gift" />
 
           <div className="no-print bg-white rounded-2xl p-5 md:p-8 border border-ui-border shadow-sm text-center">
-            <p className="text-[15px] text-text-secondary mb-6">이미 넣어 온 돈이 있거나 상황이 복잡하면 편하게 물어보세요.</p>
+            <p className="text-[15px] text-text-secondary mb-6">상속세, 증여세, 자금출처조사 관련 문의는 고유빈 세무사에게 말씀 주세요.</p>
             <div className="max-w-[280px] mx-auto">
               <ConsultButton source="유기정기금 증여 계산기" topic="증여세" lines={consultLines} className="block px-6 py-3.5 bg-brand-blue text-white rounded-xl text-[14px] font-bold hover:bg-blue-700 transition-colors text-center no-underline">상담 신청하기</ConsultButton>
             </div>
