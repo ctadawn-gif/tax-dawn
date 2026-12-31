@@ -210,13 +210,17 @@ export function calculateHoldingTax(input: HoldingTaxInput): HoldingTaxResult {
 
   // ── 재산세 ──
   const pFMV = propertyFMV(household, publicPrice);
-  const propertyTaxBase = Math.round(publicPrice * pFMV);
+  // 만원 단위에서 반올림하지 않는다 (화면에서 원 단위로 표시)
+  const propertyTaxBase = publicPrice * pFMV;
   const useSpecialRate = household === "single" && publicPrice <= 9 * 억;
   const pRates = useSpecialRate ? PROP_SPECIAL_RATES : PROP_STD_RATES;
   // 누진공제 방식으로 계산 후 progressive 결과와 동일
-  const propertyTax = Math.round(progressive(propertyTaxBase, PROP_EDGES, pRates));
-  const urbanAreaTax = input.inUrbanArea === false ? 0 : Math.round(propertyTaxBase * 0.0014); // 도시지역분
-  const localEduTax = Math.round(propertyTax * 0.2); // 지방교육세
+  // 주택분 재산세는 주택별로 세율을 적용한다 (지방세법 제113조 제2항).
+  // 다주택은 주택별 공시가격을 받지 않으므로 합산 금액을 주택 수로 똑같이 나눠 계산한다.
+  const houses = household === "single" ? 1 : Math.max(1, houseCount);
+  const propertyTax = progressive(propertyTaxBase / houses, PROP_EDGES, pRates) * houses;
+  const urbanAreaTax = input.inUrbanArea === false ? 0 : (propertyTaxBase * 0.0014); // 도시지역분
+  const localEduTax = propertyTax * 0.2; // 지방교육세
   const propertyTaxTotal = propertyTax + urbanAreaTax + localEduTax;
 
   // ── 종합부동산세 ──
@@ -225,15 +229,15 @@ export function calculateHoldingTax(input: HoldingTaxInput): HoldingTaxResult {
 
   // 문턱 미달이면 종부세 0
   const overThreshold = publicPrice > threshold;
-  const jongbuBase = overThreshold ? Math.max(0, Math.round((publicPrice - deduction) * fmv)) : 0;
+  const jongbuBase = overThreshold ? Math.max(0, (publicPrice - deduction) * fmv) : 0;
 
   const rateGroup = houseCount >= 3 ? "3" : "12";
   const rates = JONGBU_RATES[yearMode][rateGroup];
-  const jongbuGross = Math.round(progressive(jongbuBase, JONGBU_EDGES, rates));
+  const jongbuGross = progressive(jongbuBase, JONGBU_EDGES, rates);
 
   // ③ 재산세 공제 = 종부과표 × 재산세FMV × 재산세 한계세율(전체 재산세 과표 기준)
   const propMarginal = propMarginalStdRate(propertyTaxBase);
-  const propertyTaxCredit = Math.round(jongbuBase * pFMV * propMarginal);
+  const propertyTaxCredit = jongbuBase * pFMV * propMarginal;
 
   const afterPropCredit = Math.max(0, jongbuGross - propertyTaxCredit);
 
@@ -243,7 +247,6 @@ export function calculateHoldingTax(input: HoldingTaxInput): HoldingTaxResult {
   if (household === "single") {
     taxCreditRate = Math.min(0.8, ageCredit(input.age) + holdResideCredit(input));
     taxCredit = Math.min(afterPropCredit * taxCreditRate, CREDIT_CAP[yearMode]);
-    taxCredit = Math.round(taxCredit);
   }
 
   let jongbuTax = Math.max(0, afterPropCredit - taxCredit);
@@ -256,7 +259,7 @@ export function calculateHoldingTax(input: HoldingTaxInput): HoldingTaxResult {
   let burdenCap = 0;
   let burdenCapCut = 0;
   if (input.prevYearHoldingTax > 0) {
-    burdenCap = Math.round(input.prevYearHoldingTax * BURDEN_CAP_RATE[yearMode]);
+    burdenCap = input.prevYearHoldingTax * BURDEN_CAP_RATE[yearMode];
     if (propertyTax + jongbuTax > burdenCap) {
       const capped = Math.max(0, burdenCap - propertyTax);
       burdenCapCut = jongbuTax - capped;
@@ -266,7 +269,7 @@ export function calculateHoldingTax(input: HoldingTaxInput): HoldingTaxResult {
   }
 
   // ⑥ 농어촌특별세 = 종부세액 × 20%
-  const ruralTax = Math.round(jongbuTax * 0.2);
+  const ruralTax = jongbuTax * 0.2;
   const jongbuTotal = jongbuTax + ruralTax;
 
   return {

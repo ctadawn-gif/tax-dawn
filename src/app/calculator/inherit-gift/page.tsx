@@ -13,6 +13,7 @@ import {
 } from "@/lib/inheritGiftTaxCalc";
 import PrintButton, { PrintHeader } from "@/components/PrintButton";
 import CalculatorShareBar from "@/components/CalculatorShareBar";
+import CalcNotice from "@/components/CalcNotice";
 import { formatNumberInput, parseNumberInput } from "@/lib/formatInput";
 import RelatedPosts from "@/components/blog/RelatedPosts";
 
@@ -149,6 +150,9 @@ export default function InheritGiftCalculator() {
   const [inhElderly, setInhElderly] = useState(0);
   const [inhPriorGifts, setInhPriorGifts] = useState<number | string>("");
   const [inhGenSkip, setInhGenSkip] = useState(false);
+  const [inhSkipAmount, setInhSkipAmount] = useState<number | string>("");
+  const [inhSkipMinor, setInhSkipMinor] = useState(false);
+  const [inhPriorGiftTax, setInhPriorGiftTax] = useState<number | string>("");
   const [inhParents, setInhParents] = useState(0); // 자녀가 없을 때 생존 부모 수 (배우자 법정상속분)
   const [inhFinancial, setInhFinancial] = useState<number | string>(""); // 순금융재산 (금융재산상속공제)
 
@@ -178,8 +182,9 @@ export default function InheritGiftCalculator() {
     spouseInheritance: n(inhSpouseAmount), children: inhChildren, minorChildren: inhMinor,
     minorRemainingYears: n(inhMinorYears), elderlyCount: inhElderly,
     priorGiftsToHeir: n(inhPriorGifts), priorGiftsToSpouse: 0, generationSkip: inhGenSkip,
+    skipAmount: n(inhSkipAmount), skipMinor: inhSkipMinor, priorGiftTax: n(inhPriorGiftTax),
     parentsAlive: inhParents, netFinancialAssets: n(inhFinancial),
-  }), [inhAssets, inhDebts, inhSpouse, inhSpouseAmount, inhChildren, inhMinor, inhMinorYears, inhElderly, inhPriorGifts, inhGenSkip, inhParents, inhFinancial]);
+  }), [inhAssets, inhDebts, inhSpouse, inhSpouseAmount, inhChildren, inhMinor, inhMinorYears, inhElderly, inhPriorGifts, inhGenSkip, inhSkipAmount, inhSkipMinor, inhPriorGiftTax, inhParents, inhFinancial]);
   // 만원 → "10억" / "1억 2,857만" — 상속 탭은 만원 단위 입력
   const manKo = (m: number) => wonKo(m * 10000).replace(/ 원$/, "");
   // 배우자 법정상속분 표시용 — "1.5 ÷ (1.5 + 자녀 3) = 33.3%"
@@ -276,6 +281,13 @@ export default function InheritGiftCalculator() {
             slug="inherit-gift"
           />
 
+          <CalcNotice className="no-print max-w-[800px] mx-auto mb-8" title="이 계산기가 다루지 못하는 부분">
+            <p>상속세 탭은 금액을 만원 단위로 넣고, 결과도 만원 단위로 반올림해 보여 줍니다.</p>
+            <p>사전증여가 있으면 그때 낸 증여세를 상속세에서 빼 줍니다. 사전증여 때의 증여세 칸을 비워 두면 빼지 않고 계산하므로 세금이 실제보다 많게 나옵니다. 공제 한도는 간이 계산입니다.</p>
+            <p>배우자 혼자 상속받는 경우에는 일괄공제 5억을 쓸 수 없어 기초공제 2억과 인적공제만 적용합니다.</p>
+            <p>장례비용은 넣은 금액을 그대로 뺍니다. 한도는 따로 확인하지 않습니다. 가업상속공제, 동거주택상속공제 등은 들어 있지 않습니다.</p>
+          </CalcNotice>
+
           {/* 탭 */}
           <div className="no-print bg-white rounded-2xl p-4 md:px-8 md:py-5 border border-ui-border shadow-sm flex justify-center items-center mb-5 md:mb-12">
             <div className="flex bg-slate-100 p-1 rounded-lg w-full md:w-[400px]">
@@ -358,12 +370,22 @@ export default function InheritGiftCalculator() {
                       <Counter label="생존 부모 수" sub="자녀가 없으면 배우자와 함께 상속 (최대 2)" value={inhParents} onChange={(v) => setInhParents(Math.min(2, v))} />
                     )}
                     <div>
-                      <label className="block text-[14px] font-bold text-text-secondary mb-2">10년 내 사전증여 합산액</label>
+                      <label className="block text-[14px] font-bold text-text-secondary mb-2">10년 내 사전증여 합산액 <span className="text-xs font-normal text-slate-400">(상속인이 아닌 분께 준 것은 5년 내)</span></label>
                       <div className="relative">
                         <input type="text" inputMode="numeric" value={formatNumberInput(inhPriorGifts)} onChange={(e) => setInhPriorGifts(parseNumberInput(e.target.value))} placeholder="0" className="w-full pl-4 pr-12 py-3.5 bg-ui-surface border border-ui-border rounded-xl focus:bg-white focus:outline-none focus:border-brand-blue focus:ring-1 focus:ring-brand-blue transition-all text-right font-bold text-text-primary text-[15px]" />
                         <span className="absolute right-4 top-3.5 text-text-secondary text-sm font-medium">만원</span>
                       </div>
                     </div>
+                    {n(inhPriorGifts) > 0 && (
+                    <div>
+                      <label className="block text-[14px] font-bold text-text-secondary mb-2">사전증여 때의 증여세 (산출세액)</label>
+                      <div className="relative">
+                        <input type="text" inputMode="numeric" value={formatNumberInput(inhPriorGiftTax)} onChange={(e) => setInhPriorGiftTax(parseNumberInput(e.target.value))} placeholder="0" className="w-full pl-4 pr-12 py-3.5 bg-ui-surface border border-ui-border rounded-xl focus:bg-white focus:outline-none focus:border-brand-blue focus:ring-1 focus:ring-brand-blue transition-all text-right font-bold text-text-primary text-[15px]" />
+                        <span className="absolute right-4 top-3.5 text-text-secondary text-sm font-medium">만원</span>
+                      </div>
+                      <p className="text-[12px] text-slate-400 mt-1.5 leading-relaxed">증여세 신고서의 산출세액을 넣으세요. 비워 두면 빼지 않고 계산합니다.</p>
+                    </div>
+                    )}
                   </div>
                 </div>
 
@@ -393,12 +415,28 @@ export default function InheritGiftCalculator() {
                     <div className="flex items-center justify-between p-4 bg-ui-surface rounded-xl">
                       <div className="flex flex-col">
                         <span className="text-[14px] font-bold text-text-secondary">세대생략 상속</span>
-                        <span className="text-[12px] text-slate-400 mt-0.5">자녀를 건너뛰고 손자녀에게 상속 (30% 할증)</span>
+                        <span className="text-[12px] text-slate-400 mt-0.5">자녀를 건너뛰고 손자녀에게 상속 (손자녀가 받는 몫에 30% 할증, 미성년자가 20억 넘게 받으면 40%)</span>
                       </div>
                       <button onClick={() => setInhGenSkip(!inhGenSkip)} className={`relative inline-block w-12 h-6 rounded-full before:absolute before:-inset-3 cursor-pointer transition-colors duration-200 shrink-0 ml-4 ${inhGenSkip ? "bg-brand-blue" : "bg-slate-200"}`}>
                         <div className={`absolute w-5 h-5 rounded-full bg-white top-[2px] shadow transition-all duration-200 ${inhGenSkip ? "left-[26px]" : "left-[2px]"}`} />
                       </button>
                     </div>
+                    {inhGenSkip && (
+                      <>
+                    <div>
+                      <label className="block text-[14px] font-bold text-text-secondary mb-2">손자녀가 받는 재산</label>
+                      <div className="relative">
+                        <input type="text" inputMode="numeric" value={formatNumberInput(inhSkipAmount)} onChange={(e) => setInhSkipAmount(parseNumberInput(e.target.value))} placeholder="0" className="w-full pl-4 pr-12 py-3.5 bg-ui-surface border border-ui-border rounded-xl focus:bg-white focus:outline-none focus:border-brand-blue focus:ring-1 focus:ring-brand-blue transition-all text-right font-bold text-text-primary text-[15px]" />
+                        <span className="absolute right-4 top-3.5 text-text-secondary text-sm font-medium">만원</span>
+                      </div>
+                      <p className="text-[12px] text-slate-400 mt-1.5 leading-relaxed">비워 두면 상속재산 전부를 손자녀가 받는 것으로 계산합니다.</p>
+                    </div>
+                    <label className="flex items-center gap-2 text-[14px] font-bold text-text-secondary cursor-pointer">
+                      <input type="checkbox" checked={inhSkipMinor} onChange={(e) => setInhSkipMinor(e.target.checked)} className="w-4 h-4" />
+                      손자녀가 미성년자입니다
+                    </label>
+                      </>
+                    )}
                   </div>
                 </div>
               </div>
@@ -450,9 +488,19 @@ export default function InheritGiftCalculator() {
                       </div>
                     </div>
                   </div>
+                  {inhResult.priorGiftCredit > 0 && (
+                    <div className="mt-4 p-3 bg-amber-50 border border-amber-200 rounded-xl text-[13px] text-amber-700 font-medium">
+                      사전증여 때 낸 증여세 {fmt(inhResult.priorGiftCredit)}만원을 뺀 결과입니다.
+                    </div>
+                  )}
+                  {inhResult.spouseSoleHeir && n(inhAssets) > 0 && (
+                    <div className="mt-4 p-3 bg-amber-50 border border-amber-200 rounded-xl text-[13px] text-amber-700 font-medium">
+                      배우자 단독상속이라 일괄공제 5억 대신 기초공제 2억과 인적공제를 적용했습니다.
+                    </div>
+                  )}
                   {inhGenSkip && inhResult.generationSkipSurcharge > 0 && (
                     <div className="mt-4 p-3 bg-amber-50 border border-amber-200 rounded-xl text-[13px] text-amber-700 font-medium">
-                      세대생략 할증과세 30% 적용: +{fmt(inhResult.generationSkipSurcharge)}만원이 산출세액에 포함되었습니다.
+                      세대생략 할증과세 {Math.round(inhResult.generationSkipRate * 100)}% 적용: +{fmt(inhResult.generationSkipSurcharge)}만원이 더해졌습니다.
                     </div>
                   )}
                 </div>

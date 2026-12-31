@@ -13,6 +13,7 @@ import {
 } from "@/lib/holdingTaxCalc";
 import PrintButton, { PrintHeader } from "@/components/PrintButton";
 import CalculatorShareBar from "@/components/CalculatorShareBar";
+import CalcNotice from "@/components/CalcNotice";
 import { formatNumberInput, parseNumberInput } from "@/lib/formatInput";
 import RelatedPosts from "@/components/blog/RelatedPosts";
 
@@ -98,6 +99,12 @@ export default function HoldingTaxCalculator() {
             description="2026 세제개편안 반영 — 현행·'27·'28년 보유세를 한 번에 비교해보세요."
             slug="holding-tax"
           />
+
+          <CalcNotice className="no-print max-w-[700px] mx-auto mb-8" title="이 계산기가 다루지 못하는 부분">
+            <p>다주택 재산세는 주택마다 따로 계산해야 하는데, 이 계산기는 합산 공시가격을 주택 수로 똑같이 나눠 계산합니다. 주택별 공시가격이 많이 다르면 실제 재산세와 차이가 납니다.</p>
+            <p>고지서에 함께 나오는 지역자원시설세(소방분)와 재산세 과세표준 상한(직전 연도 대비 5%)은 들어 있지 않습니다.</p>
+            <p>세부담상한에 넣는 직전 연도 금액은 법에서 정한 계산 금액 기준이라, 공시가격이 바뀐 해에는 고지서 금액과 다를 수 있습니다.</p>
+          </CalcNotice>
 
           {/* 입력 */}
           <div className="no-print max-w-[700px] mx-auto mb-10">

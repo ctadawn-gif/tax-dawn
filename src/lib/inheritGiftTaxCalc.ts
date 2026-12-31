@@ -45,6 +45,12 @@ export interface InheritanceTaxInput {
   priorGiftsToHeir: number;   // 10년 내 상속인 사전증여 (만원)
   priorGiftsToSpouse: number; // 10년 내 배우자 사전증여 (만원)
   generationSkip: boolean;    // 세대생략 상속 여부
+  /** 손자녀가 받는 재산 (만원). 0이거나 비우면 전부 손자녀가 받는 것으로 본다 */
+  skipAmount?: number;
+  /** 손자녀가 미성년자인지 — 받는 재산이 20억을 넘으면 40% 할증 (§27) */
+  skipMinor?: boolean;
+  /** 사전증여 때의 증여세 산출세액 (만원) — 증여세액공제(§28) */
+  priorGiftTax?: number;
   /** 자녀가 없을 때 생존 부모(직계존속) 수 — 배우자 법정상속분 계산용 (0~2) */
   parentsAlive?: number;
   /** 순금융재산 = 금융재산(예금·주식·보험 등) − 금융채무 (만원) — 금융재산상속공제(§22) */
@@ -72,6 +78,9 @@ export interface InheritanceTaxResult {
   taxRate: string;
   computedTax: number;          // 산출세액
   generationSkipSurcharge: number; // 세대생략 할증
+  generationSkipRate: number;      // 할증률 (0.3 또는 0.4)
+  priorGiftCredit: number;         // 증여세액공제 (만원)
+  spouseSoleHeir: boolean;         // 배우자 단독상속 (일괄공제 불가)
   reportDiscount: number;       // 신고세액공제 (3%)
   finalTax: number;             // 최종 납부세액
   localTax: number;             // 없음 (상속세는 지방소득세 없음)
@@ -92,6 +101,9 @@ export function calculateInheritanceTax(input: InheritanceTaxInput): Inheritance
     generationSkip,
     parentsAlive = 0,
     netFinancialAssets = 0,
+    skipAmount = 0,
+    skipMinor = false,
+    priorGiftTax = 0,
   } = input;
 
   // 1. 상속세 과세가액
@@ -113,10 +125,16 @@ export function calculateInheritanceTax(input: InheritanceTaxInput): Inheritance
   const lumpSumDeduction = 50000;
 
   // 기초+인적 vs 일괄 중 큰 쪽 선택
-  const appliedBasicPersonal = Math.max(personalDeductionTotal, lumpSumDeduction);
-  const appliedDeduction = personalDeductionTotal > lumpSumDeduction
-    ? "기초공제 + 인적공제"
-    : "일괄공제 (5억)";
+  // 배우자가 단독으로 상속받는 경우(자녀·부모 없음)에는 일괄공제를 쓸 수 없다 (상증법 §21②)
+  const spouseSoleHeir = hasSpouse && children === 0 && Math.max(0, parentsAlive) === 0;
+  const appliedBasicPersonal = spouseSoleHeir
+    ? personalDeductionTotal
+    : Math.max(personalDeductionTotal, lumpSumDeduction);
+  const appliedDeduction = spouseSoleHeir
+    ? "기초공제 + 인적공제 (배우자 단독상속은 일괄공제 불가)"
+    : personalDeductionTotal > lumpSumDeduction
+      ? "기초공제 + 인적공제"
+      : "일괄공제 (5억)";
 
   // 배우자상속공제 (상증법 §19①)
   //   공제액 = min(실제 상속받은 금액, 법정상속분 한도, 30억). 단, 5억 미만이면(미입력 포함) 5억
@@ -154,7 +172,11 @@ export function calculateInheritanceTax(input: InheritanceTaxInput): Inheritance
 
   // 총 공제
   // 상속공제 적용한도: 상속세 과세가액 - 사전증여 과세표준
-  const deductionLimit = Math.max(0, taxableBase - priorGiftsToHeir - priorGiftsToSpouse);
+  // (§24 제3호) 과세가액이 5억을 넘을 때만 사전증여재산의 과세표준을 한도에서 뺀다.
+  // 배우자 사전증여는 6억 공제 후 금액을 빼고, 그 밖의 상속인 사전증여는 당시 공제액을 알 수 없어 전액을 뺀다(보수적).
+  const deductionLimit = taxableBase > 50000
+    ? Math.max(0, taxableBase - priorGiftsToHeir - spousePriorTaxable)
+    : taxableBase;
   const rawTotalDeduction = appliedBasicPersonal + spouseDeduction + financialDeduction;
   const totalDeduction = Math.min(rawTotalDeduction, deductionLimit);
 
@@ -162,12 +184,24 @@ export function calculateInheritanceTax(input: InheritanceTaxInput): Inheritance
   const taxableIncome = Math.max(0, taxableBase - totalDeduction);
 
   // 4. 산출세액
-  const computedTax = calcTax(taxableIncome);
+  // 과세표준이 50만원 미만이면 상속세를 부과하지 않는다 (§25②)
+  const computedTax = taxableIncome < 50 ? 0 : calcTax(taxableIncome);
 
-  // 5. 세대생략 할증 (30%)
-  const generationSkipSurcharge = generationSkip ? computedTax * 0.3 : 0;
+  // 5. 세대생략 할증 (§27): 산출세액 × (손자녀가 받은 재산 ÷ 총상속재산) × 30%
+  //    손자녀가 미성년자이고 받은 재산이 20억을 넘으면 40%
+  const skipBase = totalAssets + priorGiftsToHeir + priorGiftsToSpouse;
+  const skipWon = skipAmount > 0 ? Math.min(skipAmount, skipBase) : skipBase;
+  const generationSkipRate = generationSkip ? (skipMinor && skipWon > 200000 ? 0.4 : 0.3) : 0;
+  const skipRatio = skipBase > 0 ? skipWon / skipBase : 0;
+  const generationSkipSurcharge = computedTax * skipRatio * generationSkipRate;
 
-  const taxAfterSurcharge = computedTax + generationSkipSurcharge;
+  // 5-2. 증여세액공제 (§28): 사전증여 때의 증여세 산출세액을 뺀다.
+  //      한도 = 상속세 산출세액 × (사전증여재산 ÷ 상속세 과세가액) — 과세표준 대신 재산가액 비율로 한 간이 계산
+  const priorGiftsTotal = priorGiftsToHeir + priorGiftsToSpouse;
+  const priorGiftCreditLimit = taxableBase > 0 ? computedTax * Math.min(1, priorGiftsTotal / taxableBase) : 0;
+  const priorGiftCredit = Math.max(0, Math.min(priorGiftTax, priorGiftCreditLimit));
+
+  const taxAfterSurcharge = Math.max(0, computedTax + generationSkipSurcharge - priorGiftCredit);
 
   // 6. 신고세액공제 (3%)
   const reportDiscount = taxAfterSurcharge * 0.03;
@@ -198,6 +232,9 @@ export function calculateInheritanceTax(input: InheritanceTaxInput): Inheritance
     taxRate: findRate(taxableIncome),
     computedTax: r(computedTax),
     generationSkipSurcharge: r(generationSkipSurcharge),
+    generationSkipRate,
+    priorGiftCredit: r(priorGiftCredit),
+    spouseSoleHeir,
     reportDiscount: r(reportDiscount),
     finalTax: r(finalTax),
     localTax: 0,
@@ -213,7 +250,7 @@ export type GiftRelation =
   | "linealAdult"     // 직계존속→성년 직계비속: 5,000만
   | "linealMinor"     // 직계존속→미성년 직계비속: 2,000만
   | "linealAscendant" // 직계비속→직계존속: 5,000만
-  | "otherRelative"   // 기타친족(6촌 혈족, 4촌 인척): 1,000만
+  | "otherRelative"   // 기타친족(4촌 이내 혈족, 3촌 이내 인척): 1,000만
   | "other";          // 기타: 0
 
 const GIFT_EXEMPTIONS: Record<GiftRelation, number> = {
@@ -230,7 +267,7 @@ const GIFT_RELATION_LABELS: Record<GiftRelation, string> = {
   linealAdult: "직계존속 → 성년 자녀",
   linealMinor: "직계존속 → 미성년 자녀",
   linealAscendant: "자녀 → 부모(직계존속)",
-  otherRelative: "기타 친족 (6촌/4촌)",
+  otherRelative: "기타 친족 (4촌 이내 혈족·3촌 이내 인척)",
   other: "기타",
 };
 
@@ -338,7 +375,8 @@ function computeGiftOnce(input: GiftTaxInput, giftWonExtra = 0) {
 
   // 산출세액 (합산 과세표준 기준)
   const taxable만 = taxableWon / 10000;
-  const totalTaxWon = floorWon(calcTax(taxable만) * 10000);
+  // 과세표준이 50만원 미만이면 증여세를 부과하지 않는다 (§55②)
+  const totalTaxWon = taxableWon < 500000 ? 0 : floorWon(calcTax(taxable만) * 10000);
 
   // 기납부세액공제 — 직접 입력이 있으면 그 값, 없으면 사전증여액에 같은 관계 공제를 적용한 산출세액으로 추정
   const priorAutoWon = floorWon(calcTax(Math.max(0, priorWon - relationLimitWon) / 10000) * 10000);

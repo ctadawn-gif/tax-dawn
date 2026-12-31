@@ -8,6 +8,7 @@ export type SimplifiedIndustry =
   | "retail"
   | "manufacturing"
   | "restaurant"
+  | "lodging"
   | "construction"
   | "realestate"
   | "service"
@@ -17,6 +18,7 @@ export const SIMPLIFIED_INDUSTRY_LABELS: Record<SimplifiedIndustry, string> = {
   retail: "소매업·재생용 재료수집판매업",
   manufacturing: "제조업·농림어업·소화물운송업",
   restaurant: "음식점업",
+  lodging: "숙박업",
   construction: "건설업·운수창고업·정보통신업",
   realestate: "부동산임대업",
   service: "그 외 서비스업",
@@ -26,9 +28,10 @@ export const SIMPLIFIED_INDUSTRY_LABELS: Record<SimplifiedIndustry, string> = {
 const SIMPLIFIED_RATES: Record<SimplifiedIndustry, number> = {
   retail: 0.15,
   manufacturing: 0.20,
-  restaurant: 0.25,
+  restaurant: 0.15,
+  lodging: 0.25,
   construction: 0.30,
-  realestate: 0.30,
+  realestate: 0.40,
   service: 0.30,
   finance: 0.40,
 };
@@ -45,7 +48,7 @@ export interface VatInput {
 
   // 간이과세자
   simplifiedIndustry: SimplifiedIndustry;
-  simplifiedSales: number;    // 매출액 (만원) - 해당 과세기간(6개월)
+  simplifiedSales: number;    // 매출액 (만원, 공급대가) - 해당 과세기간(1년)
   simplifiedPurchase: number; // 매입액 - 세금계산서 (만원)
   simplifiedCardSales: number; // 신용카드 매출 (만원)
   simplifiedMonths: number;   // 사업 영위 개월 수 (1~12)
@@ -91,24 +94,25 @@ export function calculateVat(input: VatInput): VatResult {
 
   if (taxpayerType === "general") {
     // === 일반과세자 ===
-    const salesTax = Math.round(salesAmount * 0.1);
-    const purchaseTax = Math.round(purchaseAmount * 0.1);
-    const cardPurchaseTax = Math.round(cardPurchaseAmount * 0.1);
+    // 만원 단위 입력을 반올림하지 않고 그대로 계산한다 (화면에서 원 단위로 표시)
+    const salesTax = salesAmount * 0.1;
+    const purchaseTax = purchaseAmount * 0.1;
+    const cardPurchaseTax = cardPurchaseAmount * 0.1;
     const totalPurchaseTax = purchaseTax + cardPurchaseTax;
 
     // 신용카드 매출세액공제 (개인사업자만, 1.3%, 연 1,000만원 한도)
     let cardSalesCredit = 0;
     if (isIndividual && cardSalesAmount > 0) {
-      cardSalesCredit = Math.min(
-        Math.round(cardSalesAmount * 0.013),
-        1000 // 연 한도 1,000만원 (반기 500만원)
-      );
+      cardSalesCredit = Math.min(cardSalesAmount * 0.013, 1000); // 연간 한도 1,000만원
     }
+    // 공제액이 납부할 세액을 넘으면 넘는 부분은 없는 것으로 본다 (부가가치세법 제46조)
+    cardSalesCredit = Math.min(cardSalesCredit, Math.max(0, salesTax - totalPurchaseTax));
 
     // 전자신고세액공제 제외 (사용자 요청)
     const totalCredit = cardSalesCredit;
 
-    const vatPayable = Math.max(0, salesTax - totalPurchaseTax - totalCredit);
+    // 매입세액이 매출세액보다 크면 음수(환급세액)가 된다
+    const vatPayable = salesTax - totalPurchaseTax - totalCredit;
 
     return {
       taxpayerType,
@@ -134,18 +138,15 @@ export function calculateVat(input: VatInput): VatResult {
     const months = Math.max(1, Math.min(12, simplifiedMonths || 12));
 
     // 매출세액
-    const simplifiedSalesTax = Math.round(simplifiedSales * rate * 0.1);
+    const simplifiedSalesTax = simplifiedSales * rate * 0.1;
 
     // 매입세액공제 (매입 × 0.5%)
-    const simplifiedPurchaseCredit = Math.round(simplifiedPurchase * 0.005);
+    const simplifiedPurchaseCredit = simplifiedPurchase * 0.005;
 
     // 신용카드 발행세액공제 (1.3%, 부가가치세법 제46조)
     let simplifiedCardCredit = 0;
     if (simplifiedCardSales > 0) {
-      simplifiedCardCredit = Math.min(
-        Math.round(simplifiedCardSales * 0.013),
-        500 // 반기 한도 500만원
-      );
+      simplifiedCardCredit = Math.min(simplifiedCardSales * 0.013, 1000); // 연간 한도 1,000만원
     }
 
     const simplifiedTotalCredit = simplifiedPurchaseCredit + simplifiedCardCredit;

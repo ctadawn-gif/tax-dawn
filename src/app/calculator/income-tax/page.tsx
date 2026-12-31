@@ -18,6 +18,7 @@ import {
 } from "@/lib/industryRates";
 import PrintButton, { PrintHeader } from "@/components/PrintButton";
 import CalculatorShareBar from "@/components/CalculatorShareBar";
+import CalcNotice from "@/components/CalcNotice";
 import { formatNumberInput, parseNumberInput } from "@/lib/formatInput";
 import RelatedPosts from "@/components/blog/RelatedPosts";
 
@@ -185,6 +186,8 @@ export default function IncomeTaxCalculator() {
   const [industryRate, setIndustryRate] = useState<IndustryRate | null>(null);
   const [manualExpenseRate, setManualExpenseRate] = useState<number | string>("");
   const [bookExpense, setBookExpense] = useState<number | string>("");
+  const [majorExpense, setMajorExpense] = useState<number | string>("");
+  const [isDoubleEntry, setIsDoubleEntry] = useState(false);
   const [hasWithholding, setHasWithholding] = useState(false);
   const [salaryRevenue, setSalaryRevenue] = useState<number | string>("");
   const [hasSpouse, setHasSpouse] = useState(false);
@@ -205,6 +208,8 @@ export default function IncomeTaxCalculator() {
         industryRate,
         manualExpenseRate: n(manualExpenseRate),
         bookExpense: wonToMan(bookExpense),
+        majorExpense: wonToMan(majorExpense),
+        isDoubleEntry,
         hasWithholding,
         salaryRevenue: wonToMan(salaryRevenue),
         hasSpouse,
@@ -214,7 +219,7 @@ export default function IncomeTaxCalculator() {
         socialInsurance: wonToMan(socialInsurance),
         prepaidTax: wonToMan(prepaidTax),
       }),
-    [incomeType, businessRevenue, expenseMethod, industryRate, manualExpenseRate, bookExpense, hasWithholding, salaryRevenue, hasSpouse, dependents, elderly, disabled, socialInsurance, prepaidTax]
+    [incomeType, businessRevenue, expenseMethod, industryRate, manualExpenseRate, bookExpense, majorExpense, isDoubleEntry, hasWithholding, salaryRevenue, hasSpouse, dependents, elderly, disabled, socialInsurance, prepaidTax]
   );
 
   const incomeTypes: { k: IncomeType; l: string }[] = [
@@ -269,6 +274,13 @@ export default function IncomeTaxCalculator() {
             description="프리랜서·개인사업자 종합소득세, 업종별 경비율까지 자동 반영해 3분이면 확인."
             slug="income-tax"
           />
+
+          <CalcNotice className="no-print max-w-[800px] mx-auto mb-8" title="이 계산기가 다루지 못하는 부분">
+            <p>2025년 귀속(2026년 5월 신고) 기준입니다.</p>
+            <p>단순경비율은 직전 연도 수입금액이 업종별 기준금액보다 적은 분만 쓸 수 있습니다. 이 계산기는 그 대상인지 따로 가리지 않으므로, 대상이 아닌데 단순경비율을 고르면 세금이 실제보다 적게 나옵니다.</p>
+            <p>장부 없이 경비율로 신고할 때 붙을 수 있는 무기장가산세, 장부를 쓴 분의 기장세액공제, 자녀세액공제 등 세액공제·감면은 들어 있지 않습니다.</p>
+            <p>국민연금·건강보험료 칸에 넣은 금액은 전액 소득에서 뺍니다. 건강보험료 소득공제는 근로소득이 있는 분만 받을 수 있으므로, 사업소득만 있다면 국민연금 보험료만 넣으세요.</p>
+          </CalcNotice>
 
           {/* 소득 유형 선택 */}
           <div className="no-print bg-white rounded-2xl p-4 md:px-8 md:py-5 border border-ui-border shadow-sm flex justify-center items-center mb-5 md:mb-12">
@@ -349,8 +361,27 @@ export default function IncomeTaxCalculator() {
                     </div>
                   )}
 
+                  {expenseMethod === "standard" && (
+                    <div className="space-y-4">
+                      <div>
+                        <label className="block text-[14px] font-bold text-text-secondary mb-2">주요경비 <span className="text-xs font-normal text-slate-400">(매입비용·임차료·인건비 중 증빙이 있는 금액, 원 단위)</span></label>
+                        <div className="relative">
+                          <input type="text" inputMode="numeric" value={formatNumberInput(majorExpense)} onChange={(e) => setMajorExpense(parseNumberInput(e.target.value))} placeholder="없으면 비워 두세요" className="w-full pl-4 pr-12 py-3.5 bg-ui-surface border border-ui-border rounded-xl focus:bg-white focus:outline-none focus:border-brand-blue focus:ring-1 focus:ring-brand-blue transition-all text-right font-bold text-text-primary text-[16px] md:text-[15px]" />
+                          <span className="absolute right-4 top-3.5 text-text-secondary text-sm font-medium">원</span>
+                        </div>
+                      </div>
+                      <div className="flex items-center justify-between p-4 bg-ui-surface rounded-xl">
+                        <span className="text-[14px] font-bold text-text-secondary">복식부기의무자 <span className="text-xs font-normal text-slate-400">(기준경비율의 1/2만 인정)</span></span>
+                        <button onClick={() => setIsDoubleEntry(!isDoubleEntry)} className={`relative inline-block w-12 h-6 rounded-full before:absolute before:-inset-3 cursor-pointer transition-colors duration-200 ${isDoubleEntry ? "bg-brand-blue" : "bg-slate-200"}`}>
+                          <div className={`absolute w-5 h-5 rounded-full bg-white top-[2px] shadow transition-all duration-200 ${isDoubleEntry ? "left-[26px]" : "left-[2px]"}`} />
+                        </button>
+                      </div>
+                      <p className="text-[12px] text-text-secondary leading-relaxed">기준경비율은 수입금액에서 주요경비와 수입금액 × 기준경비율을 빼서 소득금액을 구합니다. 그 금액이 단순경비율로 구한 소득금액의 2.8배(복식부기의무자 3.4배)보다 크면 그 배수 금액까지만 소득으로 봅니다. (2025년 귀속 배율)</p>
+                    </div>
+                  )}
+
                   <div className="flex items-center justify-between p-4 bg-ui-surface rounded-xl">
-                    <span className="text-[14px] font-bold text-text-secondary">3.3% 원천징수 대상</span>
+                    <span className="text-[14px] font-bold text-text-secondary">3.3% 원천징수 대상 <span className="text-xs font-normal text-slate-400">(수입 전액에서 3.3%를 뗀 경우)</span></span>
                     <button onClick={() => setHasWithholding(!hasWithholding)} className={`relative inline-block w-12 h-6 rounded-full before:absolute before:-inset-3 cursor-pointer transition-colors duration-200 ${hasWithholding ? "bg-brand-blue" : "bg-slate-200"}`}>
                       <div className={`absolute w-5 h-5 rounded-full bg-white top-[2px] shadow transition-all duration-200 ${hasWithholding ? "left-[26px]" : "left-[2px]"}`} />
                     </button>
@@ -427,9 +458,9 @@ export default function IncomeTaxCalculator() {
                   )}
                 </div>
 
-                {!hasWithholding && (
+                {(
                   <div className="pt-2">
-                    <label className="block text-[14px] font-bold text-text-secondary mb-2">기납부세액 <span className="text-xs font-normal text-slate-400">(원 단위)</span></label>
+                    <label className="block text-[14px] font-bold text-text-secondary mb-2">{hasWithholding && incomeType !== "salary" ? "그 밖의 기납부세액" : "기납부세액"} <span className="text-xs font-normal text-slate-400">{hasWithholding && incomeType !== "salary" ? "(3.3% 원천징수분 말고 더 낸 세금, 지방소득세 포함, 원 단위)" : "(지방소득세 포함, 원 단위)"}</span></label>
                     <div className="relative">
                       <input type="text" inputMode="numeric" value={formatNumberInput(prepaidTax)} onChange={(e) => setPrepaidTax(parseNumberInput(e.target.value))} placeholder="예: 1,000,000" className="w-full pl-4 pr-12 py-3.5 bg-ui-surface border border-ui-border rounded-xl focus:bg-white focus:outline-none focus:border-brand-blue focus:ring-1 focus:ring-brand-blue transition-all text-right font-bold text-text-primary text-[16px] md:text-[15px]" />
                       <span className="absolute right-4 top-3.5 text-text-secondary text-sm font-medium">원</span>
@@ -440,7 +471,7 @@ export default function IncomeTaxCalculator() {
                   </div>
                 )}
 
-                {hasWithholding && (
+                {hasWithholding && incomeType !== "salary" && (
                   <div className="p-3 bg-blue-50/50 rounded-lg border border-blue-100 flex gap-2 items-start">
                     <svg className="w-4 h-4 text-brand-blue mt-0.5 shrink-0" fill="none" stroke="currentColor" viewBox="0 0 24 24"><circle cx="12" cy="12" r="10" /><line x1="12" y1="16" x2="12" y2="12" /><line x1="12" y1="8" x2="12.01" y2="8" /></svg>
                     <p className="text-xs leading-relaxed text-brand-blue font-medium">

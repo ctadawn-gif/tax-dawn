@@ -15,16 +15,18 @@ import PrintButton, { PrintHeader } from "@/components/PrintButton";
 import CalculatorShareBar from "@/components/CalculatorShareBar";
 import { formatNumberInput, parseNumberInput } from "@/lib/formatInput";
 import RelatedPosts from "@/components/blog/RelatedPosts";
+import CalcNotice from "@/components/CalcNotice";
 
 const fmt = (v: number) => Math.round(v).toLocaleString("ko-KR");
-const fmtW = (v: number) => (v * 10000).toLocaleString("ko-KR");
+const fmtW = (v: number) => Math.round(v * 10000).toLocaleString("ko-KR");
 
 const simplifiedIndustries: { k: SimplifiedIndustry; l: string; rate: string }[] = [
   { k: "retail", l: "소매업", rate: "15%" },
-  { k: "restaurant", l: "음식점업", rate: "25%" },
+  { k: "restaurant", l: "음식점업", rate: "15%" },
+  { k: "lodging", l: "숙박업", rate: "25%" },
   { k: "manufacturing", l: "제조업·농림어업", rate: "20%" },
   { k: "construction", l: "건설·운수·정보통신", rate: "30%" },
-  { k: "realestate", l: "부동산임대업", rate: "30%" },
+  { k: "realestate", l: "부동산임대업", rate: "40%" },
   { k: "service", l: "기타 서비스업", rate: "30%" },
   { k: "finance", l: "금융·보험·전문서비스", rate: "40%" },
 ];
@@ -67,7 +69,7 @@ export default function VatCalculator() {
   const consultLines = vatSales > 0 ? [
     `과세 유형: ${taxpayerType === "general" ? "일반과세자" : `간이과세자 (${simplifiedIndustries.find((i) => i.k === sIndustry)?.l})`}`,
     `매출: ${manKo(vatSales)}`,
-    `예상 납부세액: ${manKo(taxpayerType === "general" ? result.vatPayable : result.simplifiedPayable)}${taxpayerType === "simplified" && result.isExempt ? " (납부의무 면제)" : ""}`,
+    `${taxpayerType === "general" && result.vatPayable < 0 ? "예상 환급세액" : "예상 납부세액"}: ${manKo(Math.abs(taxpayerType === "general" ? result.vatPayable : result.simplifiedPayable))}${taxpayerType === "simplified" && result.isExempt ? " (납부의무 면제)" : ""}`,
   ] : [];
 
   return (
@@ -85,6 +87,12 @@ export default function VatCalculator() {
             description="일반·간이과세자 모두 지원. 매출·매입만 넣으면 납부세액과 신용카드 공제까지 자동 계산."
             slug="vat"
           />
+
+          <CalcNotice className="no-print max-w-[800px] mx-auto mb-8" title="입력하기 전에 확인하세요">
+            <p>일반과세자의 매출액과 매입액은 부가세를 뺀 금액(공급가액)으로 넣습니다. 부가세가 포함된 금액을 그대로 넣으면 세액이 실제보다 크게 나옵니다.</p>
+            <p>간이과세자는 반대로 부가세를 포함한 금액(공급대가)으로 넣습니다.</p>
+            <p>의제매입세액공제, 예정고지로 이미 낸 세액, 가산세는 계산에 들어 있지 않습니다.</p>
+          </CalcNotice>
 
           {/* 탭 */}
           <div className="no-print flex justify-center mb-10">
@@ -113,7 +121,7 @@ export default function VatCalculator() {
                       매출 내역
                     </h4>
                     <div>
-                      <label className="block text-[14px] font-bold text-text-secondary mb-2">과세 매출액 (공급가액)</label>
+                      <label className="block text-[14px] font-bold text-text-secondary mb-2">과세 매출액 <span className="text-xs font-normal text-slate-400">(공급가액, 부가세를 뺀 금액)</span></label>
                       <div className="relative">
                         <input type="text" inputMode="numeric" value={formatNumberInput(sales)} onChange={(e) => setSales(parseNumberInput(e.target.value))} placeholder="0" className="w-full pl-4 pr-16 py-4 bg-ui-surface border border-ui-border rounded-xl focus:bg-white focus:outline-none focus:border-brand-blue focus:ring-1 focus:ring-brand-blue transition-all text-right font-semibold text-text-primary text-xl" />
                         <span className="absolute right-4 top-4 text-text-secondary text-base font-bold mt-0.5">만원</span>
@@ -125,7 +133,7 @@ export default function VatCalculator() {
                         <input type="text" inputMode="numeric" value={formatNumberInput(cardSales)} onChange={(e) => setCardSales(parseNumberInput(e.target.value))} placeholder="0" className="w-full pl-4 pr-16 py-4 bg-ui-surface border border-ui-border rounded-xl focus:bg-white focus:outline-none focus:border-brand-blue focus:ring-1 focus:ring-brand-blue transition-all text-right font-semibold text-text-primary text-xl" />
                         <span className="absolute right-4 top-4 text-text-secondary text-base font-bold mt-0.5">만원</span>
                       </div>
-                      <p className="text-xs text-slate-400 mt-2 ml-1">* 발행세액공제 산출용 (공급대가 기준 입력)</p>
+                      <p className="text-xs text-slate-400 mt-2 ml-1">* 발행세액공제 계산용입니다. 이 칸만 부가세를 포함한 금액(공급대가)으로 넣습니다.</p>
                     </div>
                     <div className="w-full h-px bg-slate-100 my-4" />
                     <label className="flex items-center justify-between cursor-pointer">
@@ -207,9 +215,9 @@ export default function VatCalculator() {
                     </div>
 
                     <div className="bg-gradient-to-br from-brand-navy to-[#0f172a] rounded-2xl p-6 text-white relative overflow-hidden flex flex-col justify-between">
-                      <div className="relative z-10 mb-2"><span className="text-blue-200 text-sm font-bold" data-mresult-label>최종 납부세액</span></div>
+                      <div className="relative z-10 mb-2"><span className="text-blue-200 text-sm font-bold" data-mresult-label>{result.vatPayable < 0 ? "환급받을 세액" : "최종 납부세액"}</span></div>
                       <div data-mresult-value className="flex items-baseline gap-1.5 relative z-10">
-                        <span className="text-3xl lg:text-4xl font-semibold tracking-tight">{fmtW(result.vatPayable)}</span>
+                        <span className="text-3xl lg:text-4xl font-semibold tracking-tight">{fmtW(Math.abs(result.vatPayable))}</span>
                         <span className="text-base text-blue-100 font-bold">원</span>
                       </div>
                     </div>
@@ -251,7 +259,7 @@ export default function VatCalculator() {
                       </div>
                     </div>
                     <div>
-                      <label className="block text-[14px] font-bold text-text-secondary mb-2">매입액 - 세금계산서 등 수취분</label>
+                      <label className="block text-[14px] font-bold text-text-secondary mb-2">매입액 - 세금계산서 등 수취분 <span className="text-xs font-normal text-slate-400">(공급대가, 부가세 포함)</span></label>
                       <div className="relative">
                         <input type="text" inputMode="numeric" value={formatNumberInput(sPurchase)} onChange={(e) => setSPurchase(parseNumberInput(e.target.value))} placeholder="0" className="w-full pl-4 pr-16 py-4 bg-ui-surface border border-ui-border rounded-xl focus:bg-white focus:outline-none focus:border-brand-blue focus:ring-1 focus:ring-brand-blue transition-all text-right font-semibold text-text-primary text-xl" />
                         <span className="absolute right-4 top-4 text-text-secondary text-base font-bold mt-0.5">만원</span>
@@ -263,7 +271,7 @@ export default function VatCalculator() {
                         <input type="text" inputMode="numeric" value={formatNumberInput(sCardSales)} onChange={(e) => setSCardSales(parseNumberInput(e.target.value))} placeholder="0" className="w-full pl-4 pr-16 py-4 bg-ui-surface border border-ui-border rounded-xl focus:bg-white focus:outline-none focus:border-brand-blue focus:ring-1 focus:ring-brand-blue transition-all text-right font-semibold text-text-primary text-xl" />
                         <span className="absolute right-4 top-4 text-text-secondary text-base font-bold mt-0.5">만원</span>
                       </div>
-                      <p className="text-xs text-slate-400 mt-2 ml-1">* 신용카드 발행세액공제 1.3% 적용 (반기 500만원 한도)</p>
+                      <p className="text-xs text-slate-400 mt-2 ml-1">* 신용카드 발행세액공제 1.3% 적용 (연간 1,000만원 한도)</p>
                     </div>
                     <div>
                       <label className="block text-[14px] font-bold text-text-secondary mb-2">해당 과세기간 사업 개월 수 <span className="text-xs font-normal text-slate-400">(납부면제 월할 계산용)</span></label>
@@ -358,10 +366,11 @@ export default function VatCalculator() {
             </h5>
             <ul className="space-y-2 text-[13px] text-text-secondary leading-relaxed pl-5 list-disc">
               <li>본 계산기는 입력된 정보를 바탕으로 산출된 <strong className="text-text-primary">개략적인 예상 세액</strong>이며, 실제 납부 금액과 차이가 발생할 수 있습니다.</li>
-              <li><strong className="text-text-primary font-bold">신용카드 발행세액공제:</strong> 일반과세자·간이과세자 모두 신용카드/현금영수증 매출전표 발행금액의 1.3%가 공제됩니다. 연간 1,000만원(반기 500만원) 한도. 법인사업자 및 직전연도 공급가액 10억원 초과 개인사업자는 제외됩니다. (부가가치세법 제46조)</li>
+              <li><strong className="text-text-primary font-bold">신용카드 발행세액공제:</strong> 일반과세자·간이과세자 모두 신용카드/현금영수증 매출전표 발행금액의 1.3%가 공제됩니다. 연간 1,000만원 한도이며, 공제액이 납부할 세액보다 크면 넘는 부분은 공제되지 않습니다. 일반과세자는 주로 소비자를 상대하는 업종(소매·음식·숙박 등)의 개인사업자가 대상입니다. 법인사업자 및 직전연도 공급가액 10억원 초과 개인사업자는 제외됩니다. (부가가치세법 제46조)</li>
               <li><strong className="text-text-primary font-bold">간이과세자 기준:</strong> 직전 연도 공급대가 합계액이 1억 400만원 미만인 개인사업자입니다.</li>
               <li><strong className="text-text-primary font-bold">납부의무 면제:</strong> 해당 과세기간의 공급대가를 사업 영위 개월 수로 환산한 연매출이 4,800만원 미만인 경우 납부의무가 면제됩니다. (신고의무는 있음)</li>
-              <li>의제매입세액공제, 대손세액공제 등 추가적인 공제 항목은 본 계산기에 반영되어 있지 않습니다.</li>
+              <li><strong className="text-text-primary font-bold">간이과세자 업종별 부가가치율:</strong> 소매업·음식점업 15%, 제조업 등 20%, 숙박업 25%, 건설·운수·정보통신·그 밖의 서비스업 30%, 금융·전문서비스·부동산임대업 40%입니다.</li>
+              <li>의제매입세액공제, 대손세액공제, 전자신고세액공제, 예정고지·예정부과로 이미 낸 세액은 본 계산기에 반영되어 있지 않습니다.</li>
               <li>정확한 세액 산출 및 신고는 반드시 기한 내에 세무 전문가와 상담하시기 바랍니다.</li>
             </ul>
           </div>

@@ -10,8 +10,10 @@ const NPS_MAX = 6590000;
 
 // === 건강보험 ===
 const HI_RATE = 0.0719;
-const HI_MIN = 280528;
-const HI_MAX = 127725730;
+// 상·하한은 보수월액이 아니라 보험료액으로 정해져 있다
+// (월별 건강보험료액의 상한과 하한에 관한 고시, 2026년: 보수월액보험료 상한 9,183,480원 / 하한 20,160원)
+const HI_PREMIUM_MIN_HALF = 10080;
+const HI_PREMIUM_MAX_HALF = 4591740;
 
 // === 장기요양보험 ===
 // 노인장기요양보험법 제9조 제1항(2026.5.26. 개정): 건강보험료율 대비 장기요양보험료율의 비율은
@@ -37,34 +39,40 @@ export type IndustryType =
   | "it"
   | "finance"
   | "transport"
+  | "warehouse"
+  | "telecom"
   | "education"
   | "health";
 
 export const INDUSTRY_LABELS: Record<IndustryType, string> = {
-  office: "사무직 (일반)",
+  office: "그 밖의 사업 (기타의 각종사업)",
   retail: "도소매·음식·숙박업",
-  manufacturing_light: "제조업 (경공업·전자)",
-  manufacturing_heavy: "제조업 (중공업·금속·화학)",
+  manufacturing_light: "제조업 (전기·전자제품)",
+  manufacturing_heavy: "제조업 (기계·금속·화학)",
   construction: "건설업",
-  it: "IT·소프트웨어·전자제품",
+  it: "IT·소프트웨어",
   finance: "금융 및 보험업",
-  transport: "운수·창고·통신",
+  transport: "육상·수상 운수업",
+  warehouse: "창고·철도·항공·운수 관련 서비스",
+  telecom: "통신업",
   education: "교육서비스업",
   health: "보건·사회복지",
 };
 
 // 산재보험료율 (‰, 천분율) + 출퇴근재해 0.6‰
 const INDUSTRIAL_ACCIDENT_RATES: Record<IndustryType, number> = {
-  office: 7,      // 기타 각종 사업 7‰
+  office: 8,      // 기타의 각종사업 8‰
   retail: 8,      // 도소매·음식·숙박업 8‰
-  manufacturing_light: 6,  // 전기·전자제품 6‰
+  manufacturing_light: 6,  // 전기기계기구·정밀기구·전자제품 제조업 6‰
   manufacturing_heavy: 13, // 기계·금속 13‰
   construction: 35,        // 건설업 35‰
-  it: 6,                   // 전기·전자제품 6‰
+  it: 6,                   // 전문·보건·교육·여가관련 서비스업 6‰
   finance: 5,              // 금융·보험 5‰
-  transport: 13,           // 운수·창고·통신 13‰
-  education: 7,            // 교육서비스 7‰
-  health: 9,               // 보건·사회복지 9‰
+  transport: 18,           // 육상 및 수상운수업 18‰
+  warehouse: 8,            // 철도·항공·창고·운수관련서비스업 8‰
+  telecom: 9,              // 통신업 9‰
+  education: 6,            // 전문·보건·교육·여가관련 서비스업 6‰
+  health: 6,               // 전문·보건·교육·여가관련 서비스업 6‰
 };
 const COMMUTE_ACCIDENT_RATE = 0.6; // 출퇴근재해 ‰
 
@@ -204,17 +212,29 @@ export function calculateSocialInsurance(input: SocialInsuranceInput): SocialIns
 
   const items: InsuranceItem[] = [];
 
-  // 1. 국민연금 — 10원 단위 절사
-  const npsBasis = Math.max(NPS_MIN, Math.min(NPS_MAX, taxableSalary));
+  // 급여를 넣지 않았으면 하한 보험료가 찍히지 않도록 전부 0원으로 돌려준다
+  if (monthlySalary <= 0) {
+    for (const name of ["국민연금", "건강보험", "장기요양보험", "고용보험", "산재보험"]) {
+      items.push({ name, total: 0, employee: 0, employer: 0 });
+    }
+    return {
+      grossSalary: 0, totalTaxFree, taxableSalary: 0, items,
+      totalEmployee: 0, totalEmployer: 0, grandTotal: 0,
+      incomeTax: 0, localIncomeTax: 0, totalWithholding: 0, netPay: 0,
+    };
+  }
+
+  // 1. 국민연금 — 기준소득월액은 천원 미만을 버린 뒤 상·하한 적용, 보험료는 10원 단위 절사
+  const npsBasis = Math.max(NPS_MIN, Math.min(NPS_MAX, Math.floor(taxableSalary / 1000) * 1000));
   const npsEmployee = floor10(npsBasis * NPS_RATE / 2);
   const npsEmployer = floor10(npsBasis * NPS_RATE / 2);
   const npsTotal = npsEmployee + npsEmployer;
   items.push({ name: "국민연금", total: npsTotal, employee: npsEmployee, employer: npsEmployer });
 
   // 2. 건강보험 — 10원 단위 절사
-  const hiBasis = Math.max(HI_MIN, Math.min(HI_MAX, taxableSalary));
-  const hiEmployee = floor10(hiBasis * HI_RATE / 2);
-  const hiEmployer = floor10(hiBasis * HI_RATE / 2);
+  const hiHalf = Math.max(HI_PREMIUM_MIN_HALF, Math.min(HI_PREMIUM_MAX_HALF, floor10(taxableSalary * HI_RATE / 2)));
+  const hiEmployee = hiHalf;
+  const hiEmployer = hiHalf;
   const hiTotal = hiEmployee + hiEmployer;
   items.push({ name: "건강보험", total: hiTotal, employee: hiEmployee, employer: hiEmployer });
 

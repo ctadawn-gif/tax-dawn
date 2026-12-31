@@ -619,10 +619,16 @@ export function childCredit(childCount: number): number {
 export function lookupBaseTax(salaryWon: number, dependents: number): number {
   const sk = Math.floor(salaryWon / 1000); // 천원 단위
   if (sk < 1060) return 0;
+  // 공제대상가족 11명 초과: 11명 세액 - (10명 세액 - 11명 세액) × 초과 인원 (별표 2 제4호)
+  if (dependents > 11) {
+    const t11 = lookupBaseTax(salaryWon, 11);
+    const t10 = lookupBaseTax(salaryWon, 10);
+    return Math.max(0, t11 - (t10 - t11) * (dependents - 11));
+  }
   const depIdx = Math.max(0, Math.min(10, dependents - 1)); // 0-indexed
 
-  // 1) 일반 구간 (테이블 범위 내)
-  if (sk <= 10000) {
+  // 1) 일반 구간 (테이블 범위 내, 10,000천원 미만)
+  if (salaryWon < 10000000) {
     // 이분 탐색
     let lo = 0;
     let hi = TAX_TABLE.length - 1;
@@ -641,23 +647,25 @@ export function lookupBaseTax(salaryWon: number, dependents: number): number {
 
   // 2) 10,000천원 초과 계산식
   const base10M = OVER_10M_BASE[depIdx];
+  // 정확히 10,000천원이면 표의 10,000천원 세액 그대로
+  if (salaryWon === 10000000) return base10M;
   if (sk <= 14000) {
     // (10,000 세액) + (10,000 초과분 × 98% × 35%) + 25,000
-    return base10M + (sk - 10000) * 1000 * 0.98 * 0.35 + 25000;
+    return base10M + (salaryWon - 10000000) * 0.98 * 0.35 + 25000;
   }
   if (sk <= 28000) {
-    return base10M + 1397000 + (sk - 14000) * 1000 * 0.98 * 0.38;
+    return base10M + 1397000 + (salaryWon - 14000000) * 0.98 * 0.38;
   }
   if (sk <= 30000) {
-    return base10M + 6610600 + (sk - 28000) * 1000 * 0.98 * 0.4;
+    return base10M + 6610600 + (salaryWon - 28000000) * 0.98 * 0.4;
   }
   if (sk <= 45000) {
-    return base10M + 7394600 + (sk - 30000) * 1000 * 0.4;
+    return base10M + 7394600 + (salaryWon - 30000000) * 0.4;
   }
   if (sk <= 87000) {
-    return base10M + 13394600 + (sk - 45000) * 1000 * 0.42;
+    return base10M + 13394600 + (salaryWon - 45000000) * 0.42;
   }
-  return base10M + 31034600 + (sk - 87000) * 1000 * 0.45;
+  return base10M + 31034600 + (salaryWon - 87000000) * 0.45;
 }
 
 /** 최종 월 소득세 (자녀공제 적용 + 10원 절사) */

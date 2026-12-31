@@ -7,6 +7,7 @@ import ConsultButton from "@/components/ConsultButton";
 import { manKo } from "@/lib/calcSummary";
 import PrintButton, { PrintHeader } from "@/components/PrintButton";
 import CalculatorShareBar from "@/components/CalculatorShareBar";
+import CalcNotice from "@/components/CalcNotice";
 import { formatNumberInput, parseNumberInput } from "@/lib/formatInput";
 import RelatedPosts from "@/components/blog/RelatedPosts";
 
@@ -52,7 +53,7 @@ function calc(
     tag = "감가상각비 상당액(70%)";
   }
   if (total === 0) return null;
-  const r = log ? pct / 100 : total <= 1500 ? 1 : 1500 / total;
+  const r = log ? Math.max(0, Math.min(100, pct)) / 100 : total <= 1500 ? 1 : 1500 / total;
   const biz = total * r,
     d1 = total - biz,
     bd = dep * r,
@@ -178,7 +179,7 @@ function ResultCard({
 
       {saved > 0 && (
         <div className="mt-3 bg-blue-50 border border-blue-100 rounded-lg p-3 text-center">
-          <div className="text-[11px] text-brand-blue">운행일지 작성 시 절감</div>
+          <div className="text-[11px] text-brand-blue">운행일지 작성 시 줄어드는 업무무관 부인액</div>
           <div className="text-[16px] font-bold text-brand-blue">{fmt(saved)}만원</div>
         </div>
       )}
@@ -229,6 +230,7 @@ export default function VehicleCalculator() {
   const anyResult = buyRes || leaseRes || rentRes;
   const noLogWarning = !log && anyResult && (buyRes?.d1! > 0 || leaseRes?.d1! > 0 || rentRes?.d1! > 0);
   const noLogSafe = !log && anyResult && !noLogWarning && ((buyRes && buyRes.d1 === 0) || (leaseRes && leaseRes.d1 === 0) || (rentRes && rentRes.d1 === 0));
+  const depOver = !!anyResult && ((buyRes?.d2 ?? 0) > 0 || (leaseRes?.d2 ?? 0) > 0 || (rentRes?.d2 ?? 0) > 0);
 
   // 상담 신청 시 함께 보낼 계산 요약
   const consultLines = num(buyPrice) + num(leaseMo) + num(rentMo) > 0 ? [
@@ -253,6 +255,12 @@ export default function VehicleCalculator() {
           description="매입·리스·렌트를 한눈에 비교. 운행일지 작성 여부에 따른 경비 인정 한도까지 확인."
           slug="vehicle"
         />
+
+        <CalcNotice className="no-print max-w-[800px] mx-auto mb-8" title="이 계산기가 다루지 못하는 부분">
+          <p>감가상각비 한도 연 800만원 기준입니다. 2027년 1월 1일 이후 취득하거나 빌리는 차량에 적용되는 한도는 반영되어 있지 않습니다.</p>
+          <p>1년 내내 보유한 것으로 계산합니다. 연중에 취득했다면 한도(1,500만원·800만원)가 보유 월수만큼 줄어듭니다.</p>
+          <p>법인은 업무전용자동차보험에 가입하지 않으면 관련비용 전액이 인정되지 않습니다. 개인사업자도 보험 가입 여부에 따라 인정 범위가 달라집니다. 이 계산기는 보험에 가입한 것으로 봅니다.</p>
+        </CalcNotice>
 
         {/* 설정 바 */}
         <div className="no-print bg-white rounded-2xl px-5 md:px-8 py-5 border border-ui-border shadow-sm flex flex-col md:flex-row justify-between items-center gap-6 mb-12">
@@ -296,7 +304,9 @@ export default function VehicleCalculator() {
                     type="number"
                     inputMode="numeric"
                     value={pct}
-                    onChange={(e) => setPct(e.target.value === "" ? "" : Number(e.target.value))}
+                    min={0}
+                    max={100}
+                    onChange={(e) => setPct(e.target.value === "" ? "" : Math.max(0, Math.min(100, Number(e.target.value))))}
                     className="w-full pl-3 pr-8 py-2 bg-white border border-ui-border rounded-lg focus:outline-none focus:border-brand-blue focus:ring-1 focus:ring-brand-blue text-right font-bold text-text-primary transition-colors shadow-sm"
                   />
                   <span className="absolute right-3 top-2 text-text-secondary font-medium">%</span>
@@ -367,7 +377,9 @@ export default function VehicleCalculator() {
         {noLogSafe && (
           <div className="bg-green-50 border border-green-200 rounded-2xl px-6 py-4 mb-6">
             <div className="text-[14px] text-green-600 font-semibold">
-              관련비용이 1,500만원 이하 — 운행일지 없이도 전액 인정
+              {depOver
+                ? "관련비용이 1,500만원 이하라 운행일지가 없어도 업무무관 부인액은 없습니다. 다만 감가상각비가 연 800만원을 넘는 부분은 올해 경비로 인정되지 않고 다음 해로 넘어갑니다."
+                : "관련비용이 1,500만원 이하라 운행일지가 없어도 업무무관 부인액은 없습니다."}
             </div>
           </div>
         )}
@@ -378,7 +390,7 @@ export default function VehicleCalculator() {
           <ul className="m-0 pl-4 text-[12px] text-text-secondary leading-[2] list-disc">
             <li>복식부기의무자에게 적용되는 규정입니다 (간편장부 대상자 미적용)</li>
             <li>경차 · 9인승 이상 · 화물차는 적용 제외</li>
-            <li>리스 감가상각비 상당액: 수선유지비 구분 불가 시 93% (법인세법 시행규칙 제27조의2)</li>
+            <li>리스 감가상각비 상당액: 수선유지비 구분 불가 시 93% (법인세법 시행규칙 제27조의2). 리스료에 보험료·자동차세가 들어 있으면 그 금액을 먼저 뺀 뒤 계산해야 하므로, 이 계산기 결과보다 작아집니다</li>
             <li>렌트 감가상각비 상당액: 법정 비율 70% (법인세법 시행규칙 제27조의2)</li>
             <li>한도(1,500만원 · 800만원)는 보유 월수 안분 대상입니다</li>
             <li>실제 신고 시 개별 계약 조건과 보유 기간에 따라 달라질 수 있습니다</li>
