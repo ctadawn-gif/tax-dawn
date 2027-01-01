@@ -28,6 +28,8 @@ export interface AcquisitionTaxInput {
   isAdjustedArea: boolean;
   areaOver85: boolean;
   isFirstHome: boolean;
+  /** 생애최초 감면 한도 300만원 대상 (40세 미만, 인구감소지역, 전용 60㎡ 이하 소형 비아파트 등 — 지방세특례제한법 제36조의3①1호) */
+  firstHomeCap300?: boolean;
   /** (주택 증여) 시가표준액(공시가격) 3억원 이상 — 조정대상지역이면 12% 중과 대상 (지방세법 §13의2②, 시행령 §28의6①) */
   standardPriceOver3?: boolean;
   /** (주택 증여) 1세대 1주택자가 소유 주택을 배우자·직계존비속에게 증여 — 중과 제외 (§13의2② 단서) */
@@ -117,6 +119,7 @@ export function calculateAcquisitionTax(input: AcquisitionTaxInput): Acquisition
     isAdjustedArea,
     areaOver85,
     isFirstHome,
+    firstHomeCap300,
   } = input;
 
   let acquisitionTaxRate: number;
@@ -202,7 +205,7 @@ export function calculateAcquisitionTax(input: AcquisitionTaxInput): Acquisition
   const eduWon = taxWon(eduUnit);
   const ruralWon = taxWon(ruralUnit);
 
-  // 생애최초 감면: 1주택 매매만, 취득가액 12억 이하, 한도 200만원
+  // 생애최초 감면: 1주택 매매만, 취득가액 12억 이하, 한도 200만원 (제36조의3①1호 대상은 300만원)
   let discountWon = 0;
   if (
     isFirstHome &&
@@ -211,7 +214,7 @@ export function calculateAcquisitionTax(input: AcquisitionTaxInput): Acquisition
     houseCount === "1" &&
     price <= 120000
   ) {
-    discountWon = Math.min(2_000_000, acqWon);
+    discountWon = Math.min(firstHomeCap300 ? 3_000_000 : 2_000_000, acqWon);
   }
 
   const totalWon = Math.max(0, acqWon + eduWon + ruralWon - discountWon);

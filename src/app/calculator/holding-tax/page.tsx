@@ -20,7 +20,7 @@ import RelatedPosts from "@/components/blog/RelatedPosts";
 const fmtWon = (manwon: number) => Math.round(manwon * 10000).toLocaleString("ko-KR");
 const MODES: YearMode[] = ["2026", "2027", "2028"];
 const MODE_LABEL: Record<YearMode, string> = {
-  "2026": "현행 ('26)",
+  "2026": "'26년",
   "2027": "'27년",
   "2028": "'28년~",
 };
@@ -80,7 +80,7 @@ export default function HoldingTaxCalculator() {
 
   return (
     <div className="min-h-screen bg-[#f6f2ea] relative">
-      <PageHero compact image="/dawn/ko-4-morning.jpg" eyebrow="무료 세금 계산기" title="보유세 계산기" desc="재산세·종합부동산세를 합산해, 현행과 2026 개편안(정부안)을 연도별로 비교합니다." />
+      <PageHero compact image="/dawn/ko-4-morning.jpg" eyebrow="무료 세금 계산기" title="보유세 계산기" desc="재산세·종합부동산세를 합산해, 2026년과 개정법이 적용되는 2027·2028년을 연도별로 비교합니다." />
 
 
 
@@ -91,12 +91,12 @@ export default function HoldingTaxCalculator() {
           {/* 정부안 고지 */}
           <div className="no-print max-w-[700px] mx-auto mb-6 flex items-start gap-2.5 rounded-xl bg-amber-50 border border-amber-200 p-3.5 text-[13px] text-amber-800 leading-relaxed">
             <span className="text-[15px]">⚠️</span>
-            <p><b>2026 세제개편안(9/1 국무회의 수정 정부안) 기준</b>입니다. 국회 통과 전이라 확정 시 세율·공제 등이 달라질 수 있으며, 결과는 <b>참고용</b>입니다. ‘27·‘28 수치는 개편안이 그대로 시행된다는 가정입니다.</p>
+            <p><b>2026년 12월 개정 종합부동산세법(법률 제22153호, 2027년 1월 1일 시행) 기준</b>입니다. 다만 공정시장가액비율을 정하는 시행령이 아직 개정되지 않아, ‘27·‘28 수치는 종합부동산세 70%(‘28년 3주택 이상·조정대상지역 80%), 재산세 1세대 1주택 43～45%가 적용된다는 가정으로 계산했습니다. 시행령이 확정되면 달라질 수 있으며, 결과는 <b>참고용</b>입니다.</p>
           </div>
 
           <CalculatorShareBar
             title="보유세 계산기 (재산세+종부세)"
-            description="2026 세제개편안 반영 — 현행·'27·'28년 보유세를 한 번에 비교해보세요."
+            description="2027년 시행 개정 종합부동산세법 반영 — '26·'27·'28년 보유세를 한 번에 비교해보세요."
             slug="holding-tax"
           />
 
@@ -193,7 +193,7 @@ export default function HoldingTaxCalculator() {
                           <button key={l} onClick={() => setIsResident(k)} className={`flex-1 py-2.5 rounded-lg text-[14px] font-bold transition-all ${isResident === k ? "bg-white text-text-primary shadow-[0_1px_3px_rgba(0,0,0,0.1)]" : "text-text-secondary"}`}>{l}</button>
                         ))}
                       </div>
-                      <p className="mt-1.5 text-[12px] text-text-secondary">개편 후 기본공제: 거주 14억 / 비거주 12억 (현행 12억)</p>
+                      <p className="mt-1.5 text-[12px] text-text-secondary">2027년부터 기본공제: 거주 14억 / 비거주 12억 (2026년까지 12억). 비거주도 공시가격이 14억 이하면 종부세가 없습니다.</p>
                     </div>
                     <div className="grid grid-cols-3 gap-3">
                       <div>
@@ -209,7 +209,7 @@ export default function HoldingTaxCalculator() {
                         <div className="relative"><input type="text" inputMode="numeric" value={reside} onChange={(e) => setReside(parseNumberInput(e.target.value))} placeholder="0" className={inputCls.replace("pr-14", "pr-8")} disabled={!isResident} /><Suffix t="년" /></div>
                       </div>
                     </div>
-                    <p className="text-[12px] text-text-secondary -mt-3">※ 연령(60/65/70세)·보유·거주기간에 따라 종부세 세액공제(최대 80%). 개편 시 거주 중심으로 전환·한도(‘27 800만·‘28 600만).</p>
+                    <p className="text-[12px] text-text-secondary -mt-3">※ 연령(60/65/70세)·보유·거주기간에 따라 종부세 세액공제(최대 80%). 2027년부터 거주기간 중심으로 바뀌고 금액 한도(‘27 800만·‘28부터 600만)가 생깁니다.</p>
                   </>
                 )}
 
@@ -234,12 +234,12 @@ export default function HoldingTaxCalculator() {
 
           {/* 결과 */}
           <div className="print-area bg-white rounded-2xl border border-ui-border overflow-hidden relative">
-            <PrintHeader title="보유세 예상 계산 결과 (2026 개편안·정부안)" />
+            <PrintHeader title="보유세 예상 계산 결과 (2027년 시행 개정법 기준)" />
             <div className="mx-6 md:mx-8 mt-5 mb-3 flex items-center justify-between gap-3">
               <h4 className="text-base md:text-lg font-bold text-text-primary">연도별 보유세 비교</h4>
               <PrintButton />
             </div>
-            <div className="mx-6 md:mx-8 mb-4 p-3 bg-amber-50 border border-amber-200 rounded-lg flex items-start gap-2 text-[12px] text-amber-700 leading-relaxed"><span>⚠️</span><span>2026 세제개편안(정부안) 기준·국회 통과 전이라 확정 시 변동 가능. 참고용이며 세무회계 새벽은 결과에 법적 책임을 지지 않습니다.</span></div>
+            <div className="mx-6 md:mx-8 mb-4 p-3 bg-amber-50 border border-amber-200 rounded-lg flex items-start gap-2 text-[12px] text-amber-700 leading-relaxed"><span>⚠️</span><span>2027년 시행 개정법 기준이며, ‘27·‘28년 공정시장가액비율은 시행령 개정 전이라 가정값입니다. 참고용이며 세무회계 새벽은 결과에 법적 책임을 지지 않습니다.</span></div>
 
             <div className="px-6 md:px-8 pb-8">
               {/* 연도 비교 3카드 */}
@@ -311,7 +311,7 @@ export default function HoldingTaxCalculator() {
               {[
                 { n: "1", t: "보유 형태 선택", d: "1세대 1주택인지 다주택인지 선택합니다. 기본공제·세율이 여기서 갈립니다." },
                 { n: "2", t: "공시가격·조건 입력", d: "공시가격(인별 합산)과 거주 여부, 연령·보유·거주기간을 입력합니다. 공시가격은 위 국토부 링크에서 바로 조회됩니다." },
-                { n: "3", t: "연도별 카드 비교", d: "현행·'27·'28 카드를 클릭하면 재산세·종부세 상세 계산 과정이 펼쳐집니다." },
+                { n: "3", t: "연도별 카드 비교", d: "'26·'27·'28 카드를 클릭하면 재산세·종부세 상세 계산 과정이 펼쳐집니다." },
               ].map((s) => (
                 <div key={s.n} className="rounded-2xl border border-ui-border bg-white p-5">
                   <div className="w-8 h-8 rounded-lg bg-brand-blue text-white text-[14px] font-bold flex items-center justify-center mb-3">{s.n}</div>
@@ -322,30 +322,30 @@ export default function HoldingTaxCalculator() {
             </div>
 
             <h3 className="text-[20px] md:text-[24px] font-semibold text-text-primary text-center mb-2">
-              개편안, 누가 유리하고 누가 불리해질까요?
+              개정으로 누가 유리하고 누가 불리해질까요?
             </h3>
             <p className="text-[14px] text-text-secondary text-center mb-6">
-              실제 이 계산기로 계산한 대표 사례입니다. <b className="text-text-primary">핵심은 &lsquo;거주 여부&rsquo;</b>입니다.
+              이 계산기로 계산한 사례입니다(도시지역, 직전연도 세액 미입력, ‘28년 공정시장가액비율은 가정값). <b className="text-text-primary">핵심은 &lsquo;거주 여부&rsquo;</b>입니다.
             </p>
             <div className="grid md:grid-cols-3 gap-3 mb-4">
               {[
                 {
                   tag: "변화 없음", tone: "slate",
                   t: "공시 12억 · 1주택 거주",
-                  rows: [["현행", "260만"], ["'28년~", "260만"]],
-                  d: "과세 문턱(개편 후 14억) 아래라 종부세가 없습니다. 대다수 1주택자가 여기 해당합니다.",
+                  rows: [["'26년", "2,592,000원"], ["'28년~", "2,592,000원"]],
+                  d: "과세 문턱(2027년부터 14억) 아래라 종부세가 없습니다. 대다수 1주택자가 여기 해당합니다.",
                 },
                 {
                   tag: "감세 ↓", tone: "emerald",
                   t: "공시 15억 · 1주택 거주 (60세·10년)",
-                  rows: [["현행", "371만"], ["'28년~", "354만 (−17만)"]],
+                  rows: [["'26년", "3,705,480원"], ["'28년~", "3,536,520원 (−168,960원)"]],
                   d: "기본공제가 12억→14억으로 늘어 종부세가 줄어듭니다. 거주 중인 1주택자는 개편 수혜입니다.",
                 },
                 {
                   tag: "증세 ↑", tone: "red",
-                  t: "공시 15억 · 1주택 비거주",
-                  rows: [["현행", "371만"], ["'28년~", "408만 (+37만)"]],
-                  d: "공제는 12억 그대로지만 공정시장가액비율 인상·보유공제 폐지로 늘어, 거주 대비 연 54만원 차이가 납니다.",
+                  t: "공시 15억 · 1주택 비거주 (60세·보유 10년)",
+                  rows: [["'26년", "3,705,480원"], ["'28년~", "4,074,120원 (+368,640원)"]],
+                  d: "공제는 12억 그대로지만 공정시장가액비율 인상·보유공제 폐지로 늘어, 거주 대비 연 537,600원 차이가 납니다.",
                 },
               ].map((c) => (
                 <div key={c.t} className="rounded-2xl border border-ui-border bg-white p-5 flex flex-col">
@@ -370,14 +370,14 @@ export default function HoldingTaxCalculator() {
                 {
                   tag: "한도 제한", tone: "amber",
                   t: "공시 30억 · 1주택 거주 (70세·10년)",
-                  rows: [["현행", "916만"], ["'28년~", "1,042만 (+126만)"]],
+                  rows: [["'26년", "9,163,440원"], ["'28년~", "10,426,800원 (+1,263,360원)"]],
                   d: "세액공제율은 80% 만점이어도 금액한도('27 800만·'28 600만)가 새로 생겨 고가주택은 부담이 늘어납니다.",
                 },
                 {
                   tag: "증세 ↑↑", tone: "red",
-                  t: "3주택 · 합산 30억 · 조정지역",
-                  rows: [["현행", "1,974만"], ["'28년~", "3,639만 (+1,665만)"]],
-                  d: "다주택 기본공제 축소(9억→4억+거주비중)에 공정시장가액비율 80%까지 겹쳐 보유세가 약 1.8배가 됩니다.",
+                  t: "3주택 · 합산 30억 · 조정지역 (거주 주택 10억)",
+                  rows: [["'26년", "18,223,200원"], ["'28년~", "34,885,600원 (+16,662,400원)"]],
+                  d: "다주택 기본공제 축소(9억→4억+거주비중)에 공정시장가액비율 80% 가정까지 겹쳐 보유세가 약 1.9배가 됩니다.",
                 },
               ].map((c) => (
                 <div key={c.t} className="rounded-2xl border border-ui-border bg-white p-5 flex flex-col">
@@ -407,18 +407,18 @@ export default function HoldingTaxCalculator() {
             <h5 className="text-sm font-bold text-text-primary mb-3">알아두세요 (참고사항)</h5>
             <ul className="space-y-2 text-[13px] text-text-secondary leading-relaxed pl-5 list-disc">
               <li><b className="text-text-primary">보유세 = 재산세 + 종합부동산세</b>(농어촌특별세 포함). 종부세는 인별 공시가격 합산 기준입니다.</li>
-              <li><b className="text-text-primary">2026 개편안 핵심:</b> 1세대1주택 기본공제 12억 → 거주 14억(비거주는 12억 유지), 공정시장가액비율 60→70(~80)%, 세율 인상, 세액공제 거주 중심 전환·금액한도(‘27 800만·‘28 600만).</li>
-              <li><b className="text-text-primary">9/1 국무회의 수정 반영:</b> 원안의 비거주 공제 9억 축소·세부담상한 200% 상향은 철회되어 각각 12억·150%로 계산합니다. 비거주 부부 공동명의는 1인당 6억(합계 12억)입니다.</li>
-              <li>재산세는 이번 개편안 대상이 아니며 현행 기준으로 계산합니다(1세대1주택 공정시장가액비율 43~45% 특례 반영).</li>
+              <li><b className="text-text-primary">2027년 시행 개정 핵심:</b> 1세대1주택 기본공제 12억 → 거주 14억(비거주는 12억 유지, 납세의무 기준은 14억), 공정시장가액비율 법정 하한 60→70%, 과세표준 6억 초과 구간 세율 인상, 세액공제 거주기간 중심 전환·금액한도(‘27 800만·‘28부터 600만).</li>
+              <li><b className="text-text-primary">확정된 법 기준:</b> 비거주 1주택 공제는 12억, 세부담상한은 150%입니다. 부부 공동명의 1주택은 1인당 거주 9억·비거주 6억입니다.</li>
+              <li>재산세는 세율이 바뀌지 않았습니다. 1세대1주택 특례세율(공시 9억 이하)은 2029년 12월 31일까지 연장되었습니다. 공정시장가액비율 43~45% 특례는 시행령에 2026년분까지만 정해져 있어, ‘27·‘28은 같은 비율이 이어진다는 가정입니다(연장되지 않으면 60%).</li>
               <li>다주택·공동명의·상속주택·일시적 2주택 등 특례는 단순화되어 있어 실제와 차이가 클 수 있습니다.</li>
               <li><b className="text-text-primary">세부담상한:</b> ‘재산세 본세+종부세 본세’ 합계를 직전연도와 비교해 초과분을 <b className="text-text-primary">종부세에서</b> 차감합니다(도시지역분·교육세·농특세 제외). ‘26년은 입력한 직전연도 본세 합계×150%, ‘27년은 ‘26년 계산액×150%, ‘28년은 ‘27년 계산액×150%로 연쇄 적용됩니다(공시가격 동결 가정). 재산세 자체의 상한(전년 대비 105~130%)은 별도 제도로 본 계산기에 반영되지 않습니다.</li>
-              <li>본 결과는 <b className="text-text-primary">국회 통과 전 정부안</b> 기준의 개략적 예상치입니다. 정확한 세액은 반드시 세무 전문가와 상담하세요.</li>
+              <li>본 결과는 개략적 예상치입니다. 정확한 세액은 반드시 세무 전문가와 상담하세요.</li>
             </ul>
           </div>
 
           <CalculatorShareBar placement="bottom"
             title="보유세 계산기 (재산세+종부세)"
-            description="2026 세제개편안 반영 — 현행·'27·'28년 보유세를 한 번에 비교해보세요."
+            description="2027년 시행 개정 종합부동산세법 반영 — '26·'27·'28년 보유세를 한 번에 비교해보세요."
             slug="holding-tax"
           />
           <RelatedPosts k="holding-tax" />

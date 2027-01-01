@@ -34,7 +34,8 @@ function calc(
   mo: number,
   maint: number,
   log: boolean,
-  pct: number
+  pct: number,
+  cap: number
 ): CalcResult | null {
   let dep: number, total: number, tag: string;
   if (method === "buy") {
@@ -57,7 +58,7 @@ function calc(
   const biz = total * r,
     d1 = total - biz,
     bd = dep * r,
-    d2 = Math.max(0, bd - 800);
+    d2 = Math.max(0, bd - cap);
   return { dep, total, tag, r, biz, d1, bd, d2, ok: biz - d2, deny: d1 + d2 };
 }
 
@@ -218,14 +219,17 @@ export default function VehicleCalculator() {
   const [log, setLog] = useState(false);
   const [pct, setPct] = useState<number | string>(80);
   const [ent, setEnt] = useState("person");
+  // 감가상각비 한도: 2026년까지 취득·임차 800만원 / 2027년 이후 전기·수소차 1,000만원, 그 밖 700만원
+  const [capKind, setCapKind] = useState<"old" | "ev" | "other">("other");
+  const cap = capKind === "old" ? 800 : capKind === "ev" ? 1000 : 700;
 
-  const buyRes = useMemo(() => num(buyPrice) > 0 ? calc("buy", num(buyPrice), 0, num(buyMaint), log, num(pct)) : null, [buyPrice, buyMaint, log, pct]);
-  const leaseRes = useMemo(() => num(leaseMo) > 0 ? calc("lease", 0, num(leaseMo), num(leaseMaint), log, num(pct)) : null, [leaseMo, leaseMaint, log, pct]);
-  const rentRes = useMemo(() => num(rentMo) > 0 ? calc("rent", 0, num(rentMo), num(rentMaint), log, num(pct)) : null, [rentMo, rentMaint, log, pct]);
+  const buyRes = useMemo(() => num(buyPrice) > 0 ? calc("buy", num(buyPrice), 0, num(buyMaint), log, num(pct), cap) : null, [buyPrice, buyMaint, log, pct, cap]);
+  const leaseRes = useMemo(() => num(leaseMo) > 0 ? calc("lease", 0, num(leaseMo), num(leaseMaint), log, num(pct), cap) : null, [leaseMo, leaseMaint, log, pct, cap]);
+  const rentRes = useMemo(() => num(rentMo) > 0 ? calc("rent", 0, num(rentMo), num(rentMaint), log, num(pct), cap) : null, [rentMo, rentMaint, log, pct, cap]);
 
-  const buyCmp = useMemo(() => log && num(buyPrice) > 0 ? calc("buy", num(buyPrice), 0, num(buyMaint), false, 0) : null, [buyPrice, buyMaint, log]);
-  const leaseCmp = useMemo(() => log && num(leaseMo) > 0 ? calc("lease", 0, num(leaseMo), num(leaseMaint), false, 0) : null, [leaseMo, leaseMaint, log]);
-  const rentCmp = useMemo(() => log && num(rentMo) > 0 ? calc("rent", 0, num(rentMo), num(rentMaint), false, 0) : null, [rentMo, rentMaint, log]);
+  const buyCmp = useMemo(() => log && num(buyPrice) > 0 ? calc("buy", num(buyPrice), 0, num(buyMaint), false, 0, cap) : null, [buyPrice, buyMaint, log, cap]);
+  const leaseCmp = useMemo(() => log && num(leaseMo) > 0 ? calc("lease", 0, num(leaseMo), num(leaseMaint), false, 0, cap) : null, [leaseMo, leaseMaint, log, cap]);
+  const rentCmp = useMemo(() => log && num(rentMo) > 0 ? calc("rent", 0, num(rentMo), num(rentMaint), false, 0, cap) : null, [rentMo, rentMaint, log, cap]);
 
   const anyResult = buyRes || leaseRes || rentRes;
   const noLogWarning = !log && anyResult && (buyRes?.d1! > 0 || leaseRes?.d1! > 0 || rentRes?.d1! > 0);
@@ -257,10 +261,35 @@ export default function VehicleCalculator() {
         />
 
         <CalcNotice className="no-print max-w-[800px] mx-auto mb-8" title="이 계산기가 다루지 못하는 부분">
-          <p>감가상각비 한도 연 800만원 기준입니다. 2027년 1월 1일 이후 취득하거나 빌리는 차량에 적용되는 한도는 반영되어 있지 않습니다.</p>
-          <p>1년 내내 보유한 것으로 계산합니다. 연중에 취득했다면 한도(1,500만원·800만원)가 보유 월수만큼 줄어듭니다.</p>
+          <p>감가상각비 한도는 차를 취득하거나 빌린 시기와 차종에 따라 다릅니다. 2026년 12월 31일까지는 연 800만원, 2027년 1월 1일 이후는 전기·수소차 1,000만원, 그 밖의 차(하이브리드 포함) 700만원입니다. 아래에서 골라 주세요.</p>
+          <p>1년 내내 보유한 것으로 계산합니다. 연중에 취득했다면 한도(1,500만원·감가상각비 한도)가 보유 월수만큼 줄어듭니다.</p>
           <p>법인은 업무전용자동차보험에 가입하지 않으면 관련비용 전액이 인정되지 않습니다. 개인사업자도 보험 가입 여부에 따라 인정 범위가 달라집니다. 이 계산기는 보험에 가입한 것으로 봅니다.</p>
         </CalcNotice>
+
+        {/* 취득·임차 시기와 차종 (감가상각비 한도) */}
+        <div className="no-print bg-white rounded-2xl px-5 md:px-8 py-5 border border-ui-border shadow-sm mb-4">
+          <div className="text-[15px] font-semibold text-text-primary mb-3">취득·임차 시기와 차종</div>
+          <div className="flex flex-col sm:flex-row bg-slate-100 p-1 rounded-lg gap-1">
+            {([
+              { k: "old", l: "2026년까지 취득·임차" },
+              { k: "ev", l: "2027년 이후 · 전기·수소차" },
+              { k: "other", l: "2027년 이후 · 그 밖의 차" },
+            ] as const).map((t) => (
+              <button
+                key={t.k}
+                onClick={() => setCapKind(t.k)}
+                className={`flex-1 px-4 py-2.5 rounded-md text-sm transition-all ${
+                  capKind === t.k
+                    ? "bg-white shadow-sm font-bold text-brand-blue"
+                    : "font-medium text-text-secondary hover:text-text-primary"
+                }`}
+              >
+                {t.l}
+              </button>
+            ))}
+          </div>
+          <p className="mt-2.5 text-[13px] text-text-secondary">감가상각비 한도 연 {cap.toLocaleString()}만원으로 계산합니다.</p>
+        </div>
 
         {/* 설정 바 */}
         <div className="no-print bg-white rounded-2xl px-5 md:px-8 py-5 border border-ui-border shadow-sm flex flex-col md:flex-row justify-between items-center gap-6 mb-12">
@@ -378,7 +407,7 @@ export default function VehicleCalculator() {
           <div className="bg-green-50 border border-green-200 rounded-2xl px-6 py-4 mb-6">
             <div className="text-[14px] text-green-600 font-semibold">
               {depOver
-                ? "관련비용이 1,500만원 이하라 운행일지가 없어도 업무무관 부인액은 없습니다. 다만 감가상각비가 연 800만원을 넘는 부분은 올해 경비로 인정되지 않고 다음 해로 넘어갑니다."
+                ? `관련비용이 1,500만원 이하라 운행일지가 없어도 업무무관 부인액은 없습니다. 다만 감가상각비가 연 ${cap.toLocaleString()}만원을 넘는 부분은 올해 경비로 인정되지 않고 다음 해로 넘어갑니다.`
                 : "관련비용이 1,500만원 이하라 운행일지가 없어도 업무무관 부인액은 없습니다."}
             </div>
           </div>
@@ -392,7 +421,8 @@ export default function VehicleCalculator() {
             <li>경차 · 9인승 이상 · 화물차는 적용 제외</li>
             <li>리스 감가상각비 상당액: 수선유지비 구분 불가 시 93% (법인세법 시행규칙 제27조의2). 리스료에 보험료·자동차세가 들어 있으면 그 금액을 먼저 뺀 뒤 계산해야 하므로, 이 계산기 결과보다 작아집니다</li>
             <li>렌트 감가상각비 상당액: 법정 비율 70% (법인세법 시행규칙 제27조의2)</li>
-            <li>한도(1,500만원 · 800만원)는 보유 월수 안분 대상입니다</li>
+            <li>감가상각비 한도: 2026년 12월 31일까지 취득·임차한 차 연 800만원, 2027년 1월 1일 이후 취득·임차한 전기·수소차 1,000만원, 그 밖의 차 700만원 (법인세법 제27조의2, 소득세법 제33조의2, 2026.12.22. 개정)</li>
+            <li>한도(1,500만원 · 감가상각비 한도)는 보유 월수 안분 대상입니다</li>
             <li>실제 신고 시 개별 계약 조건과 보유 기간에 따라 달라질 수 있습니다</li>
           </ul>
         </div>

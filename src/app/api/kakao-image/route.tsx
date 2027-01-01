@@ -8,7 +8,7 @@ import { renderKakaoShareImage, type KakaoShareContent } from "@/lib/kakao-share
 
 const CARDS: Record<string, KakaoShareContent> = {
   "holding-tax": {
-    badge: "2026 세제개편안 반영",
+    badge: "2027 개정법 반영",
     lines: [{ text: "재산세 + 종부세" }, { text: "보유세 계산기", accent: true }],
     tags: ["현행 vs '27 vs '28", "1주택·다주택"],
   },

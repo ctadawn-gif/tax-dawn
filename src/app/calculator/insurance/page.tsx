@@ -43,9 +43,9 @@ const industries: { k: IndustryType; l: string }[] = [
 ];
 
 const rateDescriptions: Record<string, string> = {
-  "국민연금": "요율 9.5% (4.75% / 4.75%)",
+  "국민연금": "요율 10% (5% / 5%)",
   "건강보험": "요율 7.19% (3.595% / 3.595%)",
-  "장기요양보험": "건강보험료의 13.14%",
+  "장기요양보험": "건강보험료의 13.90%",
   "고용보험": "실업급여 + 고용안정·직업능력",
   "산재보험": "업종별 요율, 사업주 전액 부담",
 };
@@ -102,7 +102,7 @@ export default function InsuranceCalculator() {
           />
 
           <CalcNotice className="no-print max-w-[800px] mx-auto mb-8" title="이 계산기가 다루지 못하는 부분">
-            <p>2026년 요율 기준입니다. 국민연금 보험료율은 2027년 1월부터 10%로 오르고, 장기요양·고용·산재보험 요율도 해마다 바뀔 수 있습니다.</p>
+            <p>2027년 1월부터 적용되는 요율 기준입니다(국민연금 10%, 건강보험 7.19%, 장기요양 0.9994%, 고용보험 실업급여 2.0%). 국민연금 기준소득월액 상·하한은 2027년 7월에 다시 바뀝니다.</p>
             <p>비과세 급여는 넣은 금액을 그대로 뺍니다. 한도(식대 월 20만원 등)를 넘는지는 따로 확인하지 않습니다.</p>
             <p>60세 이상 국민연금 제외, 65세 이후 새로 고용된 분의 실업급여 보험료 제외, 건강보험료 연말정산과 보수 외 소득에 붙는 보험료는 계산에 들어 있지 않습니다.</p>
           </CalcNotice>
@@ -254,7 +254,7 @@ export default function InsuranceCalculator() {
                   예상 4대보험료 산출 결과
                 </h4>
                 <span className="inline-flex items-center gap-1.5 px-3 py-1.5 bg-blue-50 text-brand-blue rounded-md border border-blue-100 text-xs font-bold">
-                  적용 요율 기준 2026년
+                  적용 요율 기준 2027년
                 </span>
               </div>
 
@@ -368,9 +368,9 @@ export default function InsuranceCalculator() {
               <li>본 계산기는 개략적인 예상 보험료를 산출하기 위한 참고용 도구이며, 실제 부과 금액과 차이가 발생할 수 있습니다.</li>
               <li><strong className="text-text-primary font-bold">비과세 급여</strong>: 식대(월 20만원), 자가운전보조금(월 20만원), 출산·보육수당(자녀 1인당 월 20만원) 등은 4대보험 보수월액에서 제외됩니다. 각 비과세 한도를 초과하는 금액은 과세 대상입니다.</li>
               <li><strong className="text-text-primary font-bold">국민연금 상하한액</strong>: 기준소득월액 상한액(659만원)과 하한액(41만원)이 적용됩니다. (2026.7.1~2027.6.30 기준)</li>
-              <li><strong className="text-text-primary font-bold">산재보험</strong>: 업종별 요율이 상이하며 사업주가 전액 부담합니다. 산재보험 요율은 직원이 하는 일이 아니라 사업장의 업종으로 정해집니다(2026년 고용노동부 고시 기준, 출퇴근재해 0.6‰ 포함). 본 계산기의 업종 분류는 간략화된 것이므로, 정확한 요율은 근로복지공단에서 확인하시기 바랍니다.</li>
-              <li><strong className="text-text-primary font-bold">건강보험 상하한</strong>: 건강보험료는 근로자·사업주 합계 기준 월 20,160원보다 적거나 9,183,480원보다 많게 부과되지 않습니다. (2026년 기준)</li>
-              <li><strong className="text-text-primary font-bold">국민연금 요율 변경</strong>: 2026년부터 국민연금 요율이 기존 9%에서 9.5%로 인상되었습니다.</li>
+              <li><strong className="text-text-primary font-bold">산재보험</strong>: 업종별 요율이 상이하며 사업주가 전액 부담합니다. 산재보험 요율은 직원이 하는 일이 아니라 사업장의 업종으로 정해집니다(2027년도 고용노동부 고시 기준, 2026년과 같음, 출퇴근재해 0.6‰ 포함). 본 계산기의 업종 분류는 간략화된 것이므로, 정확한 요율은 근로복지공단에서 확인하시기 바랍니다.</li>
+              <li><strong className="text-text-primary font-bold">건강보험 상하한</strong>: 건강보험료는 근로자·사업주 합계 기준 월 20,160원보다 적거나 9,431,580원보다 많게 부과되지 않습니다. (2027년 기준)</li>
+              <li><strong className="text-text-primary font-bold">2027년 요율 변경</strong>: 2027년 1월부터 국민연금 요율이 9.5%에서 10%로, 고용보험 실업급여 요율이 1.8%에서 2.0%(근로자 1.0%)로, 장기요양보험료율이 소득의 0.9448%에서 0.9994%로 올랐습니다. 건강보험료율 7.19%는 그대로입니다.</li>
               <li><strong className="text-text-primary font-bold">소득세 원천징수</strong>: 국세청 <strong>근로소득 간이세액표 (2026.2.27. 개정, 소득세법 시행령 별표 2)</strong> 기준 100%로 계산됩니다. 실제 원천징수는 80%·100%·120% 중 선택 가능하며, 연말정산 시 최종 정산됩니다. 8세~20세 자녀가 있는 경우 자녀세액공제(1명 20,830원/2명 45,830원/3명+ 추가 33,330원)가 추가 차감됩니다.</li>
               <li>정확한 4대보험료 산출 및 세무/노무 관련 상담은 반드시 전문가와 상담하시기 바랍니다.</li>
             </ul>

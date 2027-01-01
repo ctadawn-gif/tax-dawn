@@ -48,6 +48,7 @@ export default function AcquisitionTaxCalculator() {
   const [isAdjusted, setIsAdjusted] = useState(false);
   const [areaOver85, setAreaOver85] = useState(false);
   const [isFirstHome, setIsFirstHome] = useState(false);
+  const [firstCap300, setFirstCap300] = useState(false);
   const [standardPriceOver3, setStandardPriceOver3] = useState(false);
   const [donorSingleHome, setDonorSingleHome] = useState(false);
 
@@ -63,10 +64,11 @@ export default function AcquisitionTaxCalculator() {
         isAdjustedArea: isAdjusted,
         areaOver85,
         isFirstHome,
+        firstHomeCap300: firstCap300,
         standardPriceOver3,
         donorSingleHomeToFamily: donorSingleHome,
       }),
-    [propertyType, acqType, price, houseCount, isAdjusted, areaOver85, isFirstHome, standardPriceOver3, donorSingleHome]
+    [propertyType, acqType, price, houseCount, isAdjusted, areaOver85, isFirstHome, firstCap300, standardPriceOver3, donorSingleHome]
   );
 
   const showHouseOptions = propertyType === "house" && acqType === "purchase";
@@ -188,10 +190,21 @@ export default function AcquisitionTaxCalculator() {
                         <label className="flex items-center justify-between cursor-pointer">
                           <div className="flex flex-col">
                             <span className="text-[15px] font-bold text-text-primary">생애최초 주택 구입</span>
-                            <span className="text-[12px] text-text-secondary">취득가액 12억원 이하, 최대 200만원 감면</span>
+                            <span className="text-[12px] text-text-secondary">취득가액 12억원 이하, 최대 200만원(일부 300만원) 감면</span>
                           </div>
                           <button onClick={() => setIsFirstHome(!isFirstHome)} className={`relative inline-block w-11 h-6 rounded-full before:absolute before:-inset-3 cursor-pointer transition-colors duration-200 ${isFirstHome ? "bg-brand-blue" : "bg-slate-300"}`}>
                             <div className={`absolute w-5 h-5 rounded-full bg-white top-[2px] shadow transition-all duration-200 ${isFirstHome ? "left-[22px]" : "left-[2px]"}`} />
+                          </button>
+                        </label>
+                      )}
+                      {houseCount === "1" && isFirstHome && (
+                        <label className="flex items-center justify-between cursor-pointer">
+                          <div className="flex flex-col pr-3">
+                            <span className="text-[15px] font-bold text-text-primary">감면 한도 300만원 대상</span>
+                            <span className="text-[12px] text-text-secondary">40세 미만, 인구감소지역 주택, 아파트가 아닌 전용 60㎡ 이하 소형 주택(3억·수도권 6억 이하) 중 하나에 해당</span>
+                          </div>
+                          <button onClick={() => setFirstCap300(!firstCap300)} className={`relative inline-block shrink-0 w-11 h-6 rounded-full before:absolute before:-inset-3 cursor-pointer transition-colors duration-200 ${firstCap300 ? "bg-brand-blue" : "bg-slate-300"}`}>
+                            <div className={`absolute w-5 h-5 rounded-full bg-white top-[2px] shadow transition-all duration-200 ${firstCap300 ? "left-[22px]" : "left-[2px]"}`} />
                           </button>
                         </label>
                       )}
@@ -364,7 +377,7 @@ export default function AcquisitionTaxCalculator() {
               <li>본 계산기는 입력된 정보를 바탕으로 산출된 <strong className="text-text-primary">개략적인 예상 세액</strong>이며, 실제 부과되는 금액과 차이가 발생할 수 있습니다.</li>
               <li><strong className="text-text-primary font-bold">다주택자 중과세율:</strong> 조정대상지역 2주택 8%, 3주택 이상 12%. 비조정지역 3주택 8%, 4주택 이상 12%. 법인은 주택 수와 무관하게 12%가 적용됩니다.</li>
               <li><strong className="text-text-primary font-bold">조정대상지역:</strong> 조정대상지역은 수시로 변경될 수 있으므로, 취득 시점의 지정 현황을 반드시 확인하시기 바랍니다. (일시적 2주택 예외 규정 있음)</li>
-              <li><strong className="text-text-primary font-bold">생애최초 감면:</strong> 본인과 배우자 모두 주택을 가진 적이 없고, 본인이 살 목적으로 취득가액 12억원 이하 주택을 사는 경우 취득세가 최대 200만원 감면됩니다. 아파트가 아닌 전용 60㎡ 이하 소형 주택 등과 인구감소지역 주택은 한도가 300만원이며, 이 계산기는 200만원으로 계산합니다. 산 날부터 3년 안에 팔거나 증여·임대 등 다른 용도로 쓰면 감면받은 세액을 다시 냅니다(지방세특례제한법 제36조의3).</li>
+              <li><strong className="text-text-primary font-bold">생애최초 감면:</strong> 본인과 배우자 모두 주택을 가진 적이 없고, 본인이 살 목적으로 취득가액 12억원 이하 주택을 사는 경우 취득세가 최대 200만원 감면됩니다. 2027년 1월 1일부터 40세 미만인 사람이 사는 주택, 인구감소지역 주택, 아파트가 아닌 전용 60㎡ 이하 소형 주택(3억·수도권 6억 이하)은 한도가 300만원입니다. 해당하면 위에서 300만원 대상을 켜 주세요. 오피스텔 감면은 이 계산기에 들어 있지 않습니다. 산 날부터 3년 안에 팔거나 증여·임대 등 다른 용도로 쓰면 감면받은 세액을 다시 냅니다(지방세특례제한법 제36조의3).</li>
               <li><strong className="text-text-primary font-bold">농지 세율:</strong> 농지는 매매 3%, 상속 2.3%로 일반 토지(매매 4%, 상속 2.8%)보다 낮은 세율이 적용됩니다. 자경농민 감면(50%) 등 추가 감면은 본 계산기에 반영되어 있지 않습니다.</li>
               <li><strong className="text-text-primary font-bold">증여 취득세:</strong> 3.5%. 조정대상지역의 공시가격 3억 원 이상 주택은 12% 중과되며, 1세대 1주택자가 배우자·직계존비속에게 증여하는 경우는 제외됩니다(지방세법 §13의2②). 과세표준은 시가인정액(매매사례가액 등)이 원칙입니다.</li>
               <li><strong className="text-text-primary font-bold">지방교육세:</strong> (취득세 표준세율 − 2%) × 20%. 주택 유상거래(1~3%)는 세율의 10%, 중과(8·12%)는 0.4%. 예) 증여 0.3%, 상속 0.16%.</li>
